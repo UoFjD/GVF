@@ -1,0 +1,51 @@
+# GREFF — Agent Instructions
+
+GREFF is a **100% all-English, zero-wordlist, local-first mobile PWA** designed so maximally fragile / burned-out ("cooked") learners with TOEFL 100+ / IELTS 6.5+ reading baselines can conquer **Shorter GRE Verbal TC/SE (target slider `150`–`163`)** by reading a modernized, showrunner-cut ***The Count of Monte Cristo***.
+
+Before making architectural or product decisions, read the authoritative specs:
+- Full engineering specification: `docs/ryugi/specs/2026-12-30-greff-mvp-design.md`
+- Chinese quick-reference summary: `docs/ryugi/specs/2026-12-30-greff-mvp-design.tldr.md`
+
+---
+
+## Non-Negotiable Architecture & UX Rules
+
+1. **Tech Stack (No Next.js, Zero Runtime Backend):**
+   - Build as a pure static client-side PWA using **Vite + React + TypeScript + `vite-plugin-pwa` + `ts-fsrs` + `Dexie.js` (IndexedDB)**.
+   - Use relative asset paths (`base: './'`) and build-time **Brotli (`br -q 11`)** compression for zero-cost static hosting on Cloudflare Pages (`*.pages.dev`) or GitHub Pages (and future Capacitor `.apk` wrapping).
+   - Persist state dual-layer (IndexedDB + compact `<4 KB` LZ-compressed `localStorage` mirror + 1-tap copy/paste recovery code) to defend against iOS Safari 7-day tab eviction.
+
+2. **100% All-English, 100% Silent, Zero Emojis:**
+   - **All-English:** Zero Chinese glosses, zero spelling input boxes.
+   - **Zero Audio:** Never include `<audio>`, Web Speech / TTS, `AudioContext`, or sound effects anywhere—the app must never steal or duck the user's background music. Assist subvocalization visually via plain-letter stress respelling (e.g., `ob·SEE·kwee·us`), not IPA.
+   - **Zero Emojis:** Never use Unicode emojis or dingbats as UI icons or decorative chrome. Use **`lucide-react`** (`1.5px` consistent stroke SVG icons) exclusively.
+
+3. **Astigmatism-Safe Theme:**
+   - Follow OS `prefers-color-scheme` by default (`System`), with manual `System / Light / Dark` selection.
+   - Avoid harsh pure `#000000` + `#FFFFFF` halation contrast in Dark mode; use soft charcoal/warm-grey in Dark and low-glare warm paper in Light.
+
+4. **Emotional Safety, Anti-Betrayal & Touch Ergonomics:**
+   - **Never resemble a word list or Anki:** No browseable unlearned word lists, no red notification dots, no overdue review counters, no streaks, **never mention elapsed days away**, and no backward-draining mastery meters.
+   - **Sacred `Breathing Landing`:** Every 800–1,000-word scene ends on a 100% GRE-free calm rest screen with **Vertical Dead-Stop (`overscroll-behavior-y: none`)** and a **`80px + env(safe-area-inset-bottom)` touch-inert bottom zone** so bottom-up OS Home swipes never trigger the next scene. Advance only via stationary mid-screen tap (`<8px` pointer travel) or deliberate horizontal page-turn swipe (`|Δx| > 2.5 × |Δy|`).
+   - **Anti-False-Pass:** Every `Ignition` must offer **`Just peel`** (pre-commit honest unmask), **`Lucky guess`** (post-hit undo) alongside **`Know it`**, response-latency discounting (`<450ms` or `>9000ms` → `Hard`), and capped silent `Echo` boosts (`stability <= 4.5d`).
+
+---
+
+## Content & Compiler Pipeline Rules
+
+- **Source & Scope:** Full 117-chapter public-domain Standard Ebooks *The Count of Monte Cristo* trimmed into a ~240k–260k-word Showrunner Cut (~270 scenes, `800–1,000` words/scene, lazy-loaded per-Act JSON chunks `<1.1 MB` total Brotli).
+- **Bidirectional `baseText` Purity Rule:**
+  1. Permanently de-escalate zero-ROI 19th-century nautical/period jargon, archaic Victorian glue (`methinks`, `'tis`, `from thence`), and untranslated French snippets.
+  2. Never leave wild GRE words already in the 1846 text (`obsequious`, `recrimination`, `compacts`, etc.) unmanaged in `baseText`—harvest them as `CandidateSlot` entries and author smooth TOEFL-100 plain-English substitutes into `baseText` (`[[plain baseline -> GRE span]]`).
+- **Split-Specialty Compilation Pipeline (`scripts/compiler/`):**
+  1. **Literary Pass (Pure Text Mode — No JSON-Schema Prose Lobotomy):** Line-level modernization + inline `[[plain -> GRE]]` span tagging (test Act 1 first with `gemini-4-hydrogen` at `high`/`xhigh` thinking; swap/upgrade to `gpt-5.6-sol` seamlessly via CLI flag if desired).
+  2. **Deterministic Offset Bridge (Local TypeScript):** Extract `baseText` and exact `startOffset..endOffset` spans with zero LLM offset counting.
+  3. **Psychometric & Judge Pass (`gemini-4-hydrogen` strict JSON Schema / Flex Batch; `deepseek-flash` v4.1f for `--dry-run` only):** Generate 4-class orthogonal 3-chip distractors, stress guides, Cold Proof / Cash-Out items, and reject flawed collocations back to `baseText`.
+  4. **Safety Valve:** Always support `--max-acts 1` (`<$0.25`) verification before full-book batch runs.
+
+---
+
+## Working Conventions
+
+- Keep commits clean, atomic, and focused.
+- Run build/typecheck/tests and inspect actual output before claiming anything passes.

@@ -1,0 +1,24 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Compiler caches & temporary artifacts
+scripts/compiler/.cache/
+scripts/compiler/raw/
+coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Tooling internal state
+.ryugi/artifacts/.state/
+.artideck/.state/
