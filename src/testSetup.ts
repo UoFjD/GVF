@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
 
+if (typeof window !== 'undefined') {
+  window.scrollTo = () => {};
+}
+
 // jsdom does not implement PointerEvent; map it onto MouseEvent so clientX/clientY work in tests
 if (typeof window !== 'undefined' && typeof window.PointerEvent === 'undefined') {
   class PointerEventPolyfill extends MouseEvent {

@@ -280,13 +280,13 @@ export function IgnitionCard({
           <p
             style={{
               margin: 0,
-              fontSize: '13.5px',
+              fontFamily: 'var(--font-serif)',
+              fontSize: '15px',
               color: 'var(--text-secondary)',
               lineHeight: 1.5,
             }}
           >
-            <span style={{ color: 'var(--text-muted)' }}>Raw line: </span>
-            <em style={{ color: 'var(--text-primary)' }}>&ldquo;{slot.rawPhrase}&rdquo;</em>
+            <em>&ldquo;{slot.rawPhrase}&rdquo;</em>
           </p>
 
           <p

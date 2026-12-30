@@ -6,7 +6,7 @@
     "clusterId": "contradiction-masking",
     "wordClass": "logical_operator",
     "stressGuide": "bi·LY",
-    "primeGloss": "mask or contradict",
+    "primeGloss": "hide truth",
     "contrastWord": "betray"
   },
   {
@@ -16,7 +16,7 @@
     "clusterId": "polysemy-restraint",
     "wordClass": "polysemy_trap",
     "stressGuide": "KWOL·i·fy",
-    "primeGloss": "soften with limits",
+    "primeGloss": "add limits",
     "contrastWord": "retract"
   },
   {
@@ -26,7 +26,7 @@
     "clusterId": "duration-fleeting",
     "wordClass": "scalar_degree",
     "stressGuide": "i·FEM·er·ul",
-    "primeGloss": "lasting only briefly",
+    "primeGloss": "short-lived",
     "contrastWord": "sporadic"
   },
   {
@@ -36,7 +36,7 @@
     "clusterId": "flattery-servility",
     "wordClass": "attitude_posture",
     "stressGuide": "ob·SEE·kwee·us",
-    "primeGloss": "fawningly servile",
+    "primeGloss": "over-eager",
     "contrastWord": "deferential"
   },
   {
@@ -46,7 +46,7 @@
     "clusterId": "worsening-provocation",
     "wordClass": "logical_operator",
     "stressGuide": "ig·ZAS·er·bayt",
-    "primeGloss": "make much worse",
+    "primeGloss": "make worse",
     "contrastWord": "trigger"
   },
   {
@@ -56,7 +56,7 @@
     "clusterId": "contradiction-masking",
     "wordClass": "logical_operator",
     "stressGuide": "i·KWIV·uh·kayt",
-    "primeGloss": "hedge with slippery words",
+    "primeGloss": "dodge truth",
     "contrastWord": "fabricate"
   },
   {
@@ -66,7 +66,7 @@
     "clusterId": "candor-innocence",
     "wordClass": "attitude_posture",
     "stressGuide": "in·JEN·yoo·us",
-    "primeGloss": "unguardedly innocent",
+    "primeGloss": "innocent",
     "contrastWord": "ingenious"
   },
   {
@@ -76,7 +76,7 @@
     "clusterId": "support-corroboration",
     "wordClass": "logical_operator",
     "stressGuide": "kuh·ROB·uh·rayt",
-    "primeGloss": "back up with evidence",
+    "primeGloss": "back up",
     "contrastWord": "reiterate"
   },
   {
@@ -86,7 +86,7 @@
     "clusterId": "apathy-detachment",
     "wordClass": "attitude_posture",
     "stressGuide": "per·FUNGK·tuh·ree",
-    "primeGloss": "done on autopilot",
+    "primeGloss": "on autopilot",
     "contrastWord": "grudging"
   },
   {
@@ -96,7 +96,7 @@
     "clusterId": "speech-reticence",
     "wordClass": "attitude_posture",
     "stressGuide": "TAS·i·turn",
-    "primeGloss": "habitually quiet",
+    "primeGloss": "mostly silent",
     "contrastWord": "sullen"
   },
   {
@@ -106,7 +106,7 @@
     "clusterId": "caution-prudence",
     "wordClass": "attitude_posture",
     "stressGuide": "prag·MAT·ik",
-    "primeGloss": "focused on what works",
+    "primeGloss": "practical",
     "contrastWord": "cynical"
   },
   {
@@ -116,7 +116,7 @@
     "clusterId": "mitigation-soothing",
     "wordClass": "logical_operator",
     "stressGuide": "uh·SWAYJ",
-    "primeGloss": "ease or calm down",
+    "primeGloss": "calm down",
     "contrastWord": "eradicate"
   },
   {
@@ -126,7 +126,7 @@
     "clusterId": "flattery-servility",
     "wordClass": "attitude_posture",
     "stressGuide": "SIK·uh·fant",
-    "primeGloss": "self-serving flatterer",
+    "primeGloss": "fake flatterer",
     "contrastWord": "admirer"
   },
   {
@@ -136,7 +136,7 @@
     "clusterId": "polysemy-judgment",
     "wordClass": "polysemy_trap",
     "stressGuide": "dis·IN·ter·es·tid",
-    "primeGloss": "unbiased, impartial",
+    "primeGloss": "unbiased",
     "contrastWord": "uninterested"
   },
   {
@@ -146,7 +146,7 @@
     "clusterId": "support-corroboration",
     "wordClass": "logical_operator",
     "stressGuide": "BOHL·ster",
-    "primeGloss": "reinforce or prop up",
+    "primeGloss": "back up",
     "contrastWord": "initiate"
   },
   {
@@ -156,7 +156,7 @@
     "clusterId": "speech-reticence",
     "wordClass": "attitude_posture",
     "stressGuide": "luh·KON·ik",
-    "primeGloss": "terse, few words",
+    "primeGloss": "very brief",
     "contrastWord": "evasive"
   },
   {
@@ -166,7 +166,7 @@
     "clusterId": "mitigation-soothing",
     "wordClass": "logical_operator",
     "stressGuide": "PLAY·kayt",
-    "primeGloss": "win over an angry person",
+    "primeGloss": "calm down",
     "contrastWord": "deceive"
   },
   {
@@ -176,7 +176,7 @@
     "clusterId": "prevention-avoidance",
     "wordClass": "logical_operator",
     "stressGuide": "pri·KLOOD",
-    "primeGloss": "rule out completely",
+    "primeGloss": "rule out",
     "contrastWord": "delay"
   },
   {
@@ -186,7 +186,7 @@
     "clusterId": "speech-reticence",
     "wordClass": "attitude_posture",
     "stressGuide": "RET·i·sunt",
-    "primeGloss": "reluctant to speak",
+    "primeGloss": "shy to speak",
     "contrastWord": "timid"
   },
   {
@@ -196,7 +196,7 @@
     "clusterId": "change-instability",
     "wordClass": "logical_operator",
     "stressGuide": "kuh·PRISH·us",
-    "primeGloss": "whim-driven, unpredictable",
+    "primeGloss": "unpredictable",
     "contrastWord": "spontaneous"
   },
   {
@@ -216,7 +216,7 @@
     "clusterId": "support-corroboration",
     "wordClass": "logical_operator",
     "stressGuide": "VIN·di·kayt",
-    "primeGloss": "clear of blame or prove right",
+    "primeGloss": "prove right",
     "contrastWord": "excuse"
   },
   {
@@ -226,7 +226,7 @@
     "clusterId": "polysemy-restraint",
     "wordClass": "polysemy_trap",
     "stressGuide": "CHEK",
-    "primeGloss": "hold back or restrain",
+    "primeGloss": "hold back",
     "contrastWord": "inspect"
   },
   {
@@ -236,7 +236,7 @@
     "clusterId": "deceit-betrayal",
     "wordClass": "attitude_posture",
     "stressGuide": "doo·PLIS·uh·tee",
-    "primeGloss": "double-dealing deceit",
+    "primeGloss": "two-faced",
     "contrastWord": "ambiguity"
   },
   {
@@ -246,7 +246,7 @@
     "clusterId": "intensity-extremes",
     "wordClass": "scalar_degree",
     "stressGuide": "TEP·id",
-    "primeGloss": "lukewarm, half-hearted",
+    "primeGloss": "half-hearted",
     "contrastWord": "hostile"
   },
   {
@@ -256,7 +256,7 @@
     "clusterId": "clarity-obscurity",
     "wordClass": "scalar_degree",
     "stressGuide": "i·KWIV·uh·kul",
-    "primeGloss": "deliberately double-edged",
+    "primeGloss": "double-edged",
     "contrastWord": "uncertain"
   },
   {
@@ -266,7 +266,7 @@
     "clusterId": "prevention-avoidance",
     "wordClass": "logical_operator",
     "stressGuide": "for·STAWL",
-    "primeGloss": "prevent by acting first",
+    "primeGloss": "stop early",
     "contrastWord": "postpone"
   },
   {
@@ -276,7 +276,7 @@
     "clusterId": "severity-mildness",
     "wordClass": "scalar_degree",
     "stressGuide": "aw·STEER",
-    "primeGloss": "stark, unadorned, strict",
+    "primeGloss": "strict, plain",
     "contrastWord": "bleak"
   },
   {
@@ -296,7 +296,7 @@
     "clusterId": "mitigation-soothing",
     "wordClass": "logical_operator",
     "stressGuide": "uh·MEEL·yuh·rayt",
-    "primeGloss": "make a bad state better",
+    "primeGloss": "make better",
     "contrastWord": "cure"
   },
   {
@@ -306,7 +306,7 @@
     "clusterId": "generosity-mercy",
     "wordClass": "attitude_posture",
     "stressGuide": "buh·NEV·uh·lunt",
-    "primeGloss": "genuinely kind-hearted",
+    "primeGloss": "truly kind",
     "contrastWord": "charitable"
   },
   {
@@ -316,7 +316,7 @@
     "clusterId": "deceit-betrayal",
     "wordClass": "attitude_posture",
     "stressGuide": "per·FID·ee·us",
-    "primeGloss": "treacherously disloyal",
+    "primeGloss": "backstabbing",
     "contrastWord": "mercurial"
   },
   {
@@ -326,7 +326,7 @@
     "clusterId": "cause-consequence",
     "wordClass": "logical_operator",
     "stressGuide": "in·JEN·der",
-    "primeGloss": "give rise to",
+    "primeGloss": "spark or cause",
     "contrastWord": "escalate"
   },
   {
@@ -336,7 +336,7 @@
     "clusterId": "caution-prudence",
     "wordClass": "attitude_posture",
     "stressGuide": "WAIR·ee",
-    "primeGloss": "on guard for danger",
+    "primeGloss": "on guard",
     "contrastWord": "paranoid"
   },
   {
@@ -346,7 +346,7 @@
     "clusterId": "arrogance-scorn",
     "wordClass": "attitude_posture",
     "stressGuide": "dis·DAYN",
-    "primeGloss": "proud contempt",
+    "primeGloss": "looking down",
     "contrastWord": "skepticism"
   },
   {
@@ -356,7 +356,7 @@
     "clusterId": "mitigation-soothing",
     "wordClass": "logical_operator",
     "stressGuide": "MOL·i·fy",
-    "primeGloss": "soften someone’s anger",
+    "primeGloss": "calm down",
     "contrastWord": "flatter"
   },
   {
@@ -366,7 +366,7 @@
     "clusterId": "arrogance-scorn",
     "wordClass": "attitude_posture",
     "stressGuide": "im·PEER·ee·us",
-    "primeGloss": "arrogantly commanding",
+    "primeGloss": "bossy",
     "contrastWord": "assertive"
   },
   {
@@ -376,7 +376,7 @@
     "clusterId": "apathy-detachment",
     "wordClass": "attitude_posture",
     "stressGuide": "kum·PLAY·sunt",
-    "primeGloss": "smugly unconcerned",
+    "primeGloss": "too comfortable",
     "contrastWord": "content"
   },
   {
@@ -386,7 +386,7 @@
     "clusterId": "generosity-mercy",
     "wordClass": "attitude_posture",
     "stressGuide": "mag·NAN·i·mus",
-    "primeGloss": "nobly generous to rivals",
+    "primeGloss": "big-hearted",
     "contrastWord": "indulgent"
   },
   {
@@ -396,7 +396,7 @@
     "clusterId": "flattery-servility",
     "wordClass": "attitude_posture",
     "stressGuide": "FAW·ning",
-    "primeGloss": "overly flattering",
+    "primeGloss": "too flattering",
     "contrastWord": "gracious"
   },
   {
@@ -406,7 +406,7 @@
     "clusterId": "duration-fleeting",
     "wordClass": "scalar_degree",
     "stressGuide": "TRAN·shunt",
-    "primeGloss": "passing through briefly",
+    "primeGloss": "brief",
     "contrastWord": "elusive"
   },
   {
@@ -416,7 +416,7 @@
     "clusterId": "speech-excess",
     "wordClass": "attitude_posture",
     "stressGuide": "GAR·uh·lus",
-    "primeGloss": "ramblingly talkative",
+    "primeGloss": "over-talkative",
     "contrastWord": "eloquent"
   },
   {
@@ -426,7 +426,7 @@
     "clusterId": "cause-consequence",
     "wordClass": "logical_operator",
     "stressGuide": "pri·SIP·i·tayt",
-    "primeGloss": "trigger suddenly",
+    "primeGloss": "trigger fast",
     "contrastWord": "accelerate"
   },
   {
@@ -436,7 +436,7 @@
     "clusterId": "clarity-obscurity",
     "wordClass": "scalar_degree",
     "stressGuide": "oh·PAYK",
-    "primeGloss": "hard to see through",
+    "primeGloss": "unclear",
     "contrastWord": "secret"
   },
   {
@@ -446,7 +446,7 @@
     "clusterId": "clarity-obscurity",
     "wordClass": "scalar_degree",
     "stressGuide": "TEN·yoo·us",
-    "primeGloss": "flimsy, barely holding",
+    "primeGloss": "very weak",
     "contrastWord": "subtle"
   },
   {
@@ -456,7 +456,7 @@
     "clusterId": "blame-rebuke",
     "wordClass": "attitude_posture",
     "stressGuide": "KAS·ti·gayt",
-    "primeGloss": "scold severely",
+    "primeGloss": "scold harshly",
     "contrastWord": "critique"
   },
   {
@@ -476,7 +476,7 @@
     "clusterId": "polysemy-restraint",
     "wordClass": "polysemy_trap",
     "stressGuide": "TEM·per",
-    "primeGloss": "tone down or soften",
+    "primeGloss": "tone down",
     "contrastWord": "agitate"
   },
   {
@@ -486,7 +486,7 @@
     "clusterId": "rashness-boldness",
     "wordClass": "attitude_posture",
     "stressGuide": "aw·DAY·shus",
-    "primeGloss": "brazenly bold",
+    "primeGloss": "wildly bold",
     "contrastWord": "reckless"
   },
   {
@@ -496,7 +496,7 @@
     "clusterId": "contradiction-masking",
     "wordClass": "logical_operator",
     "stressGuide": "ri·PYOO·dee·ayt",
-    "primeGloss": "reject and disown outright",
+    "primeGloss": "reject outright",
     "contrastWord": "question"
   },
   {
@@ -506,7 +506,7 @@
     "clusterId": "deceit-betrayal",
     "wordClass": "attitude_posture",
     "stressGuide": "GYL",
-    "primeGloss": "sly cunning",
+    "primeGloss": "sly tricks",
     "contrastWord": "prudence"
   },
   {
@@ -516,7 +516,7 @@
     "clusterId": "change-instability",
     "wordClass": "logical_operator",
     "stressGuide": "VAS·i·layt",
-    "primeGloss": "waver back and forth",
+    "primeGloss": "keep wavering",
     "contrastWord": "deliberate"
   },
   {
@@ -526,7 +526,7 @@
     "clusterId": "praise-reverence",
     "wordClass": "attitude_posture",
     "stressGuide": "ik·STOHL",
-    "primeGloss": "praise enthusiastically",
+    "primeGloss": "praise highly",
     "contrastWord": "endorse"
   },
   {
@@ -536,7 +536,7 @@
     "clusterId": "rashness-boldness",
     "wordClass": "attitude_posture",
     "stressGuide": "im·PECH·oo·us",
-    "primeGloss": "acting on sudden impulse",
+    "primeGloss": "impulsive",
     "contrastWord": "decisive"
   },
   {
@@ -546,7 +546,7 @@
     "clusterId": "candor-innocence",
     "wordClass": "attitude_posture",
     "stressGuide": "SANG·gwin",
-    "primeGloss": "buoyantly optimistic",
+    "primeGloss": "upbeat, hopeful",
     "contrastWord": "naive"
   },
   {
@@ -556,7 +556,7 @@
     "clusterId": "arrogance-scorn",
     "wordClass": "attitude_posture",
     "stressGuide": "IN·suh·lunt",
-    "primeGloss": "boldly disrespectful",
+    "primeGloss": "openly rude",
     "contrastWord": "candid"
   },
   {
@@ -576,7 +576,7 @@
     "clusterId": "stubborn-unyielding",
     "wordClass": "attitude_posture",
     "stressGuide": "im·PLAK·uh·bul",
-    "primeGloss": "impossible to appease",
+    "primeGloss": "cannot soften",
     "contrastWord": "resolute"
   },
   {
@@ -586,7 +586,7 @@
     "clusterId": "contradiction-masking",
     "wordClass": "logical_operator",
     "stressGuide": "SPEE·shus",
-    "primeGloss": "plausible-sounding yet false",
+    "primeGloss": "sounds true, fake",
     "contrastWord": "absurd"
   },
   {
@@ -596,7 +596,7 @@
     "clusterId": "caution-prudence",
     "wordClass": "attitude_posture",
     "stressGuide": "SUR·kum·spekt",
-    "primeGloss": "carefully weighing risks",
+    "primeGloss": "careful",
     "contrastWord": "timid"
   },
   {
@@ -606,7 +606,7 @@
     "clusterId": "cause-consequence",
     "wordClass": "logical_operator",
     "stressGuide": "i·LIS·it",
-    "primeGloss": "draw out a reaction",
+    "primeGloss": "draw out",
     "contrastWord": "force"
   },
   {
@@ -616,7 +616,7 @@
     "clusterId": "trivial-momentous",
     "wordClass": "scalar_degree",
     "stressGuide": "FRIV·uh·lus",
-    "primeGloss": "silly, lacking weight",
+    "primeGloss": "silly, light",
     "contrastWord": "trivial"
   },
   {
@@ -626,7 +626,7 @@
     "clusterId": "speech-excess",
     "wordClass": "attitude_posture",
     "stressGuide": "loh·KWAY·shus",
-    "primeGloss": "endlessly chatty",
+    "primeGloss": "very chatty",
     "contrastWord": "articulate"
   },
   {
@@ -636,7 +636,7 @@
     "clusterId": "candor-innocence",
     "wordClass": "attitude_posture",
     "stressGuide": "vuh·RAS·i·tee",
-    "primeGloss": "habitual truthfulness",
+    "primeGloss": "truthfulness",
     "contrastWord": "clarity"
   },
   {
@@ -646,7 +646,7 @@
     "clusterId": "severity-mildness",
     "wordClass": "scalar_degree",
     "stressGuide": "uh·BAYT",
-    "primeGloss": "die down in force",
+    "primeGloss": "die down",
     "contrastWord": "vanish"
   },
   {
@@ -656,7 +656,7 @@
     "clusterId": "intensity-extremes",
     "wordClass": "scalar_degree",
     "stressGuide": "VEE·uh·munt",
-    "primeGloss": "fiercely intense",
+    "primeGloss": "intense",
     "contrastWord": "stubborn"
   },
   {
@@ -666,7 +666,7 @@
     "clusterId": "arrogance-scorn",
     "wordClass": "attitude_posture",
     "stressGuide": "os·ten·TAY·shus",
-    "primeGloss": "flashily showing off",
+    "primeGloss": "showy, flashy",
     "contrastWord": "lavish"
   },
   {
@@ -676,7 +676,7 @@
     "clusterId": "abundance-scarcity",
     "wordClass": "scalar_degree",
     "stressGuide": "SKANT",
-    "primeGloss": "barely enough",
+    "primeGloss": "barely any",
     "contrastWord": "absent"
   },
   {
@@ -686,7 +686,7 @@
     "clusterId": "worsening-provocation",
     "wordClass": "logical_operator",
     "stressGuide": "sub·VURT",
-    "primeGloss": "undermine from within",
+    "primeGloss": "undermine inside",
     "contrastWord": "attack"
   },
   {
@@ -696,7 +696,7 @@
     "clusterId": "hostility-malice",
     "wordClass": "attitude_posture",
     "stressGuide": "RANG·ker",
-    "primeGloss": "deep, festering spite",
+    "primeGloss": "deep anger",
     "contrastWord": "annoyance"
   },
   {
@@ -706,7 +706,7 @@
     "clusterId": "change-instability",
     "wordClass": "logical_operator",
     "stressGuide": "mer·KYOOR·ee·ul",
-    "primeGloss": "suddenly shifting moods",
+    "primeGloss": "mood-swinging",
     "contrastWord": "erratic"
   },
   {
@@ -716,7 +716,7 @@
     "clusterId": "apathy-detachment",
     "wordClass": "attitude_posture",
     "stressGuide": "non·shuh·LAHNT",
-    "primeGloss": "casually unbothered",
+    "primeGloss": "unbothered",
     "contrastWord": "apathetic"
   },
   {
@@ -726,7 +726,7 @@
     "clusterId": "clarity-obscurity",
     "wordClass": "scalar_degree",
     "stressGuide": "KRIP·tik",
-    "primeGloss": "puzzlingly coded",
+    "primeGloss": "hard to read",
     "contrastWord": "vague"
   },
   {
@@ -736,7 +736,7 @@
     "clusterId": "mitigation-soothing",
     "wordClass": "logical_operator",
     "stressGuide": "ak·wee·ES",
-    "primeGloss": "give in quietly without fight",
+    "primeGloss": "quietly give in",
     "contrastWord": "endorse"
   },
   {
@@ -746,7 +746,7 @@
     "clusterId": "blame-rebuke",
     "wordClass": "attitude_posture",
     "stressGuide": "SEN·sher",
-    "primeGloss": "formal harsh disapproval",
+    "primeGloss": "harshly blame",
     "contrastWord": "censor"
   },
   {
@@ -756,7 +756,7 @@
     "clusterId": "stubborn-unyielding",
     "wordClass": "attitude_posture",
     "stressGuide": "PAR·ti·zun",
-    "primeGloss": "fiercely one-sided ally",
+    "primeGloss": "one-sided ally",
     "contrastWord": "spectator"
   },
   {
@@ -766,7 +766,7 @@
     "clusterId": "deceit-betrayal",
     "wordClass": "attitude_posture",
     "stressGuide": "in·SID·ee·us",
-    "primeGloss": "creeping harm in disguise",
+    "primeGloss": "sneaky harm",
     "contrastWord": "brazen"
   },
   {
@@ -776,7 +776,7 @@
     "clusterId": "stubborn-unyielding",
     "wordClass": "attitude_posture",
     "stressGuide": "in·TRAN·zi·junt",
-    "primeGloss": "refusing any compromise",
+    "primeGloss": "refusing to bend",
     "contrastWord": "principled"
   },
   {
@@ -786,7 +786,7 @@
     "clusterId": "abundance-scarcity",
     "wordClass": "scalar_degree",
     "stressGuide": "KOH·pee·us",
-    "primeGloss": "abundant in supply",
+    "primeGloss": "plenty of",
     "contrastWord": "excessive"
   },
   {
@@ -796,7 +796,7 @@
     "clusterId": "intensity-extremes",
     "wordClass": "scalar_degree",
     "stressGuide": "ZEL·us",
-    "primeGloss": "fiercely devoted",
+    "primeGloss": "all-in eager",
     "contrastWord": "curious"
   },
   {
@@ -806,7 +806,7 @@
     "clusterId": "prevention-avoidance",
     "wordClass": "logical_operator",
     "stressGuide": "es·CHOO",
-    "primeGloss": "deliberately steer clear of",
+    "primeGloss": "stay away from",
     "contrastWord": "forbid"
   },
   {
@@ -816,7 +816,7 @@
     "clusterId": "fear-timidity",
     "wordClass": "attitude_posture",
     "stressGuide": "trep·i·DAY·shun",
-    "primeGloss": "nervous dread",
+    "primeGloss": "nervous fear",
     "contrastWord": "terror"
   },
   {
@@ -826,7 +826,7 @@
     "clusterId": "hostility-malice",
     "wordClass": "attitude_posture",
     "stressGuide": "muh·LEV·uh·lunt",
-    "primeGloss": "wishing active harm",
+    "primeGloss": "wishing harm",
     "contrastWord": "indifferent"
   },
   {
@@ -836,7 +836,7 @@
     "clusterId": "worsening-provocation",
     "wordClass": "logical_operator",
     "stressGuide": "foh·MENT",
-    "primeGloss": "stir up trouble",
+    "primeGloss": "stir up",
     "contrastWord": "predict"
   },
   {
@@ -846,7 +846,7 @@
     "clusterId": "stubborn-unyielding",
     "wordClass": "attitude_posture",
     "stressGuide": "tuh·NAY·shus",
-    "primeGloss": "refusing to let go",
+    "primeGloss": "never letting go",
     "contrastWord": "stubborn"
   },
   {
@@ -856,7 +856,7 @@
     "clusterId": "greed-frugality",
     "wordClass": "attitude_posture",
     "stressGuide": "par·si·MOH·nee·us",
-    "primeGloss": "excessively stingy",
+    "primeGloss": "very stingy",
     "contrastWord": "thrifty"
   },
   {
@@ -866,7 +866,7 @@
     "clusterId": "rashness-boldness",
     "wordClass": "attitude_posture",
     "stressGuide": "uh·LAK·ri·tee",
-    "primeGloss": "brisk, eager readiness",
+    "primeGloss": "eager speed",
     "contrastWord": "haste"
   },
   {
@@ -876,7 +876,7 @@
     "clusterId": "duration-fleeting",
     "wordClass": "scalar_degree",
     "stressGuide": "puh·REN·ee·ul",
-    "primeGloss": "continually recurring",
+    "primeGloss": "always returning",
     "contrastWord": "ancient"
   },
   {
@@ -886,7 +886,7 @@
     "clusterId": "prevention-avoidance",
     "wordClass": "logical_operator",
     "stressGuide": "sur·kum·VENT",
-    "primeGloss": "slip around an obstacle",
+    "primeGloss": "work around",
     "contrastWord": "confront"
   },
   {
@@ -896,7 +896,7 @@
     "clusterId": "speech-excess",
     "wordClass": "attitude_posture",
     "stressGuide": "bom·BAS·tik",
-    "primeGloss": "inflated, pompous speech",
+    "primeGloss": "overblown talk",
     "contrastWord": "passionate"
   },
   {
@@ -906,7 +906,7 @@
     "clusterId": "deceit-betrayal",
     "wordClass": "attitude_posture",
     "stressGuide": "sur·ep·TISH·us",
-    "primeGloss": "done on the sly",
+    "primeGloss": "done secretly",
     "contrastWord": "discreet"
   },
   {
@@ -916,7 +916,7 @@
     "clusterId": "intensity-extremes",
     "wordClass": "scalar_degree",
     "stressGuide": "FUR·vunt",
-    "primeGloss": "glowing with intensity",
+    "primeGloss": "deeply eager",
     "contrastWord": "eager"
   },
   {
@@ -926,7 +926,7 @@
     "clusterId": "deceit-betrayal",
     "wordClass": "attitude_posture",
     "stressGuide": "mak·uh·NAY·shun",
-    "primeGloss": "crafty scheme",
+    "primeGloss": "secret plots",
     "contrastWord": "improvisation"
   },
   {
@@ -936,7 +936,7 @@
     "clusterId": "polysemy-stewardship",
     "wordClass": "polysemy_trap",
     "stressGuide": "HUZ·bund",
-    "primeGloss": "ration and conserve",
+    "primeGloss": "save carefully",
     "contrastWord": "hoard"
   },
   {
@@ -946,7 +946,7 @@
     "clusterId": "severity-mildness",
     "wordClass": "scalar_degree",
     "stressGuide": "LEE·nee·unt",
-    "primeGloss": "mild, mercifully lax",
+    "primeGloss": "mild, gentle",
     "contrastWord": "negligent"
   },
   {
@@ -956,7 +956,7 @@
     "clusterId": "caution-prudence",
     "wordClass": "attitude_posture",
     "stressGuide": "fas·TID·ee·us",
-    "primeGloss": "fussy over tiny details",
+    "primeGloss": "super picky",
     "contrastWord": "thorough"
   },
   {
@@ -966,7 +966,7 @@
     "clusterId": "stubborn-unyielding",
     "wordClass": "attitude_posture",
     "stressGuide": "OB·doo·rit",
-    "primeGloss": "hard-hearted, unyielding",
+    "primeGloss": "hard-hearted",
     "contrastWord": "steadfast"
   },
   {
@@ -976,7 +976,7 @@
     "clusterId": "deceit-betrayal",
     "wordClass": "attitude_posture",
     "stressGuide": "klan·DES·tin",
-    "primeGloss": "kept strictly secret",
+    "primeGloss": "kept secret",
     "contrastWord": "private"
   },
   {
@@ -986,7 +986,7 @@
     "clusterId": "trivial-momentous",
     "wordClass": "scalar_degree",
     "stressGuide": "kon·si·KWEN·shul",
-    "primeGloss": "carrying major stakes",
+    "primeGloss": "big stakes",
     "contrastWord": "frequent"
   },
   {
@@ -996,7 +996,7 @@
     "clusterId": "hostility-malice",
     "wordClass": "attitude_posture",
     "stressGuide": "SUL·un",
-    "primeGloss": "broodingly resentful",
+    "primeGloss": "moody, bitter",
     "contrastWord": "quiet"
   },
   {
@@ -1006,7 +1006,7 @@
     "clusterId": "stubborn-unyielding",
     "wordClass": "attitude_posture",
     "stressGuide": "ri·KAL·si·trunt",
-    "primeGloss": "defiantly hard to control",
+    "primeGloss": "defiant",
     "contrastWord": "reluctant"
   },
   {
@@ -1016,7 +1016,7 @@
     "clusterId": "praise-reverence",
     "wordClass": "attitude_posture",
     "stressGuide": "VEN·uh·rayt",
-    "primeGloss": "regard with deep awe",
+    "primeGloss": "deeply respect",
     "contrastWord": "respect"
   },
   {
@@ -1026,7 +1026,7 @@
     "clusterId": "contradiction-masking",
     "wordClass": "logical_operator",
     "stressGuide": "GAYN·say",
-    "primeGloss": "flatly deny or dispute",
+    "primeGloss": "flatly deny",
     "contrastWord": "ignore"
   },
   {
@@ -1036,7 +1036,7 @@
     "clusterId": "candor-innocence",
     "wordClass": "attitude_posture",
     "stressGuide": "un·uh·SOO·ming",
-    "primeGloss": "modest, not showy",
+    "primeGloss": "quiet, modest",
     "contrastWord": "timid"
   },
   {
@@ -1046,7 +1046,7 @@
     "clusterId": "greed-frugality",
     "wordClass": "attitude_posture",
     "stressGuide": "AV·uh·ris",
-    "primeGloss": "consuming greed for wealth",
+    "primeGloss": "extreme greed",
     "contrastWord": "ambition"
   },
   {
@@ -1056,7 +1056,7 @@
     "clusterId": "hostility-malice",
     "wordClass": "attitude_posture",
     "stressGuide": "shuh·GRIN",
-    "primeGloss": "stinging embarrassment",
+    "primeGloss": "sharp shame",
     "contrastWord": "grief"
   },
   {
@@ -1066,7 +1066,7 @@
     "clusterId": "worsening-provocation",
     "wordClass": "logical_operator",
     "stressGuide": "AG·ruh·vayt",
-    "primeGloss": "worsen an existing trouble",
+    "primeGloss": "make worse",
     "contrastWord": "annoy"
   },
   {
@@ -1076,7 +1076,7 @@
     "clusterId": "intensity-extremes",
     "wordClass": "scalar_degree",
     "stressGuide": "vit·ree·OL·ik",
-    "primeGloss": "acidly bitter",
+    "primeGloss": "bitter, mean",
     "contrastWord": "skeptical"
   },
   {
@@ -1086,7 +1086,7 @@
     "clusterId": "caution-prudence",
     "wordClass": "attitude_posture",
     "stressGuide": "ee·kwuh·NIM·i·tee",
-    "primeGloss": "steady calm under pressure",
+    "primeGloss": "steady calm",
     "contrastWord": "apathy"
   },
   {
@@ -1096,7 +1096,7 @@
     "clusterId": "trivial-momentous",
     "wordClass": "scalar_degree",
     "stressGuide": "TRY·fling",
-    "primeGloss": "too small to matter",
+    "primeGloss": "tiny, minor",
     "contrastWord": "modest"
   },
   {
@@ -1106,7 +1106,7 @@
     "clusterId": "polysemy-judgment",
     "wordClass": "polysemy_trap",
     "stressGuide": "ART·less",
-    "primeGloss": "free of guile",
+    "primeGloss": "purely honest",
     "contrastWord": "clumsy"
   },
   {
@@ -1116,7 +1116,7 @@
     "clusterId": "generosity-mercy",
     "wordClass": "attitude_posture",
     "stressGuide": "kun·JEE·nee·ul",
-    "primeGloss": "warmly suited and pleasant",
+    "primeGloss": "warm, friendly",
     "contrastWord": "polite"
   },
   {
@@ -1126,7 +1126,7 @@
     "clusterId": "polysemy-stewardship",
     "wordClass": "polysemy_trap",
     "stressGuide": "BROOK",
-    "primeGloss": "tolerate or put up with",
+    "primeGloss": "put up with",
     "contrastWord": "welcome"
   },
   {
@@ -1136,7 +1136,7 @@
     "clusterId": "blame-rebuke",
     "wordClass": "attitude_posture",
     "stressGuide": "ri·krim·uh·NAY·shun",
-    "primeGloss": "bitter counter-accusation",
+    "primeGloss": "angry blaming",
     "contrastWord": "reproach"
   },
   {
@@ -1146,7 +1146,7 @@
     "clusterId": "apathy-detachment",
     "wordClass": "attitude_posture",
     "stressGuide": "STOL·id",
-    "primeGloss": "unmoved, stone-faced",
+    "primeGloss": "stone-faced",
     "contrastWord": "calm"
   },
   {
@@ -1156,7 +1156,7 @@
     "clusterId": "greed-frugality",
     "wordClass": "attitude_posture",
     "stressGuide": "KUV·i·tus",
-    "primeGloss": "enviously craving another’s",
+    "primeGloss": "greedy for",
     "contrastWord": "ambitious"
   },
   {
@@ -1166,7 +1166,7 @@
     "clusterId": "mitigation-soothing",
     "wordClass": "logical_operator",
     "stressGuide": "ak·SEED",
-    "primeGloss": "yield and agree to",
+    "primeGloss": "give in, agree",
     "contrastWord": "celebrate"
   },
   {
@@ -1176,7 +1176,7 @@
     "clusterId": "severity-mildness",
     "wordClass": "scalar_degree",
     "stressGuide": "dray·KOH·nee·un",
-    "primeGloss": "brutally harsh",
+    "primeGloss": "way too harsh",
     "contrastWord": "strict"
   },
   {
@@ -1186,7 +1186,7 @@
     "clusterId": "cause-consequence",
     "wordClass": "logical_operator",
     "stressGuide": "por·TEND",
-    "primeGloss": "signal coming trouble",
+    "primeGloss": "warn of trouble",
     "contrastWord": "cause"
   },
   {
@@ -1196,7 +1196,7 @@
     "clusterId": "arrogance-scorn",
     "wordClass": "attitude_posture",
     "stressGuide": "soo·per·SIL·ee·us",
-    "primeGloss": "coldly looking down",
+    "primeGloss": "stuck-up",
     "contrastWord": "aloof"
   },
   {
@@ -1206,7 +1206,7 @@
     "clusterId": "blame-rebuke",
     "wordClass": "attitude_posture",
     "stressGuide": "in·VEK·tiv",
-    "primeGloss": "abusive verbal attack",
+    "primeGloss": "harsh insults",
     "contrastWord": "criticism"
   },
   {
@@ -1216,7 +1216,7 @@
     "clusterId": "polysemy-stewardship",
     "wordClass": "polysemy_trap",
     "stressGuide": "HAR·ber",
-    "primeGloss": "silently nurse a feeling",
+    "primeGloss": "hold inside",
     "contrastWord": "dock"
   },
   {
@@ -1226,7 +1226,7 @@
     "clusterId": "polysemy-restraint",
     "wordClass": "polysemy_trap",
     "stressGuide": "FLAG",
-    "primeGloss": "droop or lose energy",
+    "primeGloss": "lose energy",
     "contrastWord": "signal"
   },
   {
@@ -1236,7 +1236,7 @@
     "clusterId": "polysemy-stewardship",
     "wordClass": "polysemy_trap",
     "stressGuide": "KOM·pakt",
-    "primeGloss": "binding pact or treaty",
+    "primeGloss": "firm deal",
     "contrastWord": "dense"
   },
   {
@@ -1246,7 +1246,7 @@
     "clusterId": "polysemy-judgment",
     "wordClass": "polysemy_trap",
     "stressGuide": "uh·FEK·tid",
-    "primeGloss": "artificial, put-on",
+    "primeGloss": "fake, put-on",
     "contrastWord": "moved"
   },
   {
@@ -1256,7 +1256,7 @@
     "clusterId": "fear-timidity",
     "wordClass": "attitude_posture",
     "stressGuide": "in·TREE·tee",
-    "primeGloss": "earnest plea",
+    "primeGloss": "deep plea",
     "contrastWord": "demand"
   },
   {
@@ -1266,7 +1266,7 @@
     "clusterId": "polysemy-stewardship",
     "wordClass": "polysemy_trap",
     "stressGuide": "KUR·un·see",
-    "primeGloss": "widespread acceptance",
+    "primeGloss": "wide acceptance",
     "contrastWord": "money"
   },
   {
@@ -1276,7 +1276,7 @@
     "clusterId": "generosity-mercy",
     "wordClass": "attitude_posture",
     "stressGuide": "suh·LIS·i·tus",
-    "primeGloss": "anxiously attentive",
+    "primeGloss": "very attentive",
     "contrastWord": "obsequious"
   },
   {
@@ -1286,7 +1286,7 @@
     "clusterId": "polysemy-restraint",
     "wordClass": "polysemy_trap",
     "stressGuide": "uh·REST",
-    "primeGloss": "halt or seize attention",
+    "primeGloss": "stop suddenly",
     "contrastWord": "detain"
   },
   {
@@ -1296,7 +1296,7 @@
     "clusterId": "abundance-scarcity",
     "wordClass": "scalar_degree",
     "stressGuide": "DES·ti·toot",
-    "primeGloss": "stripped of basic needs",
+    "primeGloss": "flat broke",
     "contrastWord": "frugal"
   },
   {
@@ -1306,7 +1306,7 @@
     "clusterId": "polysemy-restraint",
     "wordClass": "polysemy_trap",
     "stressGuide": "TAY·bul",
-    "primeGloss": "shelve for later discussion",
+    "primeGloss": "put on hold",
     "contrastWord": "propose"
   },
   {
@@ -1316,7 +1316,7 @@
     "clusterId": "polysemy-judgment",
     "wordClass": "polysemy_trap",
     "stressGuide": "AIR",
-    "primeGloss": "publicly voice or display",
+    "primeGloss": "say openly",
     "contrastWord": "breathe"
   },
   {
@@ -1326,7 +1326,7 @@
     "clusterId": "abundance-scarcity",
     "wordClass": "scalar_degree",
     "stressGuide": "PEN·yoo·ree",
-    "primeGloss": "crushing poverty",
+    "primeGloss": "deep poverty",
     "contrastWord": "frugality"
   },
   {
@@ -1336,7 +1336,7 @@
     "clusterId": "polysemy-judgment",
     "wordClass": "polysemy_trap",
     "stressGuide": "PLAS·tik",
-    "primeGloss": "easily shaped or molded",
+    "primeGloss": "easy to shape",
     "contrastWord": "synthetic"
   },
   {
@@ -1346,7 +1346,7 @@
     "clusterId": "apathy-detachment",
     "wordClass": "attitude_posture",
     "stressGuide": "non·shuh·LAHNS",
-    "primeGloss": "cool, casual unconcern",
+    "primeGloss": "cool calm",
     "contrastWord": "anxiety"
   },
   {
@@ -1366,7 +1366,7 @@
     "clusterId": "polysemy-restraint",
     "wordClass": "polysemy_trap",
     "stressGuide": "muh·LEST",
-    "primeGloss": "harass or meddle with",
+    "primeGloss": "bother, harass",
     "contrastWord": "arrest"
   },
   {
@@ -1376,7 +1376,7 @@
     "clusterId": "fear-timidity",
     "wordClass": "attitude_posture",
     "stressGuide": "pyoo·si·LAN·i·mus",
-    "primeGloss": "spinelessly cowardly",
+    "primeGloss": "cowardly",
     "contrastWord": "cautious"
   }
 ]

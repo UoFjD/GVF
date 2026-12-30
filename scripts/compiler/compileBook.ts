@@ -345,9 +345,12 @@ For each candidate lexical upgrade in a modernized Monte Cristo scene:
    - scalar_degree: 3 ordered intensity steps on the same scale.
    - logical_operator: 3 directional logic arrows (zero forced emotion).
    - polysemy_trap: 1 GRE secondary sense; 1 everyday TOEFL primary-sense trap; 1 scalar overshoot.
-4. ALL THREE CHIPS (correctChip, distractor1, distractor2) MUST be concise plain English (3-6 words, matched length, NO dictionary-ese, NO double-correct ambiguity).
+4. ZERO CHAIN-LOOKUP DEFINING VOCABULARY RULE (CRITICAL):
+   - ALL THREE CHIPS (correctChip, distractor1, distractor2) and primeGloss MUST use ONLY effortless everyday A2/B1 English (Longman 2000 Defining Vocabulary: "lying", "fake", "stingy", "bossy", "calm down", "hold back", "make worse", "short-lived", "hide truth").
+   - NEVER use C1/C2 or literary words like "deceit", "servile", "fawning", "caustic", "vindictive", "appease", "brazen", "malice", "contemptuous", "scornful", "terse", "treacherous", "condescending", "unadorned", "domineering", "guile", "pretense", "fickle" inside primeGloss or chips! Defining a GRE word with another hard word is strictly forbidden.
+   - Chips must be concise (3-6 words, matched length, NO dictionary-ese, NO double-correct ambiguity).
 5. stressGuide MUST use plain-letter capitalized stressed syllable with middle dots (e.g., "ob·SEE·kwee·us", "bi·LY"), ZERO IPA symbols.
-6. primeGloss MUST be 2-3 plain English words.
+6. primeGloss MUST be strictly 1-2 ultra-simple everyday words (<= 16 characters, e.g., "two-faced", "fake-nice", "hold back", "short-lived") so it floats cleanly above the word without crowding neighbors.
 7. blurbHit & blurbMiss: crisp 1-sentence conversational English (zero emojis, zero scolding). blurbMiss MUST name the exact contrastWord or TOEFL trap.
 8. warm2Decoy1 & warm2Decoy2: two real GRE words (orthographic or semantic twins) matched in part of speech to escalatedPhrase, each with a dry 1-line comedic tonal mismatch note.
 

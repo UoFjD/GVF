@@ -40,6 +40,7 @@ Before making architectural or product decisions, read the authoritative specs:
 ## Content & Compiler Pipeline Rules
 
 - **Source & Scope:** Full 117-chapter public-domain Standard Ebooks *The Count of Monte Cristo* trimmed into a ~240k–260k-word Showrunner Cut (~270 scenes, `800–1,000` words/scene, lazy-loaded per-Act JSON chunks `<1.1 MB` total Brotli).
+- **Zero Chain-Lookup Defining Vocabulary Rule:** Never explain a GRE word using another C1/C2 or literary word (`deceit`, `servile`, `fawning`, `caustic`, `vindictive`, `appease`, `brazen`, `malice`, `contemptuous`, `scornful`, `terse`, `treacherous`, `condescending`, `unadorned`, `domineering`, `guile`, `pretense`, `fickle`). Every `primeGloss` (strictly 1–2 words, `<= 16` chars) and every `Ignition` chip must use effortless everyday A2/B1 English (Longman 2000 Defining Vocabulary) so a tired reader never hits a chain lookup. Enforced statically in `src/__tests__/guardrails.test.ts`.
 - **Bidirectional `baseText` Purity Rule:**
   1. Permanently de-escalate zero-ROI 19th-century nautical/period jargon, archaic Victorian glue (`methinks`, `'tis`, `from thence`), and untranslated French snippets.
   2. Never leave wild GRE words already in the 1846 text (`obsequious`, `recrimination`, `compacts`, etc.) unmanaged in `baseText`—harvest them as `CandidateSlot` entries and author smooth TOEFL-100 plain-English substitutes into `baseText` (`[[plain baseline -> GRE span]]`).

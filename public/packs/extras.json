@@ -85,7 +85,7 @@
         }
       ],
       "correctChipId": "c1",
-      "explanation": "Contrasted with \"candid counsel,\" praising every flawed decree demonstrates fawning, servile flattery."
+      "explanation": "Contrasted with \"candid counsel,\" praising every flawed decree demonstrates over-eager, over-eager to please flattery."
     },
     {
       "id": "cp-exacerbate-3",
@@ -288,7 +288,7 @@
         }
       ],
       "correctChipId": "c1",
-      "explanation": "Summarizing ten years in three terse paragraphs exemplifies an economical, laconic style."
+      "explanation": "Summarizing ten years in three very brief paragraphs exemplifies an economical, laconic style."
     },
     {
       "id": "cp-candor-10",
@@ -433,7 +433,7 @@
         }
       ],
       "correctChipId": "c1",
-      "explanation": "The phrase \"devoid of ornamental sculpture\" directly defines austere as stark and unadorned."
+      "explanation": "The phrase \"devoid of ornamental sculpture\" directly defines austere as stark and plain."
     },
     {
       "id": "cp-lucid-15",
@@ -658,35 +658,35 @@
           "lemma": "duplicity",
           "startOffset": 101,
           "endOffset": 110,
-          "plainGloss": "double-dealing deceit"
+          "plainGloss": "two-faced"
         },
         {
           "wordId": "obsequious",
           "lemma": "obsequious",
           "startOffset": 183,
           "endOffset": 193,
-          "plainGloss": "fawningly servile"
+          "plainGloss": "over-eager"
         },
         {
           "wordId": "equivocate",
           "lemma": "equivocate",
           "startOffset": 253,
           "endOffset": 263,
-          "plainGloss": "hedge with slippery words"
+          "plainGloss": "dodge truth"
         },
         {
           "wordId": "perfidious",
           "lemma": "perfidious",
           "startOffset": 346,
           "endOffset": 356,
-          "plainGloss": "treacherously disloyal"
+          "plainGloss": "backstabbing"
         },
         {
           "wordId": "disdain",
           "lemma": "disdain",
           "startOffset": 410,
           "endOffset": 417,
-          "plainGloss": "proud contempt"
+          "plainGloss": "looking down"
         }
       ]
     },
@@ -701,42 +701,42 @@
           "lemma": "garrulous",
           "startOffset": 84,
           "endOffset": 93,
-          "plainGloss": "ramblingly talkative"
+          "plainGloss": "over-talkative"
         },
         {
           "wordId": "ingenuous",
           "lemma": "ingenuous",
           "startOffset": 155,
           "endOffset": 164,
-          "plainGloss": "unguardedly innocent"
+          "plainGloss": "innocent"
         },
         {
           "wordId": "belie",
           "lemma": "belie",
           "startOffset": 185,
           "endOffset": 190,
-          "plainGloss": "mask or contradict"
+          "plainGloss": "hide truth"
         },
         {
           "wordId": "laconic",
           "lemma": "laconic",
           "startOffset": 283,
           "endOffset": 290,
-          "plainGloss": "terse, few words"
+          "plainGloss": "very brief"
         },
         {
           "wordId": "corroborate",
           "lemma": "corroborate",
           "startOffset": 352,
           "endOffset": 363,
-          "plainGloss": "back up with evidence"
+          "plainGloss": "back up"
         },
         {
           "wordId": "tepid",
           "lemma": "tepid",
           "startOffset": 439,
           "endOffset": 444,
-          "plainGloss": "lukewarm, half-hearted"
+          "plainGloss": "half-hearted"
         }
       ]
     },
@@ -751,42 +751,42 @@
           "lemma": "exacerbate",
           "startOffset": 110,
           "endOffset": 120,
-          "plainGloss": "make much worse"
+          "plainGloss": "make worse"
         },
         {
           "wordId": "imperious",
           "lemma": "imperious",
           "startOffset": 179,
           "endOffset": 188,
-          "plainGloss": "arrogantly commanding"
+          "plainGloss": "bossy"
         },
         {
           "wordId": "assuage",
           "lemma": "assuage",
           "startOffset": 228,
           "endOffset": 235,
-          "plainGloss": "ease or calm down"
+          "plainGloss": "calm down"
         },
         {
           "wordId": "disinterested",
           "lemma": "disinterested",
           "startOffset": 375,
           "endOffset": 388,
-          "plainGloss": "unbiased, impartial"
+          "plainGloss": "unbiased"
         },
         {
           "wordId": "forestall",
           "lemma": "forestall",
           "startOffset": 435,
           "endOffset": 444,
-          "plainGloss": "prevent by acting first"
+          "plainGloss": "stop early"
         },
         {
           "wordId": "magnanimous",
           "lemma": "magnanimous",
           "startOffset": 494,
           "endOffset": 505,
-          "plainGloss": "nobly generous to rivals"
+          "plainGloss": "big-hearted"
         }
       ]
     }

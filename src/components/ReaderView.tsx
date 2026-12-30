@@ -237,12 +237,14 @@ export function ReaderView({
       }
 
       if (mode === 'prime') {
-        // Kindle Word Wise style interlinear ruby gloss: keeps novel prose unbroken
+        // Floating interlinear gloss: keeps book prose & comma spacing 100% unbroken
         nodes.push(
-          <ruby key={slot.slotId} className="slot-prime-ruby">
+          <span key={slot.slotId} className="slot-prime-wrap">
             <span className="slot-prime-word">{slot.escalatedPhrase}</span>
-            <rt className="slot-prime-rt">{slot.primeGloss}</rt>
-          </ruby>
+            <span className="slot-prime-gloss" aria-label={`Gloss: ${slot.primeGloss}`}>
+              {slot.primeGloss}
+            </span>
+          </span>
         );
       } else if (mode === 'ignition_warm1') {
         nodes.push(

@@ -241,10 +241,10 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     expect(screen.getByText(/Previously/i)).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\b\d+\s*(days?|hours?)\b/i);
 
-    // Prime renders clean Kindle Word Wise interlinear ruby gloss (zero inline dots or hyphens)
-    const rt = container.querySelector('ruby rt');
-    expect(rt).toBeInTheDocument();
-    expect(rt?.textContent).toMatch(/unguardedly innocent/i);
+    // Prime renders zero-stretch floating interlinear gloss (zero inline dots or hyphens)
+    const gloss = container.querySelector('.slot-prime-gloss');
+    expect(gloss).toBeInTheDocument();
+    expect(gloss?.textContent).toMatch(/unguardedly innocent/i);
     expect(container.textContent).not.toContain('·');
     expect(container.textContent).not.toContain('in-JEN-yoo-us');
 
@@ -258,7 +258,8 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     expect(screen.getByText(/quiet plot below the deck/i)).toBeInTheDocument();
     expect(screen.getByTestId('breathing-slot')).toBeInTheDocument();
     expect(screen.getByText('Clean Read')).toBeInTheDocument();
-    expect(screen.getByText(/Raw line:/i)).toBeInTheDocument();
+    expect(screen.getByText(/“fawning”/)).toBeInTheDocument();
+    expect(container.textContent).not.toContain('Raw line:');
     // Clean spaced typographic pronunciation (zero dots, zero hyphens)
     const pron = screen.getByLabelText(/Pronunciation: ob see kwee us/i);
     expect(pron).toBeInTheDocument();
