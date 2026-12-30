@@ -305,6 +305,6 @@ describe('Zero-Badge LedgerDrawer', () => {
         })
       );
     });
-    expect(await screen.findByText(/Progress restored cleanly/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Restored\./i)).toBeInTheDocument();
   });
 });

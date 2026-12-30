@@ -99,7 +99,6 @@ export function IgnitionCard({
         padding: '18px 18px 16px',
         borderRadius: '14px',
         background: 'var(--bg-surface)',
-        borderLeft: '2.5px solid var(--accent)',
         fontFamily: 'var(--font-sans)',
       }}
     >

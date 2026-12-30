@@ -7,7 +7,6 @@ import {
   Monitor,
   Moon,
   ShieldCheck,
-  Smartphone,
   Sun,
   Upload,
   X,
@@ -18,20 +17,24 @@ import type {
   LexiconEntry,
   RecoverySnapshot,
   ThemePreference,
+  WordClass,
   WordState,
   XRayPassage,
 } from '../domain/schema';
-import {
-  getPoolSize,
-  getShorterGreTriage,
-  MAX_TARGET_SCORE,
-  MIN_TARGET_SCORE,
-} from '../domain/triage';
+import { clampTargetScore } from '../domain/triage';
 import { isColdProofEligible } from '../engine/fsrsEngine';
 import { decodeRecoveryCode, importBackupJson } from '../engine/storage';
 import { PronunciationGuide } from './PronunciationGuide';
+import { TubeSlider } from './TubeSlider';
 
 type LedgerTab = 'territory' | 'cold' | 'xray' | 'backup';
+
+const DOMAIN_GROUPS: Array<{ domain: WordClass; label: string }> = [
+  { domain: 'attitude_posture', label: 'Posture & Motive' },
+  { domain: 'scalar_degree', label: 'Degree & Scale' },
+  { domain: 'logical_operator', label: 'Logic & Action' },
+  { domain: 'polysemy_trap', label: 'Double Meanings' },
+];
 
 export interface LedgerDrawerProps {
   open: boolean;
@@ -77,6 +80,7 @@ export function LedgerDrawer({
   canLaunchCashOut,
 }: LedgerDrawerProps) {
   const [tab, setTab] = useState<LedgerTab>('territory');
+  const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
   const [activeXRayWord, setActiveXRayWord] = useState<{
     wordId: string;
     lemma: string;
@@ -98,40 +102,50 @@ export function LedgerDrawer({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
-  const triage = getShorterGreTriage(targetScore);
-  const poolCutoff = getPoolSize(targetScore);
+  const score = clampTargetScore(targetScore);
 
-  const { clusterStats, totalWarm, totalColdProofed } = useMemo(() => {
-    const stats = new Map<string, { totalInPool: number; warm: number; cold: number }>();
+  const lexiconByWordId = useMemo(() => {
+    const map = new Map<string, LexiconEntry>();
+    for (const e of lexicon) map.set(e.wordId, e);
+    return map;
+  }, [lexicon]);
+
+  const { clusterWords, totalWarm, totalColdProofed, warmingWords } = useMemo(() => {
+    const byCluster = new Map<string, { warm: WordState[]; cold: WordState[] }>();
     for (const c of clusters) {
-      stats.set(c.clusterId, { totalInPool: 0, warm: 0, cold: 0 });
-    }
-    for (const entry of lexicon) {
-      if (entry.roiRank > poolCutoff) continue;
-      const bucket = stats.get(entry.clusterId);
-      if (bucket) bucket.totalInPool += 1;
+      byCluster.set(c.clusterId, { warm: [], cold: [] });
     }
 
     let warm = 0;
     let cold = 0;
+    const warming: WordState[] = [];
+
     wordStates.forEach((st) => {
-      const bucket = stats.get(st.clusterId);
+      const bucket = byCluster.get(st.clusterId);
       const isWarm =
         st.tier === 'warm_1' || st.tier === 'warm_2' || st.tier === 'cold_proofed';
       if (isWarm) {
         warm += 1;
-        if (bucket) bucket.warm += 1;
+        bucket?.warm.push(st);
       }
       if (st.coldProofed) {
         cold += 1;
-        if (bucket) bucket.cold += 1;
+        bucket?.cold.push(st);
+      } else if (isWarm) {
+        warming.push(st);
       }
     });
 
-    return { clusterStats: stats, totalWarm: warm, totalColdProofed: cold };
-  }, [clusters, lexicon, poolCutoff, wordStates]);
+    warming.sort((a, b) => b.card.stability - a.card.stability);
 
-  // Keep cards that were answered in this drawer session visible so feedback is never lost
+    return {
+      clusterWords: byCluster,
+      totalWarm: warm,
+      totalColdProofed: cold,
+      warmingWords: warming,
+    };
+  }, [clusters, wordStates]);
+
   const unlockedColdProofs = useMemo(() => {
     return coldProofs.filter((cp) => {
       if (coldFeedback[cp.id]) return true;
@@ -163,10 +177,10 @@ export function LedgerDrawer({
         ? importBackupJson(trimmed)
         : decodeRecoveryCode(trimmed);
       await onImportSnapshot(snapshot);
-      setImportStatus('Progress restored cleanly.');
+      setImportStatus('Restored.');
       setPasteInput('');
     } catch {
-      setImportStatus('That code or JSON could not be read. Check for missing characters.');
+      setImportStatus('Could not read that code or JSON.');
     }
   };
 
@@ -246,6 +260,13 @@ export function LedgerDrawer({
     return nodes;
   };
 
+  const selectedCluster = selectedClusterId
+    ? clusters.find((c) => c.clusterId === selectedClusterId) ?? null
+    : null;
+  const selectedClusterBucket = selectedClusterId
+    ? clusterWords.get(selectedClusterId)
+    : null;
+
   return (
     <div
       role="dialog"
@@ -310,7 +331,6 @@ export function LedgerDrawer({
           </button>
         </header>
 
-        {/* Segmented control tabs */}
         <div style={{ padding: '0 20px 14px' }}>
           <nav
             role="tablist"
@@ -357,15 +377,14 @@ export function LedgerDrawer({
           style={{
             flex: 1,
             overflowY: 'auto',
-            padding: '4px 20px calc(36px + var(--safe-bottom))',
+            padding: '6px 20px calc(36px + var(--safe-bottom))',
             display: 'flex',
             flexDirection: 'column',
-            gap: '18px',
+            gap: '22px',
           }}
         >
           {tab === 'territory' && (
             <>
-              {/* Clean 2-column summary strip */}
               <div
                 style={{
                   display: 'grid',
@@ -420,65 +439,39 @@ export function LedgerDrawer({
                 </div>
               </div>
 
-              {/* Target Score card */}
-              <section
-                style={{
-                  padding: '18px',
-                  borderRadius: '14px',
-                  background: 'var(--bg-surface)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '14px',
-                }}
-              >
+              <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <label htmlFor="ledger-score-slider" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
+                  <label
+                    htmlFor="ledger-score-slider"
+                    style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}
+                  >
                     Target Verbal
                   </label>
                   <span
                     style={{
                       fontFamily: 'var(--font-serif)',
-                      fontSize: '26px',
+                      fontSize: '28px',
                       fontWeight: 500,
-                      color: 'var(--accent-ink)',
+                      color: 'var(--text-primary)',
                       fontVariantNumeric: 'tabular-nums',
                     }}
                   >
-                    {triage.score}
+                    {score}
                   </span>
                 </div>
-                <input
+                <TubeSlider
                   id="ledger-score-slider"
-                  aria-label="Target Verbal Score"
-                  type="range"
-                  min={MIN_TARGET_SCORE}
-                  max={MAX_TARGET_SCORE}
-                  step={1}
-                  value={triage.score}
-                  onChange={(e) => onChangeTargetScore(Number(e.target.value))}
-                  style={{ width: '100%', accentColor: 'var(--accent)' }}
+                  value={score}
+                  onChange={onChangeTargetScore}
                 />
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    fontSize: '12px',
-                    color: 'var(--text-muted)',
-                    fontVariantNumeric: 'tabular-nums',
-                  }}
-                >
-                  <span>150</span>
-                  <span>163</span>
-                </div>
               </section>
 
-              {/* Theme selector */}
               <section
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '12px 14px',
+                  padding: '10px 14px',
                   borderRadius: '12px',
                   background: 'var(--bg-surface)',
                 }}
@@ -536,125 +529,163 @@ export function LedgerDrawer({
                     fontWeight: 500,
                   }}
                 >
-                  <span>Try an optional GRE Cash-Out blank</span>
+                  <span>Cash out GRE blanks</span>
                   <ArrowRight size={15} strokeWidth={1.6} style={{ color: 'var(--accent)' }} />
                 </button>
               )}
 
-              <section style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <h3 style={{ margin: 0, fontSize: '13.5px', fontWeight: 600 }}>
-                    32 Semantic Territories
-                  </h3>
-                  <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    Progress never decays
-                  </span>
-                </div>
-
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '8px',
-                  }}
-                >
-                  {clusters.map((cluster) => {
-                    const st = clusterStats.get(cluster.clusterId) ?? {
-                      totalInPool: 0,
-                      warm: 0,
-                      cold: 0,
-                    };
-                    const denom = Math.max(1, st.totalInPool);
-                    const warmPct = Math.min(100, Math.round((st.warm / denom) * 100));
-                    const coldPct = Math.min(100, Math.round((st.cold / denom) * 100));
-
-                    return (
-                      <div
-                        key={cluster.clusterId}
-                        data-testid="cluster-tile"
-                        style={{
-                          padding: '11px 12px',
-                          borderRadius: '11px',
-                          background: 'var(--bg-surface)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '7px',
-                        }}
-                      >
-                        <div style={{ fontSize: '12.5px', fontWeight: 500, lineHeight: 1.3 }}>
-                          {cluster.name}
+              {/* Grouped Semantic Map — 4 clear conceptual families, tactile pills instead of 32 empty progress bars */}
+              <section style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                {selectedCluster && selectedClusterBucket && (
+                  <div
+                    style={{
+                      padding: '14px 16px',
+                      borderRadius: '14px',
+                      background: 'var(--bg-surface)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '10px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div>
+                        <div style={{ fontSize: '14px', fontWeight: 600 }}>
+                          {selectedCluster.name}
                         </div>
-                        <div
-                          style={{
-                            height: '4px',
-                            borderRadius: '999px',
-                            background: 'var(--bg-elevated)',
-                            overflow: 'hidden',
-                            position: 'relative',
-                          }}
-                        >
-                          <div
-                            style={{
-                              position: 'absolute',
-                              inset: 0,
-                              width: `${warmPct}%`,
-                              background: 'var(--accent)',
-                              opacity: 0.5,
-                            }}
-                          />
-                          <div
-                            style={{
-                              position: 'absolute',
-                              inset: 0,
-                              width: `${coldPct}%`,
-                              background: 'var(--success-ink)',
-                            }}
-                          />
-                        </div>
-                        <div
-                          style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            fontSize: '11px',
-                            color: 'var(--text-muted)',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          <span>{st.warm} warm</span>
-                          <span>{st.cold} proofed</span>
+                        <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                          {selectedCluster.subtitle}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedClusterId(null)}
+                        aria-label="Close territory detail"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <X size={15} strokeWidth={1.6} />
+                      </button>
+                    </div>
+                    {selectedClusterBucket.warm.length === 0 ? (
+                      <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
+                        No words met in this group yet.
+                      </p>
+                    ) : (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                        {selectedClusterBucket.warm.map((st) => {
+                          const lex = lexiconByWordId.get(st.wordId);
+                          return (
+                            <span
+                              key={st.wordId}
+                              style={{
+                                padding: '5px 10px',
+                                borderRadius: '8px',
+                                fontSize: '13px',
+                                fontFamily: 'var(--font-serif)',
+                                background: st.coldProofed
+                                  ? 'var(--success-soft)'
+                                  : 'var(--bg-chip)',
+                                color: st.coldProofed
+                                  ? 'var(--success-ink)'
+                                  : 'var(--text-primary)',
+                              }}
+                            >
+                              {lex?.lemma ?? st.wordId}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {DOMAIN_GROUPS.map((group) => {
+                  const groupClusters = clusters.filter(
+                    (c) => c.targetDomain === group.domain
+                  );
+                  return (
+                    <div
+                      key={group.domain}
+                      style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
+                    >
+                      <h3
+                        style={{
+                          margin: 0,
+                          fontSize: '11.5px',
+                          letterSpacing: '0.09em',
+                          textTransform: 'uppercase',
+                          color: 'var(--text-muted)',
+                          fontWeight: 600,
+                        }}
+                      >
+                        {group.label}
+                      </h3>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
+                        {groupClusters.map((cluster) => {
+                          const bucket = clusterWords.get(cluster.clusterId);
+                          const warmCount = bucket?.warm.length ?? 0;
+                          const coldCount = bucket?.cold.length ?? 0;
+                          const isSelected = selectedClusterId === cluster.clusterId;
+
+                          const bg =
+                            coldCount > 0
+                              ? 'var(--success-soft)'
+                              : warmCount > 0
+                                ? 'var(--accent-soft)'
+                                : 'var(--bg-surface)';
+                          const color =
+                            coldCount > 0
+                              ? 'var(--success-ink)'
+                              : warmCount > 0
+                                ? 'var(--accent-ink)'
+                                : 'var(--text-muted)';
+
+                          return (
+                            <button
+                              key={cluster.clusterId}
+                              type="button"
+                              data-testid="cluster-tile"
+                              onClick={() =>
+                                setSelectedClusterId(isSelected ? null : cluster.clusterId)
+                              }
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '7px',
+                                padding: '8px 11px',
+                                borderRadius: '10px',
+                                background: bg,
+                                color,
+                                fontSize: '12.5px',
+                                fontWeight: warmCount > 0 ? 600 : 400,
+                                outline: isSelected ? '1.5px solid var(--accent)' : 'none',
+                              }}
+                            >
+                              <span>{cluster.name}</span>
+                              {warmCount > 0 && (
+                                <span
+                                  style={{
+                                    fontSize: '11px',
+                                    fontVariantNumeric: 'tabular-nums',
+                                    opacity: 0.85,
+                                  }}
+                                >
+                                  {warmCount}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
               </section>
             </>
           )}
 
           {tab === 'cold' && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                Once a word holds up across multiple unassisted reads, a dry academic
-                sentence unlocks here. Clear it once to stamp a permanent{' '}
-                <strong>Cold-Proofed</strong> receipt.
-              </p>
-
-              {unlockedColdProofs.length === 0 ? (
-                <div
-                  style={{
-                    padding: '22px 18px',
-                    borderRadius: '14px',
-                    background: 'var(--bg-surface)',
-                    fontSize: '13.5px',
-                    color: 'var(--text-muted)',
-                    lineHeight: 1.6,
-                  }}
-                >
-                  Keep reading Monte Cristo. Words automatically unlock Cold Proof checks
-                  here once they cross 5-day memory stability with at least two clean
-                  reads.
-                </div>
-              ) : (
+              {unlockedColdProofs.length > 0 ? (
                 unlockedColdProofs.map((cp) => {
                   const fb = coldFeedback[cp.id];
                   return (
@@ -680,7 +711,7 @@ export function LedgerDrawer({
                       >
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                           <ShieldCheck size={14} strokeWidth={1.6} />
-                          <span>Cold ETS Register</span>
+                          <span>Cold Proof</span>
                         </span>
                         <PronunciationGuide guide={cp.stressGuide} />
                       </div>
@@ -752,17 +783,87 @@ export function LedgerDrawer({
                     </div>
                   );
                 })
+              ) : warmingWords.length > 0 ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <span
+                    style={{
+                      fontSize: '11.5px',
+                      letterSpacing: '0.09em',
+                      textTransform: 'uppercase',
+                      color: 'var(--text-muted)',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Warming Up
+                  </span>
+                  {warmingWords.slice(0, 12).map((st) => {
+                    const lex = lexiconByWordId.get(st.wordId);
+                    const hits = Math.min(2, st.unassistedHits);
+                    return (
+                      <div
+                        key={st.wordId}
+                        style={{
+                          padding: '12px 14px',
+                          borderRadius: '12px',
+                          background: 'var(--bg-surface)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '12px',
+                        }}
+                      >
+                        <div>
+                          <div
+                            style={{
+                              fontFamily: 'var(--font-serif)',
+                              fontSize: '16px',
+                              fontWeight: 500,
+                            }}
+                          >
+                            {lex?.lemma ?? st.wordId}
+                          </div>
+                          {lex && (
+                            <div style={{ fontSize: '12.5px', color: 'var(--text-muted)' }}>
+                              {lex.primeGloss}
+                            </div>
+                          )}
+                        </div>
+                        <div style={{ display: 'flex', gap: '5px' }} aria-label={`${hits} of 2 reads`}>
+                          {[0, 1].map((dot) => (
+                            <span
+                              key={dot}
+                              style={{
+                                width: '8px',
+                                height: '8px',
+                                borderRadius: '999px',
+                                background:
+                                  dot < hits ? 'var(--accent)' : 'var(--bg-elevated)',
+                              }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div
+                  style={{
+                    padding: '40px 16px',
+                    textAlign: 'center',
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: '16px',
+                    color: 'var(--text-muted)',
+                  }}
+                >
+                  Nothing ready yet.
+                </div>
               )}
             </section>
           )}
 
           {tab === 'xray' && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-                Real GRE-register academic prose. Every word you have met in Monte Cristo
-                lights up clear—tap any lit word to revisit the scene where you met it.
-              </p>
-
               {activeXRayWord && (
                 <div
                   style={{
@@ -851,7 +952,14 @@ export function LedgerDrawer({
                   >
                     {passage.registerLabel}
                   </span>
-                  <h4 style={{ margin: 0, fontFamily: 'var(--font-serif)', fontSize: '17px', fontWeight: 500 }}>
+                  <h4
+                    style={{
+                      margin: 0,
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '17px',
+                      fontWeight: 500,
+                    }}
+                  >
                     {passage.title}
                   </h4>
                   <p
@@ -873,28 +981,6 @@ export function LedgerDrawer({
             <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div
                 style={{
-                  padding: '15px',
-                  borderRadius: '12px',
-                  background: 'var(--bg-surface)',
-                  display: 'flex',
-                  gap: '10px',
-                  alignItems: 'flex-start',
-                }}
-              >
-                <Smartphone
-                  size={17}
-                  strokeWidth={1.6}
-                  style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '2px' }}
-                />
-                <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
-                  <strong>Keep your progress permanent on iOS:</strong> tap Safari&apos;s
-                  Share icon and choose <strong>Add to Home Screen</strong> so iOS never
-                  evicts local storage after 7 idle days.
-                </p>
-              </div>
-
-              <div
-                style={{
                   padding: '16px',
                   borderRadius: '14px',
                   background: 'var(--bg-surface)',
@@ -903,9 +989,6 @@ export function LedgerDrawer({
                   gap: '12px',
                 }}
               >
-                <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 600 }}>
-                  Portable Recovery Code
-                </h4>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button
                     type="button"
@@ -914,7 +997,7 @@ export function LedgerDrawer({
                     }}
                     style={{
                       flex: 1,
-                      minHeight: '42px',
+                      minHeight: '44px',
                       padding: '10px 12px',
                       borderRadius: '10px',
                       background: 'var(--accent)',
@@ -961,7 +1044,7 @@ export function LedgerDrawer({
                 <textarea
                   value={pasteInput}
                   onChange={(e) => setPasteInput(e.target.value)}
-                  placeholder="Paste GREFF1:... recovery code or backup JSON here"
+                  placeholder="Paste GREFF1:... recovery code or JSON"
                   rows={3}
                   style={{
                     width: '100%',
@@ -982,7 +1065,7 @@ export function LedgerDrawer({
                     void handleRestoreCode();
                   }}
                   style={{
-                    minHeight: '42px',
+                    minHeight: '44px',
                     padding: '10px 14px',
                     borderRadius: '10px',
                     background: 'var(--bg-chip)',
@@ -1005,6 +1088,18 @@ export function LedgerDrawer({
                   </p>
                 )}
               </div>
+
+              <p
+                style={{
+                  margin: 0,
+                  padding: '0 4px',
+                  fontSize: '12px',
+                  lineHeight: 1.5,
+                  color: 'var(--text-muted)',
+                }}
+              >
+                iOS Safari: Add to Home Screen to keep local storage permanent.
+              </p>
             </section>
           )}
         </div>

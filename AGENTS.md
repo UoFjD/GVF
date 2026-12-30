@@ -24,6 +24,7 @@ Before making architectural or product decisions, read the authoritative specs:
      - Bundle **`@fontsource-variable/literata`** (book prose) and **`@fontsource-variable/inter`** (UI chrome) locally so the PWA stays 100% offline with authentic book typography.
      - Render `Prime` inline glosses as **Kindle Word Wise `<ruby>` interlinear glosses** tucked cleanly above the word—never inject parenthetical stress/definition clutter into the middle of narrative sentences.
      - Keep reading chrome whisper-quiet (borderless top actions, flat tonal surface stepping inspired by Readest, hairline scene progress bar).
+     - **Zero AI-slop decorative flourishes or manual walls:** Never put colored left accent stripes (`borderLeft`) on rounded cards, never stack dozens of empty progress-bar boxes, never write explanatory tutorial paragraphs inside tabs (make affordances self-evident; show real warming words instead of empty manual copy), never print defensive reassurance copy like "Progress never decays", and use substantial tactile controls (e.g., thick pill-tube `TubeSlider`) when a minimal screen anchors on one slider.
 
 3. **Astigmatism-Safe Theme:**
    - Follow OS `prefers-color-scheme` by default (`System`), with manual `System / Light / Dark` selection.
