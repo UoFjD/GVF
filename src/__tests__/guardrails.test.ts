@@ -42,6 +42,11 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
           withoutSplitRegex,
           `Middle-dot separator found in UI file ${filePath}`
         ).not.toContain('·');
+        // Pink-elephant rule: never mention word lists, flashcards, or Anki in user-facing UI
+        expect(
+          content,
+          `Pink-elephant wordlist/flashcard copy found in ${filePath}`
+        ).not.toMatch(/\b(word\s*lists?|flashcards?|anki)\b/i);
       }
       for (const pattern of FORBIDDEN_AUDIO_PATTERNS) {
         expect(content, `Audio pattern ${pattern} found in ${filePath}`).not.toMatch(

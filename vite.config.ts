@@ -12,10 +12,10 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'packs/**/*.json'],
       manifest: {
-        name: 'GREFF — Zero-Wordlist GRE Verbal Immersion',
+        name: 'GREFF',
         short_name: 'GREFF',
         description:
-          'Read modernized The Count of Monte Cristo to master Shorter GRE Verbal TC/SE without wordlists.',
+          'Read The Count of Monte Cristo while building GRE Verbal precision.',
         theme_color: '#1b1d21',
         background_color: '#1b1d21',
         display: 'standalone',

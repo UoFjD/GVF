@@ -43,18 +43,18 @@ export function Onboarding({
           </span>
         </header>
 
-        <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <section style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <h1
             style={{
               margin: 0,
               fontFamily: 'var(--font-serif)',
               fontSize: '30px',
-              lineHeight: 1.22,
+              lineHeight: 1.2,
               fontWeight: 500,
               color: 'var(--text-primary)',
             }}
           >
-            No word lists. Just read Monte Cristo.
+            The Count of Monte Cristo
           </h1>
           <p
             style={{
@@ -64,21 +64,18 @@ export function Onboarding({
               color: 'var(--text-secondary)',
             }}
           >
-            Built for fluent readers who never want to see another flashcard deck.
-            Set the Shorter-GRE Verbal score you actually need—we trim the rest away.
+            Choose your GRE Verbal target. The prose adapts quietly as you read.
           </p>
         </section>
 
         <section
           style={{
             background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
             borderRadius: '16px',
-            padding: '20px',
+            padding: '22px 20px',
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
-            boxShadow: 'var(--shadow-card)',
           }}
         >
           <div
