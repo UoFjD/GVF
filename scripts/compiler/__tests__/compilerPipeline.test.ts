@@ -220,7 +220,7 @@ describe('Stage 1 Compiler Pipeline Hardening', () => {
     expect(defaults.literaryThinking).toBe('medium');
     expect(defaults.judgeThinking).toBe('low');
     expect(defaults.serviceTier).toBe('flex');
-    expect(defaults.concurrency).toBe(2);
+    expect(defaults.concurrency).toBe(6);
 
     const stdOpts = parseArgs(['--acts', '1-3', '--service-tier', 'standard', '--skip-extras']);
     expect(stdOpts.actsSpec).toBe('1-3');
