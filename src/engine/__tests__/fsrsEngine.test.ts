@@ -1,0 +1,189 @@
+import { describe, expect, it } from 'vitest';
+import {
+  applyKnowItRetire,
+  applyLuckyGuessUndo,
+  createInitialWordState,
+  isColdProofEligible,
+  recordColdProofPass,
+  recordEchoGlidePass,
+  recordEchoPeek,
+  recordIgnitionOutcome,
+} from '../fsrsEngine';
+
+const NOW = new Date('2026-12-30T10:00:00Z').getTime();
+
+describe('FSRS Anti-False-Pass Engine', () => {
+  it('promotes an unassisted normal-latency Ignition hit as Good and records first scene context', () => {
+    const initial = createInitialWordState('obsequious', 'flattery-servility', NOW);
+    const result = recordIgnitionOutcome(initial, {
+      outcome: 'hit',
+      latencyMs: 2200,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'Danglars offered an obsequious bow.',
+      now: NOW,
+    });
+
+    expect(result.effectiveRating).toBe('good');
+    expect(result.state.tier).toBe('warm_1');
+    expect(result.state.unassistedHits).toBe(1);
+    expect(result.state.firstSceneId).toBe('act-01-s01');
+    expect(result.state.firstSceneSentence).toBe('Danglars offered an obsequious bow.');
+    expect(result.state.lastIgnitedSceneIndex).toBe(0);
+    expect(result.state.card.stability).toBeGreaterThan(0);
+  });
+
+  it('discounts thumb-mash (<450ms), wild hesitation (>9000ms), and whisper-assisted hits to Hard', () => {
+    const base = createInitialWordState('perfidious', 'deceit-betrayal', NOW);
+
+    const normal = recordIgnitionOutcome(base, {
+      outcome: 'hit',
+      latencyMs: 2000,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'A perfidious plan took shape.',
+      now: NOW,
+    });
+    const fast = recordIgnitionOutcome(base, {
+      outcome: 'hit',
+      latencyMs: 320,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'A perfidious plan took shape.',
+      now: NOW,
+    });
+    const slow = recordIgnitionOutcome(base, {
+      outcome: 'hit',
+      latencyMs: 11500,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'A perfidious plan took shape.',
+      now: NOW,
+    });
+    const assisted = recordIgnitionOutcome(base, {
+      outcome: 'hit',
+      latencyMs: 2000,
+      assisted: true,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'A perfidious plan took shape.',
+      now: NOW,
+    });
+
+    expect(fast.effectiveRating).toBe('hard');
+    expect(slow.effectiveRating).toBe('hard');
+    expect(assisted.effectiveRating).toBe('hard');
+    expect(assisted.state.unassistedHits).toBe(0);
+    expect(fast.state.card.stability).toBeLessThan(normal.state.card.stability);
+    expect(slow.state.card.stability).toBeLessThan(normal.state.card.stability);
+  });
+
+  it('logs Just peel, Miss, and Lucky guess undo as Again with refresher flag', () => {
+    const base = createInitialWordState('belie', 'contradiction-masking', NOW);
+
+    const peeled = recordIgnitionOutcome(base, {
+      outcome: 'peel',
+      latencyMs: 1500,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'His calm voice belied his panic.',
+      now: NOW,
+    });
+    expect(peeled.effectiveRating).toBe('again');
+    expect(peeled.state.needsRefresher).toBe(true);
+    expect(peeled.state.unassistedHits).toBe(0);
+    expect(peeled.state.lastIgnitedSceneIndex).toBe(0);
+
+    const hit = recordIgnitionOutcome(base, {
+      outcome: 'hit',
+      latencyMs: 1800,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'His calm voice belied his panic.',
+      now: NOW,
+    });
+    const undone = applyLuckyGuessUndo(hit.state, base, 0, NOW + 1000);
+    expect(undone.unassistedHits).toBe(0);
+    expect(undone.needsRefresher).toBe(true);
+    expect(undone.card.stability).toBeLessThan(hit.state.card.stability);
+  });
+
+  it('strictly caps silent Echo glide passes at stability <= 4.5d and blocks silent Cold-Proof graduation', () => {
+    let state = createInitialWordState('ingenuous', 'candor-innocence', NOW);
+    const firstHit = recordIgnitionOutcome(state, {
+      outcome: 'hit',
+      latencyMs: 1800,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'Edmond gave an ingenuous smile.',
+      now: NOW,
+    });
+    state = firstHit.state;
+
+    for (let i = 0; i < 40; i += 1) {
+      state = recordEchoGlidePass(state, NOW + (i + 1) * 3600_000);
+    }
+
+    expect(state.echoCount).toBe(40);
+    expect(state.card.stability).toBeLessThanOrEqual(4.5);
+    expect(isColdProofEligible(state)).toBe(false);
+  });
+
+  it('flags Echo peeks for refresher without shaming or deleting history', () => {
+    const base = createInitialWordState('taciturn', 'speech-reticence', NOW);
+    const peeked = recordEchoPeek(base);
+    expect(peeked.echoPeeked).toBe(true);
+    expect(peeked.needsRefresher).toBe(true);
+  });
+
+  it('requires stability >= 5d and >= 2 unassisted hits for Cold-Proof eligibility, and supports Know it fast-retire', () => {
+    let state = createInitialWordState('implacable', 'stubborn-unyielding', NOW);
+    const hit1 = recordIgnitionOutcome(state, {
+      outcome: 'hit',
+      latencyMs: 2000,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'Fernand harbored an implacable jealousy.',
+      now: NOW,
+    });
+    state = hit1.state;
+    expect(isColdProofEligible(state)).toBe(false);
+
+    const fourDaysLater = NOW + 4 * 86_400_000;
+    const hit2 = recordIgnitionOutcome(state, {
+      outcome: 'hit',
+      latencyMs: 1900,
+      assisted: false,
+      sceneId: 'act-01-s04',
+      sceneIndex: 3,
+      sentence: 'His implacable resentment lingered.',
+      now: fourDaysLater,
+    });
+    state = hit2.state;
+    expect(state.unassistedHits).toBe(2);
+    expect(state.tier).toBe('warm_2');
+    expect(state.card.stability).toBeGreaterThanOrEqual(5);
+    expect(isColdProofEligible(state)).toBe(true);
+
+    const proofed = recordColdProofPass(state, fourDaysLater + 10_000);
+    expect(proofed.coldProofed).toBe(true);
+    expect(proofed.tier).toBe('cold_proofed');
+    expect(isColdProofEligible(proofed)).toBe(false);
+
+    const retired = applyKnowItRetire(
+      createInitialWordState('candor', 'candor-innocence', NOW),
+      NOW
+    );
+    expect(retired.coldProofed).toBe(true);
+    expect(retired.tier).toBe('cold_proofed');
+    expect(retired.card.stability).toBeGreaterThanOrEqual(30);
+  });
+});
