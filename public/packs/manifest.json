@@ -7,194 +7,194 @@
   "clusters": [
     {
       "clusterId": "flattery-servility",
-      "name": "Flattery & Servility",
-      "subtitle": "Fawning posture toward power",
+      "name": "Sweet Talk",
+      "subtitle": "Trying too hard to please power",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "deceit-betrayal",
-      "name": "Deceit & Betrayal",
-      "subtitle": "Calculated treachery & guile",
+      "name": "Betrayal",
+      "subtitle": "Two-faced tricks and lying",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "candor-innocence",
-      "name": "Candor & Innocence",
-      "subtitle": "Unguarded honesty & naivete",
+      "name": "Open & Honest",
+      "subtitle": "Plain truth and trusting heart",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "arrogance-scorn",
-      "name": "Arrogance & Scorn",
-      "subtitle": "Haughty dismissal of others",
+      "name": "Looking Down",
+      "subtitle": "Proud and cold to others",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "hostility-malice",
-      "name": "Hostility & Malice",
-      "subtitle": "Bitter animosity & venom",
+      "name": "Bitter Anger",
+      "subtitle": "Deep hate and wanting harm",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "stubborn-unyielding",
-      "name": "Stubborn & Unyielding",
-      "subtitle": "Refusal to bend or forgive",
+      "name": "Stubborn",
+      "subtitle": "Refusing to bend or forgive",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "speech-reticence",
-      "name": "Reticence & Brevity",
-      "subtitle": "Sparse words & guarded silence",
+      "name": "Few Words",
+      "subtitle": "Quiet and guarded speech",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "speech-excess",
-      "name": "Loquacity & Bombast",
-      "subtitle": "Wordy bluster & empty grandness",
+      "name": "Nonstop Talk",
+      "subtitle": "Chatty or loud empty talk",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "praise-reverence",
-      "name": "Praise & Reverence",
-      "subtitle": "High esteem & tribute",
+      "name": "High Praise",
+      "subtitle": "Deep respect and admiration",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "blame-rebuke",
-      "name": "Blame & Rebuke",
-      "subtitle": "Sharp criticism & condemnation",
+      "name": "Harsh Blame",
+      "subtitle": "Sharp blame and criticism",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "caution-prudence",
-      "name": "Caution & Prudence",
-      "subtitle": "Measured foresight & restraint",
+      "name": "Careful",
+      "subtitle": "Weighing risks before acting",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "rashness-boldness",
-      "name": "Rashness & Audacity",
-      "subtitle": "Reckless daring & nerve",
+      "name": "Bold & Rushed",
+      "subtitle": "Acting fast without fear",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "apathy-detachment",
-      "name": "Apathy & Detachment",
-      "subtitle": "Cool indifference & autopilot",
+      "name": "Unbothered",
+      "subtitle": "Cool, distant, or by habit",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "generosity-mercy",
-      "name": "Magnanimity & Mercy",
-      "subtitle": "Noble forgiveness & largesse",
+      "name": "Big-Hearted",
+      "subtitle": "Generous and quick to forgive",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "greed-frugality",
-      "name": "Greed & Parsimony",
-      "subtitle": "Tight-fisted grasp & hunger",
+      "name": "Tight & Wanting",
+      "subtitle": "Tight with money or wanting more",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "fear-timidity",
-      "name": "Timidity & Dread",
-      "subtitle": "Cowardice & uneasy hesitation",
+      "name": "Fear & Doubt",
+      "subtitle": "Nervous worry and holding back",
       "targetDomain": "attitude_posture"
     },
     {
       "clusterId": "intensity-extremes",
-      "name": "Intensity & Extremes",
-      "subtitle": "Mild vs scorching degree",
+      "name": "Mild vs Fierce",
+      "subtitle": "Half-hearted to deeply intense",
       "targetDomain": "scalar_degree"
     },
     {
       "clusterId": "duration-fleeting",
-      "name": "Fleeting vs Enduring",
-      "subtitle": "Short-lived vs permanent",
+      "name": "Brief vs Lasting",
+      "subtitle": "Short-lived to permanent",
       "targetDomain": "scalar_degree"
     },
     {
       "clusterId": "abundance-scarcity",
-      "name": "Abundance & Scarcity",
-      "subtitle": "Overflow vs bare shortage",
+      "name": "Plenty vs Rare",
+      "subtitle": "Overflowing to barely any",
       "targetDomain": "scalar_degree"
     },
     {
       "clusterId": "clarity-obscurity",
-      "name": "Clarity & Obscurity",
-      "subtitle": "Lucid transparency vs fog",
+      "name": "Clear vs Unclear",
+      "subtitle": "Easy to see vs hard to read",
       "targetDomain": "scalar_degree"
     },
     {
       "clusterId": "severity-mildness",
-      "name": "Severity & Mildness",
-      "subtitle": "Harsh rigor vs gentle ease",
+      "name": "Harsh vs Gentle",
+      "subtitle": "Strict and severe vs mild",
       "targetDomain": "scalar_degree"
     },
     {
       "clusterId": "trivial-momentous",
-      "name": "Trivial vs Momentous",
-      "subtitle": "Weightless vs decisive stakes",
+      "name": "Minor vs Major",
+      "subtitle": "Tiny detail vs huge stakes",
       "targetDomain": "scalar_degree"
     },
     {
       "clusterId": "contradiction-masking",
-      "name": "Contradiction & Masking",
-      "subtitle": "Belie, gainsay & false fronts",
+      "name": "Hiding Truth",
+      "subtitle": "Masking, denying, or avoiding",
       "targetDomain": "logical_operator"
     },
     {
       "clusterId": "support-corroboration",
-      "name": "Support & Proof",
-      "subtitle": "Bolster, corroborate & vindicate",
+      "name": "Backing Up",
+      "subtitle": "Supporting and proving right",
       "targetDomain": "logical_operator"
     },
     {
       "clusterId": "mitigation-soothing",
-      "name": "Mitigation & Soothing",
-      "subtitle": "Assuage, mollify & temper",
+      "name": "Calming Down",
+      "subtitle": "Easing anger or softening harm",
       "targetDomain": "logical_operator"
     },
     {
       "clusterId": "worsening-provocation",
-      "name": "Worsening & Provocation",
-      "subtitle": "Exacerbate, foment & inflame",
+      "name": "Making Worse",
+      "subtitle": "Stirring up and heating trouble",
       "targetDomain": "logical_operator"
     },
     {
       "clusterId": "prevention-avoidance",
-      "name": "Prevention & Evasion",
-      "subtitle": "Forestall, preclude & eschew",
+      "name": "Blocking Early",
+      "subtitle": "Stopping trouble before it starts",
       "targetDomain": "logical_operator"
     },
     {
       "clusterId": "cause-consequence",
-      "name": "Cause & Consequence",
-      "subtitle": "Engender, precipitate & stem",
+      "name": "Sparking Action",
+      "subtitle": "Triggering fast chain reactions",
       "targetDomain": "logical_operator"
     },
     {
       "clusterId": "change-instability",
-      "name": "Shift & Volatility",
-      "subtitle": "Vacillate, mercurial & flux",
+      "name": "Mood Shifts",
+      "subtitle": "Swinging back and forth fast",
       "targetDomain": "logical_operator"
     },
     {
       "clusterId": "polysemy-restraint",
-      "name": "Polysemy: Limit & Check",
-      "subtitle": "Qualify, check & temper",
+      "name": "Holding Back",
+      "subtitle": "Second meanings of limit and check",
       "targetDomain": "polysemy_trap"
     },
     {
       "clusterId": "polysemy-stewardship",
-      "name": "Polysemy: Manage & Signal",
-      "subtitle": "Husband, brook & currency",
+      "name": "Careful Use",
+      "subtitle": "Second meanings of save and carry",
       "targetDomain": "polysemy_trap"
     },
     {
       "clusterId": "polysemy-judgment",
-      "name": "Polysemy: Stance & Craft",
-      "subtitle": "Disinterested, artless & plastic",
+      "name": "Hidden Senses",
+      "subtitle": "Familiar words with sharp twists",
       "targetDomain": "polysemy_trap"
     }
   ],

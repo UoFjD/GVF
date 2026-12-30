@@ -233,3 +233,30 @@ button {
   pointer-events: none;
   user-select: none;
 }
+
+/* Gentle organic orbital drift for SemanticConstellationMap orbs */
+@keyframes orb-drift-a {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(1.6px, -2.1px);
+  }
+}
+
+@keyframes orb-drift-b {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-1.8px, 1.8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-orb-drift {
+    animation: none !important;
+  }
+}

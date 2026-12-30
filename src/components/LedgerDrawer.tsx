@@ -17,7 +17,6 @@ import type {
   LexiconEntry,
   RecoverySnapshot,
   ThemePreference,
-  WordClass,
   WordState,
   XRayPassage,
 } from '../domain/schema';
@@ -25,16 +24,10 @@ import { clampTargetScore } from '../domain/triage';
 import { isColdProofEligible } from '../engine/fsrsEngine';
 import { decodeRecoveryCode, importBackupJson } from '../engine/storage';
 import { PronunciationGuide } from './PronunciationGuide';
+import { SemanticConstellationMap } from './SemanticConstellationMap';
 import { TubeSlider } from './TubeSlider';
 
 type LedgerTab = 'territory' | 'cold' | 'xray' | 'backup';
-
-const DOMAIN_GROUPS: Array<{ domain: WordClass; label: string }> = [
-  { domain: 'attitude_posture', label: 'Posture & Motive' },
-  { domain: 'scalar_degree', label: 'Degree & Scale' },
-  { domain: 'logical_operator', label: 'Logic & Action' },
-  { domain: 'polysemy_trap', label: 'Double Meanings' },
-];
 
 export interface LedgerDrawerProps {
   open: boolean;
@@ -227,12 +220,13 @@ export function LedgerDrawer({
               })
             }
             style={{
+              font: 'inherit',
+              lineHeight: 'inherit',
               background: st.coldProofed ? 'var(--success-soft)' : 'var(--accent-soft)',
               color: st.coldProofed ? 'var(--success-ink)' : 'var(--accent-ink)',
-              padding: '0 4px',
+              padding: '0 5px',
               borderRadius: '4px',
-              fontWeight: 600,
-              borderBottom: '1.5px solid currentColor',
+              fontWeight: 500,
             }}
           >
             {surface}
@@ -259,13 +253,6 @@ export function LedgerDrawer({
     }
     return nodes;
   };
-
-  const selectedCluster = selectedClusterId
-    ? clusters.find((c) => c.clusterId === selectedClusterId) ?? null
-    : null;
-  const selectedClusterBucket = selectedClusterId
-    ? clusterWords.get(selectedClusterId)
-    : null;
 
   return (
     <div
@@ -534,152 +521,15 @@ export function LedgerDrawer({
                 </button>
               )}
 
-              {/* Grouped Semantic Map — 4 clear conceptual families, tactile pills instead of 32 empty progress bars */}
-              <section style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-                {selectedCluster && selectedClusterBucket && (
-                  <div
-                    style={{
-                      padding: '14px 16px',
-                      borderRadius: '14px',
-                      background: 'var(--bg-surface)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '10px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <div>
-                        <div style={{ fontSize: '14px', fontWeight: 600 }}>
-                          {selectedCluster.name}
-                        </div>
-                        <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                          {selectedCluster.subtitle}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedClusterId(null)}
-                        aria-label="Close territory detail"
-                        style={{ color: 'var(--text-muted)' }}
-                      >
-                        <X size={15} strokeWidth={1.6} />
-                      </button>
-                    </div>
-                    {selectedClusterBucket.warm.length === 0 ? (
-                      <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
-                        No words met in this group yet.
-                      </p>
-                    ) : (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                        {selectedClusterBucket.warm.map((st) => {
-                          const lex = lexiconByWordId.get(st.wordId);
-                          return (
-                            <span
-                              key={st.wordId}
-                              style={{
-                                padding: '5px 10px',
-                                borderRadius: '8px',
-                                fontSize: '13px',
-                                fontFamily: 'var(--font-serif)',
-                                background: st.coldProofed
-                                  ? 'var(--success-soft)'
-                                  : 'var(--bg-chip)',
-                                color: st.coldProofed
-                                  ? 'var(--success-ink)'
-                                  : 'var(--text-primary)',
-                              }}
-                            >
-                              {lex?.lemma ?? st.wordId}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {DOMAIN_GROUPS.map((group) => {
-                  const groupClusters = clusters.filter(
-                    (c) => c.targetDomain === group.domain
-                  );
-                  return (
-                    <div
-                      key={group.domain}
-                      style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
-                    >
-                      <h3
-                        style={{
-                          margin: 0,
-                          fontSize: '11.5px',
-                          letterSpacing: '0.09em',
-                          textTransform: 'uppercase',
-                          color: 'var(--text-muted)',
-                          fontWeight: 600,
-                        }}
-                      >
-                        {group.label}
-                      </h3>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-                        {groupClusters.map((cluster) => {
-                          const bucket = clusterWords.get(cluster.clusterId);
-                          const warmCount = bucket?.warm.length ?? 0;
-                          const coldCount = bucket?.cold.length ?? 0;
-                          const isSelected = selectedClusterId === cluster.clusterId;
-
-                          const bg =
-                            coldCount > 0
-                              ? 'var(--success-soft)'
-                              : warmCount > 0
-                                ? 'var(--accent-soft)'
-                                : 'var(--bg-surface)';
-                          const color =
-                            coldCount > 0
-                              ? 'var(--success-ink)'
-                              : warmCount > 0
-                                ? 'var(--accent-ink)'
-                                : 'var(--text-muted)';
-
-                          return (
-                            <button
-                              key={cluster.clusterId}
-                              type="button"
-                              data-testid="cluster-tile"
-                              onClick={() =>
-                                setSelectedClusterId(isSelected ? null : cluster.clusterId)
-                              }
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '7px',
-                                padding: '8px 11px',
-                                borderRadius: '10px',
-                                background: bg,
-                                color,
-                                fontSize: '12.5px',
-                                fontWeight: warmCount > 0 ? 600 : 400,
-                                outline: isSelected ? '1.5px solid var(--accent)' : 'none',
-                              }}
-                            >
-                              <span>{cluster.name}</span>
-                              {warmCount > 0 && (
-                                <span
-                                  style={{
-                                    fontSize: '11px',
-                                    fontVariantNumeric: 'tabular-nums',
-                                    opacity: 0.85,
-                                  }}
-                                >
-                                  {warmCount}
-                                </span>
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })}
-              </section>
+              {/* Interactive 4-Sector Floating Constellation Map */}
+              <SemanticConstellationMap
+                clusters={clusters}
+                clusterWords={clusterWords}
+                lexiconByWordId={lexiconByWordId}
+                selectedClusterId={selectedClusterId}
+                onSelectCluster={setSelectedClusterId}
+                totalWarm={totalWarm}
+              />
             </>
           )}
 

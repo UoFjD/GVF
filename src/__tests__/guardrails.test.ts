@@ -48,11 +48,15 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
           content,
           `Pink-elephant wordlist/flashcard copy found in ${filePath}`
         ).not.toMatch(/\b(word\s*lists?|flashcards?|anki|never decays)\b/i);
-        // No colored left accent stripe on rounded cards
+        // No one-sided colored stripes on rounded cards/pills (borderLeft / borderBottom on rounded spans)
         expect(
           content,
           `Colored borderLeft stripe found in ${filePath}`
         ).not.toContain('borderLeft:');
+        expect(
+          content,
+          `Colored borderBottom stripe found in ${filePath}`
+        ).not.toContain('borderBottom:');
       }
       for (const pattern of FORBIDDEN_AUDIO_PATTERNS) {
         expect(content, `Audio pattern ${pattern} found in ${filePath}`).not.toMatch(
@@ -76,6 +80,20 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
     const vocab = loadDefiningVocab();
     expect(vocab.size).toBeGreaterThanOrEqual(6000);
     expect(vocab.size).toBeLessThanOrEqual(8000);
+
+    const manifest = JSON.parse(
+      readFileSync(join(process.cwd(), 'public', 'packs', 'manifest.json'), 'utf-8')
+    );
+    for (const cluster of manifest.clusters) {
+      expect(
+        findNonDefiningWords(cluster.name),
+        `Out-of-frequency word in cluster name "${cluster.name}"`
+      ).toEqual([]);
+      expect(
+        findNonDefiningWords(cluster.subtitle),
+        `Out-of-frequency word in cluster subtitle "${cluster.subtitle}"`
+      ).toEqual([]);
+    }
 
     const act1 = JSON.parse(
       readFileSync(join(process.cwd(), 'public', 'packs', 'acts', 'act-01.json'), 'utf-8')

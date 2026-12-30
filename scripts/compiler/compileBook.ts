@@ -832,6 +832,17 @@ function validateCompiledPacks(): void {
     readFileSync(join(packsDir, 'manifest.json'), 'utf-8')
   );
   const manifest = BookManifestSchema.parse(manifestRaw);
+  for (const cluster of manifest.clusters) {
+    const oov = [
+      ...findNonDefiningWords(cluster.name),
+      ...findNonDefiningWords(cluster.subtitle),
+    ];
+    if (oov.length > 0) {
+      throw new Error(
+        `Out-of-frequency word(s) [${oov.join(', ')}] in cluster ${cluster.clusterId}`
+      );
+    }
+  }
 
   const lexiconRaw = JSON.parse(
     readFileSync(join(packsDir, 'lexicon.json'), 'utf-8')
