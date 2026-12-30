@@ -93,7 +93,7 @@
               "chips": [
                 {
                   "id": "c1",
-                  "text": "anxious dread about bad news",
+                  "text": "anxious fear about bad news",
                   "isCorrect": true
                 },
                 {
@@ -207,17 +207,17 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "erase every trace of gloom",
+                  "text": "erase every trace of sadness",
                   "isCorrect": false
                 },
                 {
                   "id": "c2",
-                  "text": "inspect and verify the gloom",
+                  "text": "inspect and verify the sadness",
                   "isCorrect": false
                 },
                 {
                   "id": "c1",
-                  "text": "hold back and restrain gloom",
+                  "text": "hold back and restrain sadness",
                   "isCorrect": true
                 }
               ],
@@ -261,7 +261,7 @@
               "chips": [
                 {
                   "id": "c2",
-                  "text": "clumsy grief lacking basic manners",
+                  "text": "awkward grief lacking basic manners",
                   "isCorrect": false
                 },
                 {
@@ -331,7 +331,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "lukewarm and quickly brushed aside",
+                  "text": "half-hearted and quickly brushed aside",
                   "isCorrect": true
                 }
               ],
@@ -380,7 +380,7 @@
                 },
                 {
                   "id": "c2",
-                  "text": "lingering through the whole talk",
+                  "text": "lasting through the whole talk",
                   "isCorrect": false
                 },
                 {
@@ -423,13 +423,13 @@
               "rawPhrase": "routine",
               "escalatedPhrase": "perfunctory",
               "stressGuide": "pur·FUNGK·tuh·ree",
-              "primeGloss": "on autopilot",
+              "primeGloss": "by habit",
               "whisperNudge": "Morrel says the polite line out of habit, not real heart.",
               "promptText": "What posture defines Morrel's sympathy here?",
               "chips": [
                 {
                   "id": "c2",
-                  "text": "bitter resentment toward young sailors",
+                  "text": "bitter bitter anger toward young sailors",
                   "isCorrect": false
                 },
                 {
@@ -499,7 +499,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "muddled and hard to follow",
+                  "text": "confused and hard to follow",
                   "isCorrect": false
                 }
               ],
@@ -716,7 +716,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "deep, lasting bitterness and resentment",
+                  "text": "deep, lasting bitterness and bitter anger",
                   "isCorrect": true
                 },
                 {
@@ -873,13 +873,13 @@
               "rawPhrase": "cunning",
               "escalatedPhrase": "guile",
               "stressGuide": "GYL",
-              "primeGloss": "sly tricks",
+              "primeGloss": "clever tricks",
               "whisperNudge": "This isn't accidental phrasing; it's practiced, manipulative craft.",
               "promptText": "What tool does Danglars use to lie?",
               "chips": [
                 {
                   "id": "c3",
-                  "text": "nervous clumsiness under sharp questioning",
+                  "text": "nervous awkwardness under sharp questioning",
                   "isCorrect": false
                 },
                 {
@@ -889,7 +889,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "sly, practiced sly tricks and lies",
+                  "text": "clever, practiced clever tricks and lies",
                   "isCorrect": true
                 }
               ],
@@ -949,7 +949,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "smug superiority looking down on others",
+                  "text": "self-satisfied superiority looking down on others",
                   "isCorrect": true
                 }
               ],
@@ -1041,7 +1041,7 @@
               "rawPhrase": "hedging",
               "escalatedPhrase": "equivocating",
               "stressGuide": "i·KWIV·uh·kay·ting",
-              "primeGloss": "dodge truth",
+              "primeGloss": "avoid truth",
               "whisperNudge": "Edmond gives a straight answer instead of hiding behind double-talk.",
               "promptText": "What does Edmond refuse to do here?",
               "chips": [
@@ -1057,7 +1057,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "dodge truth with slippery language",
+                  "text": "dodge truth with tricky language",
                   "isCorrect": true
                 }
               ],
@@ -1117,7 +1117,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "arrogantly boasting of royal ties",
+                  "text": "arrogantly bragging of royal ties",
                   "isCorrect": false
                 }
               ],
@@ -1209,7 +1209,7 @@
               "rawPhrase": "brutal",
               "escalatedPhrase": "draconian",
               "stressGuide": "dray·KOH·nee·un",
-              "primeGloss": "way too harsh",
+              "primeGloss": "way too strict",
               "whisperNudge": "Royalist courts didn't hand out polite fines for visiting Napoleon.",
               "promptText": "How severe is the royalist punishment here?",
               "chips": [
@@ -1280,7 +1280,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "easing and calming lingering doubts",
+                  "text": "easing and calming lasting doubts",
                   "isCorrect": true
                 },
                 {
@@ -1394,12 +1394,12 @@
                 },
                 {
                   "id": "c2",
-                  "text": "slightly hazy around the edges",
+                  "text": "slightly foggy around the edges",
                   "isCorrect": false
                 },
                 {
                   "id": "c1",
-                  "text": "murky and impossible to see through",
+                  "text": "unclear and impossible to see through",
                   "isCorrect": true
                 }
               ],
@@ -1725,7 +1725,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "hoarded greedily for sheer power",
+                  "text": "saved up greedily for sheer power",
                   "isCorrect": false
                 },
                 {
@@ -1827,7 +1827,7 @@
               "rawPhrase": "frankness",
               "escalatedPhrase": "candor",
               "stressGuide": "KAN·dur",
-              "primeGloss": "blunt honesty",
+              "primeGloss": "open honesty",
               "whisperNudge": "Edmond hides nothing—not even that the late captain was illiterate.",
               "promptText": "What quality marks Edmond's reply here?",
               "chips": [
@@ -1838,7 +1838,7 @@
                 },
                 {
                   "id": "c2",
-                  "text": "careful tact sparing people's feelings",
+                  "text": "careful careful politeness sparing people's feelings",
                   "isCorrect": false
                 },
                 {
@@ -2061,17 +2061,17 @@
               "chips": [
                 {
                   "id": "c2",
-                  "text": "anchored a boat beside grievance",
+                  "text": "anchored a boat beside complaint",
                   "isCorrect": false
                 },
                 {
                   "id": "c1",
-                  "text": "kept and nursed a grievance",
+                  "text": "kept and nursed a complaint",
                   "isCorrect": true
                 },
                 {
                   "id": "c3",
-                  "text": "broadcast a loud public grievance",
+                  "text": "broadcast a loud public complaint",
                   "isCorrect": false
                 }
               ],
@@ -2109,7 +2109,7 @@
               "rawPhrase": "a fair",
               "escalatedPhrase": "a disinterested",
               "stressGuide": "dis·IN·tri·stid",
-              "primeGloss": "unbiased",
+              "primeGloss": "fair, neutral",
               "whisperNudge": "Classic GRE trap: Morrel doesn't want a bored judge—he wants an impartial one.",
               "promptText": "What kind of judgment does Morrel want?",
               "chips": [
@@ -2223,7 +2223,7 @@
               "rawPhrase": "impulsive",
               "escalatedPhrase": "impetuous",
               "stressGuide": "im·PECH·oo·us",
-              "primeGloss": "impulsive",
+              "primeGloss": "too quick",
               "whisperNudge": "Challenging a shipmate to a sword fight without thinking twice.",
               "promptText": "How did Edmond act in that moment?",
               "chips": [
@@ -2363,7 +2363,7 @@
               "chips": [
                 {
                   "id": "c1",
-                  "text": "deep, festering bitter resentment",
+                  "text": "deep, festering bitter bitter anger",
                   "isCorrect": true
                 },
                 {
@@ -2411,7 +2411,7 @@
               "rawPhrase": "rushed",
               "escalatedPhrase": "impetuous",
               "stressGuide": "im·PECH·oo·us",
-              "primeGloss": "impulsive",
+              "primeGloss": "too quick",
               "whisperNudge": "Think of sudden momentum overtaking caution on the stairs.",
               "promptText": "How does 'impetuous' frame Edmond's climb up the stairs?",
               "chips": [
@@ -2422,7 +2422,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "impulsive, headlong physical haste",
+                  "text": "impulsive, rushed physical rush",
                   "isCorrect": true
                 },
                 {
@@ -2753,7 +2753,7 @@
               "chips": [
                 {
                   "id": "c2",
-                  "text": "lingering for several weeks",
+                  "text": "lasting for several weeks",
                   "isCorrect": false
                 },
                 {
@@ -2813,7 +2813,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "cryptic and tangled in riddles",
+                  "text": "cryptic and messy in puzzles",
                   "isCorrect": false
                 },
                 {
@@ -2861,7 +2861,7 @@
               "rawPhrase": "frank honesty",
               "escalatedPhrase": "candor",
               "stressGuide": "KAN·der",
-              "primeGloss": "blunt honesty",
+              "primeGloss": "open honesty",
               "whisperNudge": "Edmond admits mixed feelings openly without spinning them.",
               "promptText": "What posture does 'candor' describe in Edmond's confession?",
               "chips": [
@@ -2872,12 +2872,12 @@
                 },
                 {
                   "id": "c3",
-                  "text": "guarded, evasive tact",
+                  "text": "guarded, evasive careful politeness",
                   "isCorrect": false
                 },
                 {
                   "id": "c2",
-                  "text": "loud boasting about promotion",
+                  "text": "loud bragging about promotion",
                   "isCorrect": false
                 }
               ],
@@ -2991,7 +2991,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "lukewarm and half-hearted",
+                  "text": "half-hearted and half-hearted",
                   "isCorrect": true
                 }
               ],
@@ -3089,7 +3089,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "lavish and overflowing",
+                  "text": "generous and overflowing",
                   "isCorrect": false
                 },
                 {
@@ -3099,7 +3099,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "barely enough, strikingly scarce",
+                  "text": "barely enough, strikingly rare",
                   "isCorrect": true
                 }
               ],
@@ -3322,7 +3322,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "hoarded out of greedy miserliness",
+                  "text": "saved up out of greedy miserliness",
                   "isCorrect": false
                 },
                 {
@@ -3382,12 +3382,12 @@
                 },
                 {
                   "id": "c3",
-                  "text": "scarce and tightly rationed",
+                  "text": "rare and tightly rationed",
                   "isCorrect": false
                 },
                 {
                   "id": "c1",
-                  "text": "abundant and generously plentiful",
+                  "text": "abundant and generously plenty",
                   "isCorrect": true
                 }
               ],
@@ -3431,7 +3431,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "reckless and eager to boast",
+                  "text": "reckless and eager to brag",
                   "isCorrect": false
                 },
                 {
@@ -3593,7 +3593,7 @@
               "rawPhrase": "surface-level",
               "escalatedPhrase": "perfunctory",
               "stressGuide": "per·FUNGK·tuh·ree",
-              "primeGloss": "on autopilot",
+              "primeGloss": "by habit",
               "whisperNudge": "Edmond does the bare minimum of politeness just to keep peace.",
               "promptText": "What attitude marks 'perfunctory' politeness at the door?",
               "chips": [
@@ -3653,7 +3653,7 @@
               "rawPhrase": "chatty",
               "escalatedPhrase": "garrulous",
               "stressGuide": "GAR·uh·lus",
-              "primeGloss": "over-talkative",
+              "primeGloss": "talks nonstop",
               "whisperNudge": "Caderousse runs his mouth easily about everything on the docks.",
               "promptText": "What speech habit does 'garrulous' spotlight in Caderousse?",
               "chips": [
@@ -3664,7 +3664,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "tight-lipped, cautious brevity",
+                  "text": "tight-lipped, cautious briefness",
                   "isCorrect": false
                 },
                 {
@@ -3707,7 +3707,7 @@
               "rawPhrase": "greedy",
               "escalatedPhrase": "covetous",
               "stressGuide": "KUV·uh·tus",
-              "primeGloss": "greedy for",
+              "primeGloss": "jealous, wanting",
               "whisperNudge": "His eyes lock onto Edmond's pile of coins with hungry envy.",
               "promptText": "What desire drives Caderousse's 'covetous' stare at the coins?",
               "chips": [
@@ -3767,7 +3767,7 @@
               "chips": [
                 {
                   "id": "c2",
-                  "text": "smug, arrogant bragging",
+                  "text": "self-satisfied, arrogant bragging",
                   "isCorrect": false
                 },
                 {
@@ -3821,7 +3821,7 @@
               "rawPhrase": "practiced slyness",
               "escalatedPhrase": "guile",
               "stressGuide": "GYL",
-              "primeGloss": "sly tricks",
+              "primeGloss": "clever tricks",
               "whisperNudge": "Caderousse masks hurt pride under practiced slickness.",
               "promptText": "What tactic does 'guile' reveal behind Caderousse's refusal?",
               "chips": [
@@ -3881,7 +3881,7 @@
               "chips": [
                 {
                   "id": "c1",
-                  "text": "too eager to please, over-eager flattery",
+                  "text": "too eager to please, over-eager sweet talk",
                   "isCorrect": true
                 },
                 {
@@ -3945,7 +3945,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "flexible and easily swayed",
+                  "text": "flexible and easily moved",
                   "isCorrect": false
                 }
               ],
@@ -3995,7 +3995,7 @@
               "chips": [
                 {
                   "id": "c1",
-                  "text": "genuine, free of sly tricks",
+                  "text": "genuine, free of clever tricks",
                   "isCorrect": true
                 },
                 {
@@ -4005,7 +4005,7 @@
                 },
                 {
                   "id": "c2",
-                  "text": "clumsy and lacking artistic skill",
+                  "text": "awkward and lacking artistic skill",
                   "isCorrect": false
                 }
               ],
@@ -4049,7 +4049,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "studies it from afar",
+                  "text": "studies it from far away",
                   "isCorrect": false
                 },
                 {
@@ -4097,13 +4097,13 @@
               "rawPhrase": "gave slippery hints",
               "escalatedPhrase": "equivocated",
               "stressGuide": "i·KWIV·uh·kay·tid",
-              "primeGloss": "dodge truth",
+              "primeGloss": "avoid truth",
               "whisperNudge": "He neither confirms nor denies, leaving Edmond twisting.",
               "promptText": "What did Caderousse do when he 'equivocated' under pressure?",
               "chips": [
                 {
                   "id": "c1",
-                  "text": "used slippery, ambiguous language",
+                  "text": "used tricky, ambiguous language",
                   "isCorrect": true
                 },
                 {
@@ -4385,7 +4385,7 @@
               "chips": [
                 {
                   "id": "c1",
-                  "text": "smug, looking down on others",
+                  "text": "self-satisfied, looking down on others",
                   "isCorrect": true
                 },
                 {
@@ -4655,13 +4655,13 @@
               "rawPhrase": "penny-pinching",
               "escalatedPhrase": "parsimonious",
               "stressGuide": "par·si·MOH·nee·us",
-              "primeGloss": "very stingy",
+              "primeGloss": "too cheap",
               "whisperNudge": "He gladly drinks wine as long as someone else picks up the tab.",
               "promptText": "What habit does 'parsimonious' highlight when Caderousse makes Danglars pay?",
               "chips": [
                 {
                   "id": "c3",
-                  "text": "lavish, carefree generosity",
+                  "text": "generous, carefree generosity",
                   "isCorrect": false
                 },
                 {
@@ -4709,7 +4709,7 @@
               "rawPhrase": "unbiased",
               "escalatedPhrase": "disinterested",
               "stressGuide": "dis·IN·tuh·res·tid",
-              "primeGloss": "unbiased",
+              "primeGloss": "fair, neutral",
               "whisperNudge": "Watch out for the everyday confusion with 'bored'—they pose as neutral judges.",
               "promptText": "What does 'disinterested' mean as they pose as neutral onlookers?",
               "chips": [
@@ -4855,7 +4855,7 @@
                 },
                 {
                   "id": "c2",
-                  "text": "plentiful enough to store away",
+                  "text": "plenty enough to store away",
                   "isCorrect": false
                 },
                 {
@@ -4958,7 +4958,7 @@
               "rawPhrase": "blunt honesty",
               "escalatedPhrase": "candor",
               "stressGuide": "KAN·der",
-              "primeGloss": "blunt honesty",
+              "primeGloss": "open honesty",
               "whisperNudge": "Zero sugarcoating, zero hatred.",
               "promptText": "What posture shapes Mercédès's reply?",
               "chips": [
@@ -5191,12 +5191,12 @@
                 },
                 {
                   "id": "c2",
-                  "text": "clumsy awkwardness in social settings",
+                  "text": "awkward awkwardness in social settings",
                   "isCorrect": false
                 },
                 {
                   "id": "c3",
-                  "text": "polished flattery meant to charm",
+                  "text": "polished sweet talk meant to charm",
                   "isCorrect": false
                 }
               ],
@@ -5684,7 +5684,7 @@
               "rawPhrase": "untrustworthy",
               "escalatedPhrase": "perfidious",
               "stressGuide": "per·FID·ee·us",
-              "primeGloss": "backstabbing",
+              "primeGloss": "betraying",
               "whisperNudge": "Breaking trust when you rely on it.",
               "promptText": "What trait does Fernand pin on Edmond and the sea?",
               "chips": [
@@ -5700,7 +5700,7 @@
                 },
                 {
                   "id": "c2",
-                  "text": "careless clumsiness without ill intent",
+                  "text": "careless awkwardness without ill intent",
                   "isCorrect": false
                 }
               ],
@@ -5754,7 +5754,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "nervous dread of looming trouble",
+                  "text": "nervous fear of looming trouble",
                   "isCorrect": false
                 }
               ],
@@ -5792,13 +5792,13 @@
               "rawPhrase": "dodge the truth",
               "escalatedPhrase": "equivocate",
               "stressGuide": "ih·KWIV·uh·kayt",
-              "primeGloss": "dodge truth",
+              "primeGloss": "avoid truth",
               "whisperNudge": "Using slippery words to hide truth.",
               "promptText": "What deceptive tactic does Mercédès refuse to use?",
               "chips": [
                 {
                   "id": "c2",
-                  "text": "boasting loudly of future triumphs",
+                  "text": "bragging loudly of future triumphs",
                   "isCorrect": false
                 },
                 {
@@ -5808,7 +5808,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "speaking bluntly without any tact",
+                  "text": "speaking bluntly without any careful politeness",
                   "isCorrect": false
                 }
               ],
@@ -6150,7 +6150,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "sly and guarded with secrets",
+                  "text": "clever and guarded with secrets",
                   "isCorrect": false
                 }
               ],
@@ -6194,7 +6194,7 @@
               "chips": [
                 {
                   "id": "c1",
-                  "text": "anxious dread and nervous alarm",
+                  "text": "anxious fear and nervous alarm",
                   "isCorrect": true
                 },
                 {
@@ -6248,7 +6248,7 @@
               "chips": [
                 {
                   "id": "c2",
-                  "text": "reckless haste ignoring clear danger",
+                  "text": "reckless rush ignoring clear danger",
                   "isCorrect": false
                 },
                 {
@@ -6367,7 +6367,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "timid flattery to buy safety",
+                  "text": "timid sweet talk to buy safety",
                   "isCorrect": false
                 },
                 {
@@ -6584,7 +6584,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "broadcast and boast to crowds",
+                  "text": "broadcast and brag to crowds",
                   "isCorrect": false
                 },
                 {
@@ -6638,7 +6638,7 @@
               "rawPhrase": "mechanical",
               "escalatedPhrase": "perfunctory",
               "stressGuide": "per·FUNGK·tuh·ree",
-              "primeGloss": "on autopilot",
+              "primeGloss": "by habit",
               "whisperNudge": "Going through the motions with zero heart.",
               "promptText": "What attitude marks Fernand's nod?",
               "chips": [
@@ -6806,7 +6806,7 @@
               "rawPhrase": "trickery",
               "escalatedPhrase": "guile",
               "stressGuide": "GYL",
-              "primeGloss": "sly tricks",
+              "primeGloss": "clever tricks",
               "whisperNudge": "A gentle smile hiding sharp traps.",
               "promptText": "What sits behind Danglars's gentle smile?",
               "chips": [
@@ -6817,12 +6817,12 @@
                 },
                 {
                   "id": "c1",
-                  "text": "sly cunning disguised as charm",
+                  "text": "clever cunning disguised as charm",
                   "isCorrect": true
                 },
                 {
                   "id": "c3",
-                  "text": "clumsy panic under sudden questioning",
+                  "text": "awkward panic under sudden questioning",
                   "isCorrect": false
                 }
               ],
@@ -6990,7 +6990,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "lukewarm and lacking real fire",
+                  "text": "half-hearted and lacking real fire",
                   "isCorrect": true
                 }
               ],
@@ -7034,7 +7034,7 @@
               "rawPhrase": "unbiased",
               "escalatedPhrase": "disinterested",
               "stressGuide": "dis·IN·ter·es·tid",
-              "primeGloss": "unbiased",
+              "primeGloss": "fair, neutral",
               "whisperNudge": "Acting impartial—not acting bored.",
               "promptText": "What pose is Danglars faking as the disinterested friend?",
               "chips": [
@@ -7142,7 +7142,7 @@
               "rawPhrase": "overly talkative",
               "escalatedPhrase": "garrulous",
               "stressGuide": "GAR·uh·lus",
-              "primeGloss": "over-talkative",
+              "primeGloss": "talks nonstop",
               "whisperNudge": "Too much wine, too many words.",
               "promptText": "What speaking habit takes over Caderousse's tongue?",
               "chips": [
@@ -7158,7 +7158,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "crisp brevity stating pure facts",
+                  "text": "crisp briefness stating pure facts",
                   "isCorrect": false
                 }
               ],
@@ -7289,7 +7289,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "smug disdain toward an inferior",
+                  "text": "self-satisfied disdain toward an inferior",
                   "isCorrect": true
                 },
                 {
@@ -7452,7 +7452,7 @@
               "rawPhrase": "talkative",
               "escalatedPhrase": "garrulous",
               "stressGuide": "GAIR·uh·lus",
-              "primeGloss": "over-talkative",
+              "primeGloss": "talks nonstop",
               "whisperNudge": "Caderousse has been singing and chattering nonstop over his wine.",
               "promptText": "What speech habit defines a 'garrulous' tailor?",
               "chips": [
@@ -7468,7 +7468,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "boasting with theatrical grandiloquence",
+                  "text": "bragging with theatrical grandiloquence",
                   "isCorrect": false
                 }
               ],
@@ -7734,7 +7734,7 @@
               "rawPhrase": "rebellious",
               "escalatedPhrase": "recalcitrant",
               "stressGuide": "ri·KAL·si·trunt",
-              "primeGloss": "defiant",
+              "primeGloss": "refusing orders",
               "whisperNudge": "Told to shut up, Caderousse does the exact opposite and toasts Edmond.",
               "promptText": "How does a 'recalcitrant' guest respond to orders?",
               "chips": [
@@ -7804,7 +7804,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "long-held bitter resentment",
+                  "text": "long-held bitter bitter anger",
                   "isCorrect": true
                 }
               ],
@@ -7842,7 +7842,7 @@
               "rawPhrase": "hedged",
               "escalatedPhrase": "equivocated",
               "stressGuide": "ih·KWIV·uh·kayt",
-              "primeGloss": "dodge truth",
+              "primeGloss": "avoid truth",
               "whisperNudge": "Cornered about hating Dantès, Danglars slips sideways behind vague excuses.",
               "promptText": "What is Danglars doing when he 'equivocated'?",
               "chips": [
@@ -7896,7 +7896,7 @@
               "rawPhrase": "a neutral",
               "escalatedPhrase": "a disinterested",
               "stressGuide": "dis·IN·ter·est·ed",
-              "primeGloss": "unbiased",
+              "primeGloss": "fair, neutral",
               "whisperNudge": "Danglars insists he has no personal stake in Dantès's downfall.",
               "promptText": "What does 'disinterested' claim about Danglars?",
               "chips": [
@@ -7962,7 +7962,7 @@
               "chips": [
                 {
                   "id": "c2",
-                  "text": "plentiful and widely shared",
+                  "text": "plenty and widely shared",
                   "isCorrect": false
                 },
                 {
@@ -8016,7 +8016,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "clumsy prank without real stakes",
+                  "text": "awkward prank without real stakes",
                   "isCorrect": false
                 },
                 {
@@ -8178,7 +8178,7 @@
               "rawPhrase": "cunning",
               "escalatedPhrase": "guile",
               "stressGuide": "GYLE",
-              "primeGloss": "sly tricks",
+              "primeGloss": "clever tricks",
               "whisperNudge": "Danglars boasts about his practiced talent for crooked, clever schemes.",
               "promptText": "What trait does 'guile' highlight in Danglars?",
               "chips": [
@@ -8194,7 +8194,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "sly trickery disguised as charm",
+                  "text": "clever trickery disguised as charm",
                   "isCorrect": true
                 }
               ],
@@ -8298,7 +8298,7 @@
               "chips": [
                 {
                   "id": "c3",
-                  "text": "faintly hinted at from afar",
+                  "text": "faintly hinted at from far away",
                   "isCorrect": false
                 },
                 {
@@ -8308,7 +8308,7 @@
                 },
                 {
                   "id": "c2",
-                  "text": "murky and tangled in riddles",
+                  "text": "unclear and messy in puzzles",
                   "isCorrect": false
                 }
               ],
@@ -8411,7 +8411,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "lingering for several long days",
+                  "text": "lasting for several long days",
                   "isCorrect": false
                 },
                 {
@@ -8471,7 +8471,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "hazy yet still partly readable",
+                  "text": "foggy yet still partly readable",
                   "isCorrect": false
                 },
                 {
@@ -8514,7 +8514,7 @@
               "rawPhrase": "rash",
               "escalatedPhrase": "impetuous",
               "stressGuide": "im·PECH·oo·us",
-              "primeGloss": "impulsive",
+              "primeGloss": "too quick",
               "whisperNudge": "Fernand leaps up without thinking through the courtroom fallout.",
               "promptText": "What drives 'impetuous' haste?",
               "chips": [
@@ -8525,7 +8525,7 @@
                 },
                 {
                   "id": "c1",
-                  "text": "rushing headlong without thinking",
+                  "text": "rushing rushed without thinking",
                   "isCorrect": true
                 },
                 {
@@ -8806,7 +8806,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "careless blunder made in haste",
+                  "text": "careless blunder made in rush",
                   "isCorrect": false
                 }
               ],
@@ -8850,13 +8850,13 @@
               "rawPhrase": "casual",
               "escalatedPhrase": "perfunctory",
               "stressGuide": "per·FUNK·tuh·ree",
-              "primeGloss": "on autopilot",
+              "primeGloss": "by habit",
               "whisperNudge": "Danglars folds a man's death warrant as casually as sealing a routine receipt.",
               "promptText": "What mood sits behind 'perfunctory' ease?",
               "chips": [
                 {
                   "id": "c2",
-                  "text": "sweating every detail with dread",
+                  "text": "sweating every detail with fear",
                   "isCorrect": false
                 },
                 {
@@ -9186,7 +9186,7 @@
               "rawPhrase": "a bold",
               "escalatedPhrase": "an audacious",
               "stressGuide": "aw·DAY·shus",
-              "primeGloss": "wildly bold",
+              "primeGloss": "very bold",
               "whisperNudge": "Climbing a church bell tower hungover takes nerve mixed with reckless swagger.",
               "promptText": "What flavor of nerve makes a bet 'audacious'?",
               "chips": [
@@ -9251,7 +9251,7 @@
                 },
                 {
                   "id": "c3",
-                  "text": "hesitant and easily swayed",
+                  "text": "hesitant and easily moved",
                   "isCorrect": false
                 },
                 {
@@ -9408,7 +9408,7 @@
               "rawPhrase": "harsh",
               "escalatedPhrase": "draconian",
               "stressGuide": "druh·KOH·nee·un",
-              "primeGloss": "way too harsh",
+              "primeGloss": "way too strict",
               "whisperNudge": "Danglars counts on the state's merciless political prisons to crush Dantès.",
               "promptText": "Where does 'draconian' sit on the severity scale?",
               "chips": [

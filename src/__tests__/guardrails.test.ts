@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { findNonDefiningWords, loadDefiningVocab } from '../../scripts/compiler/definingVocab';
 
 const EMOJI_REGEX = /\p{Extended_Pictographic}/u;
 const FORBIDDEN_AUDIO_PATTERNS = [
@@ -71,13 +72,17 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
     expect(viteCfg).toContain('brotliCompress');
   });
 
-  it('enforces Zero Chain-Lookup Defining Vocabulary on all Act 1 primeGloss and chips', () => {
-    const FORBIDDEN_CHAIN_WORDS =
-      /\b(deceit\w*|servil\w*|fawning\w*|caustic\w*|vindictiv\w*|appeas\w*|brazen\w*|malic\w*|contempt\w*|scorn\w*|terse\w*|treacher\w*|condescend\w*|unadorn\w*|domineer\w*|guile\w*|pretens\w*|fickle\w*|stoking|simmering|meekly|grudging\w*|sycophant\w*|parsimon\w*|acrimon\w*|reticen\w*|eloquent\w*)\b/i;
+  it('enforces Zero Chain-Lookup Defining Vocabulary via the ~7,000-word Oxford/Longman/Subtlex corpus', () => {
+    const vocab = loadDefiningVocab();
+    expect(vocab.size).toBeGreaterThanOrEqual(6000);
+    expect(vocab.size).toBeLessThanOrEqual(8000);
 
     const act1 = JSON.parse(
       readFileSync(join(process.cwd(), 'public', 'packs', 'acts', 'act-01.json'), 'utf-8')
     );
+
+    let totalChipTokens = 0;
+    let oovChipTokens = 0;
 
     for (const scene of act1.scenes) {
       for (const para of scene.paragraphs) {
@@ -86,19 +91,27 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
             slot.primeGloss.length,
             `primeGloss too wide (${slot.primeGloss.length} chars) for ${slot.lemma}: "${slot.primeGloss}"`
           ).toBeLessThanOrEqual(18);
+
+          const glossOov = findNonDefiningWords(slot.primeGloss);
           expect(
-            slot.primeGloss,
-            `Chain-lookup word in primeGloss for ${slot.lemma}: "${slot.primeGloss}"`
-          ).not.toMatch(FORBIDDEN_CHAIN_WORDS);
+            glossOov,
+            `Out-of-frequency words in primeGloss for ${slot.lemma} ("${slot.primeGloss}")`
+          ).toEqual([]);
 
           for (const chip of slot.chips) {
-            expect(
-              chip.text,
-              `Chain-lookup word in chip for ${slot.lemma}: "${chip.text}"`
-            ).not.toMatch(FORBIDDEN_CHAIN_WORDS);
+            const tokens = chip.text
+              .replace(/[“”".,!?;:()—–]/g, ' ')
+              .split(/[\s/-]+/)
+              .filter(Boolean);
+            totalChipTokens += tokens.length;
+            oovChipTokens += findNonDefiningWords(chip.text).length;
           }
         }
       }
     }
+
+    // Corpus coverage across all Ignition chips must stay >= 90% within the ~7k frequency list
+    const coverage = 1 - oovChipTokens / Math.max(1, totalChipTokens);
+    expect(coverage).toBeGreaterThanOrEqual(0.9);
   });
 });

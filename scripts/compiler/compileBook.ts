@@ -21,6 +21,7 @@ import {
   type XRayPassage,
 } from '../../src/domain/schema';
 import { extractCandidateSpans, type ExtractedSpan } from './offsetBridge';
+import { findNonDefiningWords } from './definingVocab';
 import {
   CLUSTERS_32,
   CORE_LEXICON_SEED,
@@ -855,6 +856,14 @@ function validateCompiledPacks(): void {
       for (const para of scene.paragraphs) {
         if (para.baseText.includes('[[') || para.baseText.includes(']]')) {
           throw new Error(`Unclean bracket left in ${scene.sceneId} p${para.paragraphIdx}`);
+        }
+        for (const sl of para.slots) {
+          const glossOov = findNonDefiningWords(sl.primeGloss);
+          if (glossOov.length > 0) {
+            throw new Error(
+              `Out-of-frequency defining word(s) [${glossOov.join(', ')}] in ${scene.sceneId} ${sl.lemma} primeGloss "${sl.primeGloss}"`
+            );
+          }
         }
       }
       console.log(
