@@ -194,6 +194,25 @@ describe('Stage 1 Compiler Pipeline Hardening', () => {
     const words = new Set(pills.map((p) => p.word.toLowerCase()));
     expect(words.size).toBe(3);
     expect(words.has('belied')).toBe(true);
+
+    // Article consistency: if escalatedPhrase has "an ", every pill must carry a/an uniformly
+    const articlePills = sanitizeWarm2Pills(
+      'an austere',
+      'austere',
+      {
+        warm2Decoy1: 'ingenuous',
+        warm2Decoy1Note: 'too trusting',
+        warm2Decoy2: 'a tepid',
+        warm2Decoy2Note: 'too mild',
+        contrastWord: 'lenient',
+      },
+      ['ingenuous', 'tepid'],
+      'act-02-s02-p0-1'
+    );
+    expect(articlePills.every((p) => /^(a|an)\s+/i.test(p.word))).toBe(true);
+    expect(articlePills.some((p) => p.word === 'an austere' && p.isCorrect)).toBe(true);
+    expect(articlePills.some((p) => p.word === 'an ingenuous' && !p.isCorrect)).toBe(true);
+    expect(articlePills.some((p) => p.word === 'a tepid' && !p.isCorrect)).toBe(true);
   });
 
   it('defaults to medium literary thinking, low judge thinking, flex tier, and parses act specs', () => {

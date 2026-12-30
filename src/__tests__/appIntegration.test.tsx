@@ -67,10 +67,10 @@ describe('GVF End-to-End Flow on Real Compiled Act 1', () => {
 
     // 5b. Accidental advance recovery: return to previous scene in one tap
     fireEvent.click(
-      screen.getByRole('button', { name: /Back to Arrival of the Pharaon/i })
+      screen.getByRole('button', { name: /Back to Marseilles—The Arrival/i })
     );
     expect(
-      await screen.findByRole('heading', { name: /Arrival of the Pharaon/i })
+      await screen.findByRole('heading', { name: /Marseilles—The Arrival/i })
     ).toBeInTheDocument();
 
     // 5c. TopBar scene switcher jumps cleanly back to Scene 2

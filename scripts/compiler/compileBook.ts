@@ -498,8 +498,9 @@ STRICT RULES:
      [[plain TOEFL-100 phrase -> GRE word or short GRE phrase]]
    - Both sides MUST be 100% grammatical and idiomatic in the sentence independently! Watch articles ("a" vs "an"): include the article inside both sides when needed, e.g., [[an overly eager -> an obsequious]].
    - NEVER place two [[...]] markers directly adjacent to each other; keep at least a few words of prose between markers.
-   - Include 38-46 [[plain -> GRE]] markers spread evenly across the scene (2-4 per paragraph, never nested).
-   - VOCABULARY PLAN PRIORITY: Naturally weave in ALL listed PRIORITY NEW WORDS, as many SHORT-DISTANCE REVIEW WORDS as fit cleanly, and CROSS-ACT REVIEW WORDS where plot context supports them—never force an unnatural collocation. Inflect target words naturally (past tense, plural, adverb, etc.).
+   - Include 30-42 [[plain -> GRE]] markers spread evenly across the scene (2-4 per paragraph, never nested).
+   - VOCABULARY PLAN PRIORITY: Prioritize weaving in ALL listed PRIORITY NEW WORDS, as many SHORT-DISTANCE REVIEW WORDS as fit cleanly, and CROSS-ACT REVIEW WORDS where plot context supports them—never force an unnatural collocation. Inflect target words naturally (past tense, plural, adverb, etc.).
+   - DO NOT pad with ordinary everyday/B2 words (e.g., summon, secure, dispute, comply, abruptly, cordially, graciously, betrothed, mournful, dismal, elated). Stick strictly to the listed target words plus genuine GRE-level words from Dumas.
    - Prefer single-word GRE inflections on the right side (e.g., [[masked -> belied]], [[quietly hold back -> check]], [[softened with limits -> qualified]]).`;
 
     const userPrompt = `SCENE: ${sceneSpec.title} (${sceneSpec.chapterSource})${partLabel}
@@ -517,7 +518,7 @@ ${formatWithClass(crossReviewList) || '(none)'}
 SOURCE 1846 CHAPTER TEXT:
 ${sourceText}
 
-Write the modernized Showrunner Cut scene now (820-960 words, 38-46 inline [[plain -> GRE]] markers, zero markdown formatting):`;
+Write the modernized Showrunner Cut scene now (820-960 words, 30-42 high-value inline [[plain -> GRE]] markers, zero markdown formatting):`;
 
     console.log(
       `  [Pass 1 LLM] ${sceneSpec.sceneId} (${sourceText.length} src chars) via ${opts.literaryModel} (thinking=${opts.literaryThinking}, tier=${opts.serviceTier})...`
@@ -946,6 +947,17 @@ function extractSentenceAround(text: string, start: number, end: number): string
   return text.slice(sentStart, sentEnd).trim();
 }
 
+function stripLeadingArticle(phrase: string): string {
+  return phrase.replace(/^(a|an|the)\s+/i, '').trim();
+}
+
+function withIndefiniteArticle(word: string): string {
+  const clean = stripLeadingArticle(word);
+  if (!clean) return clean;
+  const article = /^[aeiou]/i.test(clean) && !/^(uni|use|eu)/i.test(clean) ? 'an' : 'a';
+  return `${article} ${clean}`;
+}
+
 export function sanitizeWarm2Pills(
   targetPhrase: string,
   lemma: string,
@@ -956,7 +968,19 @@ export function sanitizeWarm2Pills(
   samePoolDecoyBank: string[],
   slotId: string
 ): Array<{ word: string; isCorrect: boolean; mismatchNote: string }> {
-  const targetWord = targetPhrase.replace(/^(a|an|the)\s+/i, '').trim() || lemma;
+  const trimmedTarget = targetPhrase.trim();
+  const hasIndefiniteArticle = /^(a|an)\s+/i.test(trimmedTarget);
+  const hasDefiniteArticle = /^the\s+/i.test(trimmedTarget);
+
+  const alignArticle = (raw: string): string => {
+    const bare = stripLeadingArticle(raw);
+    if (!bare) return bare;
+    if (hasIndefiniteArticle) return withIndefiniteArticle(bare);
+    if (hasDefiniteArticle) return `the ${bare}`;
+    return bare;
+  };
+
+  const targetWord = alignArticle(trimmedTarget || lemma) || lemma;
   const targetNorm = normalizeWordId(targetWord);
 
   const pickFallback = (exclude: Set<string>, offset: number): string => {
@@ -969,15 +993,15 @@ export function sanitizeWarm2Pills(
   };
 
   const used = new Set<string>([targetNorm, normalizeWordId(lemma)]);
-  let d1 = judged.warm2Decoy1.trim();
+  let d1 = alignArticle(judged.warm2Decoy1.trim());
   if (!d1 || used.has(normalizeWordId(d1))) {
-    d1 = pickFallback(used, hashString(slotId));
+    d1 = alignArticle(pickFallback(used, hashString(slotId)));
   }
   used.add(normalizeWordId(d1));
 
-  let d2 = judged.warm2Decoy2.trim();
+  let d2 = alignArticle(judged.warm2Decoy2.trim());
   if (!d2 || used.has(normalizeWordId(d2))) {
-    d2 = pickFallback(used, hashString(slotId) + 17);
+    d2 = alignArticle(pickFallback(used, hashString(slotId) + 17));
   }
 
   return deterministicShuffle(

@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "The Count of Monte Cristo — Showrunner Cut",
-  "totalActs": 1,
-  "totalScenes": 4,
-  "totalWords": 3147,
+  "totalActs": 3,
+  "totalScenes": 12,
+  "totalWords": 11587,
   "clusters": [
     {
       "clusterId": "flattery-servility",
@@ -205,19 +205,25 @@
       "aliases": [
         "Edmond Dantès",
         "Dantès",
-        "Edmond"
+        "Edmond",
+        "Monte Cristo",
+        "Count of Monte Cristo",
+        "Abbé Busoni",
+        "Lord Wilmore",
+        "Sinbad"
       ],
-      "role": "First mate of the Pharaon",
-      "oneLineReminder": "Nineteen-year-old sailor about to be named captain and marry Mercédès—dangerously trusting."
+      "role": "Sailor turned Count of Monte Cristo",
+      "oneLineReminder": "Wrongfully imprisoned young first mate who returns in disguise as the fabulously wealthy Count of Monte Cristo."
     },
     {
       "id": "danglars",
       "name": "Danglars",
       "aliases": [
+        "Baron Danglars",
         "Danglars"
       ],
-      "role": "Purser / accountant of the Pharaon",
-      "oneLineReminder": "Envious ship purser who resents Dantès for taking the captaincy he wanted."
+      "role": "Purser turned Parisian banker",
+      "oneLineReminder": "Envious ship accountant who drafted the anonymous accusation against Dantès and later rose into high finance."
     },
     {
       "id": "fernand",
@@ -225,19 +231,22 @@
       "aliases": [
         "Fernand Mondego",
         "Fernand",
-        "Mondego"
+        "Mondego",
+        "Count de Morcerf",
+        "Morcerf"
       ],
-      "role": "Catalan fisherman",
-      "oneLineReminder": "Mercédès’s possessive cousin, consumed by quiet, brooding jealousy toward Dantès."
+      "role": "Catalan fisherman turned Count de Morcerf",
+      "oneLineReminder": "Mercédès’s possessive cousin who helped frame Dantès, then gained rank and fortune in war."
     },
     {
       "id": "mercedes",
       "name": "Mercédès",
       "aliases": [
-        "Mercédès"
+        "Mercédès",
+        "Countess de Morcerf"
       ],
-      "role": "Edmond’s fiancée",
-      "oneLineReminder": "Proud, clear-eyed Catalan woman devoted to Edmond, rejecting Fernand’s obsession."
+      "role": "Edmond’s former fiancée",
+      "oneLineReminder": "Clear-eyed Catalan woman devoted to Edmond before his arrest, later married to Fernand."
     },
     {
       "id": "morrel",
@@ -245,10 +254,11 @@
       "aliases": [
         "Mr. Morrel",
         "Monsieur Morrel",
+        "Pierre Morrel",
         "Morrel"
       ],
       "role": "Owner of the Pharaon",
-      "oneLineReminder": "Generous Marseille shipowner who admires Dantès’s competence and loyalty."
+      "oneLineReminder": "Generous Marseille shipowner who stood by Edmond and his father when everyone else turned away."
     },
     {
       "id": "caderousse",
@@ -257,18 +267,19 @@
         "Gaspard Caderousse",
         "Caderousse"
       ],
-      "role": "Neighbor & tailor",
-      "oneLineReminder": "Loose-tongued, weak-willed neighbor who drinks too much and lets envy steer him."
+      "role": "Neighbor & innkeeper",
+      "oneLineReminder": "Loose-tongued, weak-willed neighbor who watched the conspiracy happen and stayed silent."
     },
     {
       "id": "villefort",
       "name": "Gérard de Villefort",
       "aliases": [
         "Gérard de Villefort",
+        "Monsieur de Villefort",
         "Villefort"
       ],
-      "role": "Deputy crown prosecutor",
-      "oneLineReminder": "Ambitious young magistrate who will sacrifice anyone to protect his political ascent."
+      "role": "Crown prosecutor",
+      "oneLineReminder": "Ambitious magistrate who buried Dantès in prison to protect his own political career from his father’s secrets."
     },
     {
       "id": "louis-dantes",
@@ -279,14 +290,144 @@
       ],
       "role": "Edmond’s father",
       "oneLineReminder": "Frail, proud old veteran who quietly starved himself to pay Edmond’s debts."
+    },
+    {
+      "id": "faria",
+      "name": "Abbé Faria",
+      "aliases": [
+        "Abbé Faria",
+        "Faria"
+      ],
+      "role": "Scholarly fellow prisoner at the Château d’If",
+      "oneLineReminder": "Brilliant Italian priest who educates Edmond in prison, unravels the conspiracy, and reveals the Monte Cristo treasure."
+    },
+    {
+      "id": "noirtier",
+      "name": "Noirtier de Villefort",
+      "aliases": [
+        "Noirtier"
+      ],
+      "role": "Villefort’s Bonapartist father",
+      "oneLineReminder": "Sharp-minded former revolutionary, later paralyzed but still communicating by eye blinks to protect Valentine."
+    },
+    {
+      "id": "valentine",
+      "name": "Valentine de Villefort",
+      "aliases": [
+        "Valentine"
+      ],
+      "role": "Villefort’s daughter",
+      "oneLineReminder": "Gentle, wealthy heiress caught between an arranged marriage, her stepmother’s schemes, and Maximilien Morrel."
+    },
+    {
+      "id": "maximilien",
+      "name": "Maximilien Morrel",
+      "aliases": [
+        "Maximilien Morrel",
+        "Maximilien"
+      ],
+      "role": "Army officer & Morrel’s son",
+      "oneLineReminder": "Honest, loyal son of Edmond’s old benefactor, deeply in love with Valentine de Villefort."
+    },
+    {
+      "id": "albert",
+      "name": "Albert de Morcerf",
+      "aliases": [
+        "Albert de Morcerf",
+        "Viscount de Morcerf",
+        "Albert"
+      ],
+      "role": "Son of Fernand and Mercédès",
+      "oneLineReminder": "Brave, naive young Parisian nobleman who befriends Monte Cristo in Rome and introduces him to Paris society."
+    },
+    {
+      "id": "franz",
+      "name": "Franz d’Épinay",
+      "aliases": [
+        "Franz d’Épinay",
+        "Baron Franz",
+        "Franz"
+      ],
+      "role": "Albert’s cautious friend",
+      "oneLineReminder": "Observant young aristocrat engaged to Valentine who senses something uncanny about Monte Cristo early on."
+    },
+    {
+      "id": "haydee",
+      "name": "Haydée",
+      "aliases": [
+        "Haydée"
+      ],
+      "role": "Greek noblewoman under Monte Cristo’s protection",
+      "oneLineReminder": "Daughter of Ali Pasha of Janina, sold into slavery after Fernand’s betrayal and rescued by the Count."
+    },
+    {
+      "id": "bertuccio",
+      "name": "Bertuccio",
+      "aliases": [
+        "Bertuccio"
+      ],
+      "role": "Monte Cristo’s Corsican steward",
+      "oneLineReminder": "Loyal estate manager whose past vendetta against Villefort connects straight to the house at Auteuil."
+    },
+    {
+      "id": "andrea",
+      "name": "Andrea Cavalcanti",
+      "aliases": [
+        "Andrea Cavalcanti",
+        "Benedetto",
+        "Cavalcanti"
+      ],
+      "role": "Fake Italian prince / escaped convict",
+      "oneLineReminder": "Smooth-talking impostor planted in Parisian high society with hidden ties to Villefort and Bertuccio."
+    },
+    {
+      "id": "eugenie",
+      "name": "Eugénie Danglars",
+      "aliases": [
+        "Eugénie Danglars",
+        "Eugénie"
+      ],
+      "role": "Danglars’s independent daughter",
+      "oneLineReminder": "Strong-willed musician determined to escape her father’s mercenary marriage deals."
+    },
+    {
+      "id": "madame-danglars",
+      "name": "Madame Danglars",
+      "aliases": [
+        "Madame Danglars",
+        "Baroness Danglars",
+        "Hermine"
+      ],
+      "role": "Danglars’s wife",
+      "oneLineReminder": "Socially calculating baroness entangled in market tips and a buried past with Villefort."
+    },
+    {
+      "id": "madame-villefort",
+      "name": "Madame de Villefort",
+      "aliases": [
+        "Madame de Villefort",
+        "Héloïse"
+      ],
+      "role": "Villefort’s second wife",
+      "oneLineReminder": "Cold, obsessive mother quietly studying poisons to secure the family fortune for her son Édouard."
+    },
+    {
+      "id": "luigi-vampa",
+      "name": "Luigi Vampa",
+      "aliases": [
+        "Luigi Vampa",
+        "Vampa"
+      ],
+      "role": "Roman bandit leader",
+      "oneLineReminder": "Notorious Italian outlaw chief who owes his life to Monte Cristo and obeys him without question."
     }
   ],
   "acts": [
     {
       "actId": "act-01",
       "actNumber": 1,
-      "title": "Act I: Marseille, 1815",
-      "subtitle": "Arrival, Envy, and the Anonymous Letter",
+      "title": "Act 1: Marseille, 1815",
+      "subtitle": "Chapters 1–4 — Marseilles—The Arrival",
       "file": "acts/act-01.json",
       "sceneIds": [
         "act-01-s01",
@@ -294,7 +435,35 @@
         "act-01-s03",
         "act-01-s04"
       ],
-      "wordCount": 3147
+      "wordCount": 3903
+    },
+    {
+      "actId": "act-02",
+      "actNumber": 2,
+      "title": "Act 2: Marseille, 1815",
+      "subtitle": "Chapters 5–7 — The Marriage Feast (Part I)",
+      "file": "acts/act-02.json",
+      "sceneIds": [
+        "act-02-s01",
+        "act-02-s02",
+        "act-02-s03",
+        "act-02-s04"
+      ],
+      "wordCount": 4152
+    },
+    {
+      "actId": "act-03",
+      "actNumber": 3,
+      "title": "Act 3: Marseille, 1815",
+      "subtitle": "Chapters 8–11 — The Château d’If",
+      "file": "acts/act-03.json",
+      "sceneIds": [
+        "act-03-s01",
+        "act-03-s02",
+        "act-03-s03",
+        "act-03-s04"
+      ],
+      "wordCount": 3532
     }
   ]
 }
