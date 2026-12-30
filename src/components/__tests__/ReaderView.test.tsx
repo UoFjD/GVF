@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Onboarding } from '../Onboarding';
 import { TopBar } from '../TopBar';
 import { ReaderView } from '../ReaderView';
@@ -310,29 +310,46 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     );
   });
 
-  it('shows 1-line character reminder when tapping Character Identity Pill', () => {
-    render(
-      <ReaderView
-        resolvedScene={makeResolvedScene()}
-        characters={CHARACTERS}
-        showRecapBanner={false}
-        onDismissRecap={vi.fn()}
-        onIgnitionResolved={vi.fn()}
-        onLuckyGuessUndo={vi.fn()}
-        onKnowIt={vi.fn()}
-        onEchoPeek={vi.fn()}
-        onBookmarkParagraph={vi.fn()}
-        breathingSlot={null}
-      />
-    );
+  it('shows 1-line character reminder when tapping Character Identity Pill and auto-dismisses after 5s', () => {
+    vi.useFakeTimers();
+    try {
+      render(
+        <ReaderView
+          resolvedScene={makeResolvedScene()}
+          characters={CHARACTERS}
+          showRecapBanner={false}
+          onDismissRecap={vi.fn()}
+          onIgnitionResolved={vi.fn()}
+          onLuckyGuessUndo={vi.fn()}
+          onKnowIt={vi.fn()}
+          onEchoPeek={vi.fn()}
+          onBookmarkParagraph={vi.fn()}
+          breathingSlot={null}
+        />
+      );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Danglars' }));
-    expect(
-      screen.getByText(/Envious accountant who resents Edmond getting the captaincy/i)
-    ).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Danglars' }));
+      expect(
+        screen.getByText(/Envious accountant who resents Edmond getting the captaincy/i)
+      ).toBeInTheDocument();
+
+      // Auto-fade starts at 5000ms (.card-exit), then unmounts after 170ms exit transition
+      act(() => {
+        vi.advanceTimersByTime(5000);
+      });
+      expect(screen.getByLabelText(/Character reminder: Danglars/i)).toHaveClass('card-exit');
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(
+        screen.queryByText(/Envious accountant who resents Edmond getting the captaincy/i)
+      ).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
-  it('renders a true blank without leaking rawPhrase on ignition_warm2 Cloze Recall and resolves with mode recall', () => {
+  it('renders a true blank without leaking rawPhrase or duplicate underscores on ignition_warm2 Cloze Recall', () => {
     const base = makeResolvedScene();
     const warm2Slot = {
       ...base.ignitionSlots[0].slot,
@@ -375,8 +392,10 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
       />
     );
 
-    // Must render a typographic blank and NOT leak the raw plain-English answer up front
-    expect(screen.getByLabelText(/Blank to complete/i)).toBeInTheDocument();
+    // Must render a clean typographic blank (no duplicate underscores) and NOT leak rawPhrase up front
+    const blank = screen.getByLabelText(/Blank to complete/i);
+    expect(blank).toBeInTheDocument();
+    expect(blank.textContent).not.toContain('_');
     expect(screen.queryByText(/fawning/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Which word completes this moment\?/i)).toBeInTheDocument();
 

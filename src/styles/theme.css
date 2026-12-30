@@ -186,15 +186,9 @@ button {
 /* Cloze recall blank in prose before user completes the moment */
 .slot-cloze-blank {
   display: inline-block;
-  min-width: 4.2em;
-  padding: 0 0.32em;
-  margin: 0 0.08em;
+  min-width: 4.5em;
+  margin: 0 0.14em;
   border-bottom: 1.5px solid var(--accent);
-  color: var(--accent-ink);
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: 0.78em;
-  letter-spacing: 0.12em;
   vertical-align: baseline;
   transition: opacity var(--dur-press) ease;
 }
@@ -231,6 +225,17 @@ button {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
   }
 }
 
@@ -282,6 +287,11 @@ button {
   animation: card-reveal var(--dur-enter) var(--ease-editorial) both;
 }
 
+.card-exit {
+  animation: card-exit 170ms var(--ease-editorial) both;
+  pointer-events: none;
+}
+
 .popover-enter {
   transform-origin: top center;
   animation: popover-enter 160ms var(--ease-editorial) both;
@@ -324,6 +334,7 @@ button {
 
   .scene-enter,
   .card-reveal,
+  .card-exit,
   .popover-enter,
   .sheet-panel,
   .ink-settle {

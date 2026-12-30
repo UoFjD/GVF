@@ -112,10 +112,39 @@ export function ReaderView({
   const [resolvedSlotIds, setResolvedSlotIds] = useState<Set<string>>(() => new Set());
   const [activeEcho, setActiveEcho] = useState<ActiveEchoWhisper | null>(null);
   const [retiredEchoIds, setRetiredEchoIds] = useState<Set<string>>(() => new Set());
-  const [activeCharacter, setActiveCharacter] = useState<CharacterInfo | null>(null);
+  const [activeCharacter, setActiveCharacter] = useState<{
+    info: CharacterInfo;
+    nonce: number;
+  } | null>(null);
+  const [characterExiting, setCharacterExiting] = useState(false);
   const paraRefs = useRef<Map<number, HTMLElement>>(new Map());
   const restoredSceneIdRef = useRef<string | null>(null);
   const backSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+
+  const handleSelectCharacter = (char: CharacterInfo) => {
+    setCharacterExiting(false);
+    setActiveCharacter((prev) => ({ info: char, nonce: (prev?.nonce ?? 0) + 1 }));
+  };
+
+  const handleDismissCharacter = () => {
+    setCharacterExiting(true);
+  };
+
+  // Auto-dismiss character reminder smoothly after 5s (and unmount cleanly after exit fade)
+  useEffect(() => {
+    if (!activeCharacter) return;
+    if (characterExiting) {
+      const unmountTimer = window.setTimeout(() => {
+        setActiveCharacter(null);
+        setCharacterExiting(false);
+      }, 170);
+      return () => window.clearTimeout(unmountTimer);
+    }
+    const autoFadeTimer = window.setTimeout(() => {
+      setCharacterExiting(true);
+    }, 5000);
+    return () => window.clearTimeout(autoFadeTimer);
+  }, [activeCharacter, characterExiting]);
 
   const handleHeaderPointerDown = (e: PointerEvent<HTMLElement>) => {
     // Ignore left-edge (<28px) so we never fight iOS Safari's system edge-back swipe
@@ -140,6 +169,7 @@ export function ReaderView({
     setActiveEcho(null);
     setRetiredEchoIds(new Set());
     setActiveCharacter(null);
+    setCharacterExiting(false);
   }, [resolvedScene.scene.sceneId]);
 
   // Restore scroll bookmark ONCE per sceneId (prevents scroll-fighting loop on mobile)
@@ -229,7 +259,7 @@ export function ReaderView({
             {renderPlainWithCharacters(
               baseText.slice(cursor, slot.startOffset),
               sceneCharacters,
-              setActiveCharacter,
+              handleSelectCharacter,
               `${slot.slotId}-pre`
             )}
           </Fragment>
@@ -265,7 +295,7 @@ export function ReaderView({
               className="slot-cloze-blank"
               aria-label="Blank to complete"
             >
-              _____
+              {'\u00A0'}
             </span>
           )
         );
@@ -294,7 +324,7 @@ export function ReaderView({
           {renderPlainWithCharacters(
             baseText.slice(cursor),
             sceneCharacters,
-            setActiveCharacter,
+            handleSelectCharacter,
             `p-${rp.paragraph.paragraphIdx}-tail`
           )}
         </Fragment>
@@ -418,8 +448,9 @@ export function ReaderView({
 
       {activeCharacter && (
         <aside
-          className="card-reveal"
-          aria-label={`Character reminder: ${activeCharacter.name}`}
+          key={`${activeCharacter.info.id}-${activeCharacter.nonce}`}
+          className={characterExiting ? 'card-exit' : 'card-reveal'}
+          aria-label={`Character reminder: ${activeCharacter.info.name}`}
           style={{
             position: 'sticky',
             top: '56px',
@@ -442,10 +473,10 @@ export function ReaderView({
             />
             <div>
               <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                {activeCharacter.name}
+                {activeCharacter.info.name}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '1px' }}>
-                {activeCharacter.role}
+                {activeCharacter.info.role}
               </div>
               <p
                 style={{
@@ -455,13 +486,14 @@ export function ReaderView({
                   color: 'var(--text-secondary)',
                 }}
               >
-                {activeCharacter.oneLineReminder}
+                {activeCharacter.info.oneLineReminder}
               </p>
             </div>
           </div>
           <button
             type="button"
-            onClick={() => setActiveCharacter(null)}
+            className="tactile-press"
+            onClick={handleDismissCharacter}
             aria-label="Close character reminder"
             style={{ color: 'var(--text-muted)' }}
           >
