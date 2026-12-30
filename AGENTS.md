@@ -55,4 +55,5 @@ Before making architectural or product decisions, read the authoritative specs:
 ## Working Conventions
 
 - **Traceable Git History:** Keep commits clean, atomic, and focused, with descriptive multi-line commit bodies recording *what* broke or was corrected, *why* the previous approach failed, and *which guardrail/test* prevents regression. Before changing existing architecture or UI patterns, check `git log` so past corrections are never silently reverted.
+- **Node 24 Outbound Network / Proxy Rule:** Node 24's built-in `fetch` (undici) ignores `HTTP_PROXY`/`HTTPS_PROXY` unless `NODE_USE_ENV_PROXY=1` is set. Always prefix compiler or script invocations that call external APIs (Gemini API, Standard Ebooks fetches, etc.) with `NODE_USE_ENV_PROXY=1` when a local proxy is configured.
 - Run build/typecheck/tests and inspect actual output before claiming anything passes.

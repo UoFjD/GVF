@@ -45,7 +45,7 @@ export const CandidateSlotSchema = z.object({
   contrastWord: z.string().min(1),
   blurbHit: z.string().min(1),
   blurbMiss: z.string().min(1),
-  warm2Pills: z.array(Warm2PillSchema).length(3).optional(),
+  warm2Pills: z.array(Warm2PillSchema).length(3),
 });
 export type CandidateSlot = z.infer<typeof CandidateSlotSchema>;
 
