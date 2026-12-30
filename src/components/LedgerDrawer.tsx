@@ -432,8 +432,8 @@ export function LedgerDrawer({
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                  <label htmlFor="ledger-score-slider" style={{ fontSize: '13px', fontWeight: 600 }}>
-                    Target Verbal Score
+                  <label htmlFor="ledger-score-slider" style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
+                    Target Verbal
                   </label>
                   <span
                     style={{
@@ -460,28 +460,15 @@ export function LedgerDrawer({
                 />
                 <div
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '12px',
-                    paddingTop: '4px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    fontSize: '12px',
+                    color: 'var(--text-muted)',
+                    fontVariantNumeric: 'tabular-nums',
                   }}
                 >
-                  <div>
-                    <div style={{ fontSize: '14px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
-                      {triage.questionsNeeded} of 27
-                    </div>
-                    <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                      Questions needed
-                    </div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: '14px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
-                      {triage.poolSize.toLocaleString()} words
-                    </div>
-                    <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                      Active pool next scene
-                    </div>
-                  </div>
+                  <span>150</span>
+                  <span>163</span>
                 </div>
               </section>
 

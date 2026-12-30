@@ -163,11 +163,11 @@ function makeResolvedScene(): ResolvedScene {
 }
 
 describe('Onboarding & TopBar', () => {
-  it('updates live Shorter-GRE triage on slider change and enters Marseille', () => {
+  it('renders clean target slider without exam-math or word-pool clutter and enters Marseille', () => {
     const onChangeScore = vi.fn();
     const onEnter = vi.fn();
 
-    render(
+    const { container } = render(
       <Onboarding
         targetScore={156}
         onChangeTargetScore={onChangeScore}
@@ -175,7 +175,8 @@ describe('Onboarding & TopBar', () => {
       />
     );
 
-    expect(screen.getByText(/17 of 27/)).toBeInTheDocument();
+    expect(screen.getByText('156')).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/of 27|monster questions|high-yield pool|trimmed away/i);
     const slider = screen.getByRole('slider', { name: /target verbal score/i });
     fireEvent.change(slider, { target: { value: '160' } });
     expect(onChangeScore).toHaveBeenCalledWith(160);

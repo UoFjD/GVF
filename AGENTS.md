@@ -30,7 +30,7 @@ Before making architectural or product decisions, read the authoritative specs:
    - Avoid harsh pure `#000000` + `#FFFFFF` halation contrast in Dark mode; use soft charcoal/warm-grey in Dark and low-glare warm paper in Light.
 
 4. **Emotional Safety, Anti-Betrayal & Touch Ergonomics:**
-   - **Never resemble a word list or Anki:** No browseable unlearned word lists, no red notification dots, no overdue review counters, no streaks, **never mention elapsed days away**, and no backward-draining mastery meters.
+   - **Never resemble a word list or Anki (and never trigger the pink-elephant effect):** No browseable unlearned word lists, no red notification dots, no overdue review counters, no streaks, **never mention elapsed days away**, no backward-draining mastery meters, **never mention "word lists" / "flashcards" / "Anki" in user-facing UI**, and **never dump internal exam-triage math, total word-pool sizes ("1,300 words"), or explanatory feature fine print onto the user**—keep controls calm and self-evident.
    - **Sacred `Breathing Landing`:** Every 800–1,000-word scene ends on a 100% GRE-free calm rest screen with **Vertical Dead-Stop (`overscroll-behavior-y: none`)** and a **`80px + env(safe-area-inset-bottom)` touch-inert bottom zone** so bottom-up OS Home swipes never trigger the next scene. Advance only via stationary mid-screen tap (`<8px` pointer travel) or deliberate horizontal page-turn swipe (`|Δx| > 2.5 × |Δy|`).
    - **Anti-False-Pass:** Every `Ignition` must offer **`Just peel`** (pre-commit honest unmask), **`Lucky guess`** (post-hit undo) alongside **`Know it`**, response-latency discounting (`<450ms` or `>9000ms` → `Hard`), and capped silent `Echo` boosts (`stability <= 4.5d`).
 
