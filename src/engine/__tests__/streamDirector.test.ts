@@ -207,4 +207,42 @@ describe('Client Stream Director', () => {
     expect(upgraded).toBeDefined();
     expect(upgraded?.mode).toBe('ignition_warm2');
   });
+
+  it('promotes a warm_1 word to within-Act delayed Cloze Recall (ignition_warm2) after >= 2 scenes even before FSRS due', () => {
+    const scene = makeRichScene(2);
+    const now = Date.now();
+    const wordStates = new Map<string, WordState>();
+
+    // Recognized cleanly in Scene 0 just 1 minute ago (not FSRS-due yet, recallHits = 0)
+    const warm1 = recordIgnitionOutcome(
+      createInitialWordState('echoWord_0_a', 'cluster-1', now - 60_000),
+      {
+        outcome: 'hit',
+        mode: 'recognition',
+        latencyMs: 1800,
+        assisted: false,
+        sceneId: 'act-01-s01',
+        sceneIndex: 0,
+        sentence: 'First encounter.',
+        now: now - 60_000,
+      }
+    ).state;
+    expect(warm1.card.due).toBeGreaterThan(now);
+    wordStates.set('echoWord_0_a', warm1);
+
+    const resolved = resolveSceneOverlay({
+      scene,
+      targetScore: 156,
+      battery1Pct: false,
+      wordStates,
+      upcomingWordIds: new Set(),
+      now,
+    });
+
+    const recalled = resolved.ignitionSlots.find(
+      (s) => s.slot.wordId === 'echoWord_0_a'
+    );
+    expect(recalled).toBeDefined();
+    expect(recalled?.mode).toBe('ignition_warm2');
+  });
 });

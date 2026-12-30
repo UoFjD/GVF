@@ -79,7 +79,7 @@ export function BreathingLanding({
   };
 
   return (
-    <div className="breathing-landing-wrap">
+    <div className="breathing-landing-wrap card-reveal">
       <section
         data-testid="breathing-landing"
         aria-label="Breathing Landing"
@@ -134,6 +134,7 @@ export function BreathingLanding({
             >
               <button
                 type="button"
+                className="tactile-press"
                 onPointerDown={handleButtonPointerDown}
                 onPointerUp={handleButtonPointerUp}
                 onPointerCancel={() => {

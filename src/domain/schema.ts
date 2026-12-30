@@ -249,6 +249,7 @@ export const WordStateSchema = z.object({
   card: FsrsCardSnapshotSchema,
   tier: WordTierSchema,
   unassistedHits: z.number().int().min(0),
+  recallHits: z.number().int().min(0).default(0),
   echoCount: z.number().int().min(0),
   echoPeeked: z.boolean(),
   needsRefresher: z.boolean(),

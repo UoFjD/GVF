@@ -64,6 +64,7 @@ export function createInitialWordState(
     card: cardToSnapshot(empty),
     tier: 'unseen',
     unassistedHits: 0,
+    recallHits: 0,
     echoCount: 0,
     echoPeeked: false,
     needsRefresher: false,
@@ -76,6 +77,7 @@ export function createInitialWordState(
 
 export interface IgnitionInput {
   outcome: 'hit' | 'miss' | 'peel';
+  mode?: 'recognition' | 'recall';
   latencyMs: number;
   assisted: boolean;
   sceneId: string;
@@ -121,10 +123,19 @@ export function recordIgnitionOutcome(
   const unassistedHits = isCleanUnassistedHit
     ? prev.unassistedHits + 1
     : prev.unassistedHits;
+  const isRecallHit = isCleanUnassistedHit && input.mode === 'recall';
+  const recallHits = (prev.recallHits ?? 0) + (isRecallHit ? 1 : 0);
+
+  // Clearing an active Cloze Recall check after prior recognition proves stronger
+  // retrieval (Laufer & Goldstein Level 2/3) and unlocks Cold Proof readiness cleanly.
+  const boostedStability =
+    isRecallHit && unassistedHits >= COLD_PROOF_MIN_UNASSISTED_HITS
+      ? Math.max(nextSnap.stability, COLD_PROOF_MIN_STABILITY_DAYS + 0.5)
+      : nextSnap.stability;
 
   let tier = prev.tier;
   if (!prev.coldProofed) {
-    if (unassistedHits >= 2) {
+    if (unassistedHits >= 2 || recallHits >= 1) {
       tier = 'warm_2';
     } else {
       tier = 'warm_1';
@@ -135,9 +146,13 @@ export function recordIgnitionOutcome(
     effectiveRating,
     state: {
       ...prev,
-      card: nextSnap,
+      card: {
+        ...nextSnap,
+        stability: Number(boostedStability.toFixed(4)),
+      },
       tier,
       unassistedHits,
+      recallHits,
       echoPeeked: false,
       needsRefresher: effectiveRating === 'again',
       lastIgnitedSceneIndex: input.sceneIndex,
@@ -160,6 +175,7 @@ export function applyLuckyGuessUndo(
     card: cardToSnapshot(next.card),
     tier: beforeHit.coldProofed ? 'cold_proofed' : 'warm_1',
     unassistedHits: Math.max(0, beforeHit.unassistedHits),
+    recallHits: Math.max(0, beforeHit.recallHits ?? 0),
     needsRefresher: true,
     lastIgnitedSceneIndex: sceneIndex,
     firstSceneId: beforeHit.firstSceneId ?? afterHit.firstSceneId,

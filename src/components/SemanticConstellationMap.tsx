@@ -194,6 +194,7 @@ export function SemanticConstellationMap({
       {/* Sticky editorial inspector when a territory is focused */}
       {activeRow && (
         <div
+          className="card-reveal"
           style={{
             position: 'sticky',
             top: 0,
@@ -297,6 +298,7 @@ export function SemanticConstellationMap({
                 <button
                   key={nbr.cluster.clusterId}
                   type="button"
+                  className="tactile-press"
                   onClick={() => onSelectCluster(nbr.cluster.clusterId)}
                   style={{
                     display: 'inline-flex',

@@ -331,4 +331,64 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
       screen.getByText(/Envious accountant who resents Edmond getting the captaincy/i)
     ).toBeInTheDocument();
   });
+
+  it('renders a true blank without leaking rawPhrase on ignition_warm2 Cloze Recall and resolves with mode recall', () => {
+    const base = makeResolvedScene();
+    const warm2Slot = {
+      ...base.ignitionSlots[0].slot,
+      warm2Pills: [
+        { word: 'obsequious', isCorrect: true, mismatchNote: '' },
+        { word: 'imperious', isCorrect: false, mismatchNote: 'Imperious means bossy.' },
+        { word: 'candid', isCorrect: false, mismatchNote: 'Candid means blunt.' },
+      ],
+    };
+    const warm2Scene: ResolvedScene = {
+      ...base,
+      paragraphs: base.paragraphs.map((rp, idx) =>
+        idx === 0
+          ? {
+              ...rp,
+              slots: rp.slots.map((s) =>
+                s.mode === 'ignition_warm1'
+                  ? { ...s, slot: warm2Slot, mode: 'ignition_warm2' as const }
+                  : s
+              ),
+            }
+          : rp
+      ),
+      ignitionSlots: [{ ...base.ignitionSlots[0], slot: warm2Slot, mode: 'ignition_warm2' }],
+    };
+
+    const onResolved = vi.fn();
+    render(
+      <ReaderView
+        resolvedScene={warm2Scene}
+        characters={CHARACTERS}
+        showRecapBanner={false}
+        onDismissRecap={vi.fn()}
+        onIgnitionResolved={onResolved}
+        onLuckyGuessUndo={vi.fn()}
+        onKnowIt={vi.fn()}
+        onEchoPeek={vi.fn()}
+        onBookmarkParagraph={vi.fn()}
+        breathingSlot={null}
+      />
+    );
+
+    // Must render a typographic blank and NOT leak the raw plain-English answer up front
+    expect(screen.getByLabelText(/Blank to complete/i)).toBeInTheDocument();
+    expect(screen.queryByText(/fawning/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Which word completes this moment\?/i)).toBeInTheDocument();
+
+    // Tapping the correct GRE pill resolves into the GRE word in prose with mode: 'recall'
+    fireEvent.click(screen.getByRole('button', { name: 'obsequious' }));
+    expect(onResolved).toHaveBeenCalledWith(
+      expect.objectContaining({
+        wordId: 'obsequious',
+        mode: 'recall',
+        outcome: 'hit',
+      })
+    );
+    expect(screen.queryByLabelText(/Blank to complete/i)).not.toBeInTheDocument();
+  });
 });

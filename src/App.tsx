@@ -302,6 +302,7 @@ export function App() {
 
         const res = recordIgnitionOutcome(existing, {
           outcome: payload.outcome,
+          mode: payload.mode,
           latencyMs: payload.latencyMs,
           assisted: payload.assisted,
           sceneId: currentScenePack.sceneId,

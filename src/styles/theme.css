@@ -28,6 +28,12 @@
 
   --reader-max-w: 440px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Restrained editorial motion tokens (Apple Books / Readest / Emil Kowalski: zero bounce) */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 140ms;
+  --dur-enter: 190ms;
+  --dur-sheet: 220ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -174,6 +180,137 @@ button {
   padding: 0.05em 0.28em;
   border-radius: 5px;
   font-weight: 600;
+  transition: background-color var(--dur-enter) var(--ease-editorial), color var(--dur-enter) ease;
+}
+
+/* Cloze recall blank in prose before user completes the moment */
+.slot-cloze-blank {
+  display: inline-block;
+  min-width: 4.2em;
+  padding: 0 0.32em;
+  margin: 0 0.08em;
+  border-bottom: 1.5px solid var(--accent);
+  color: var(--accent-ink);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.78em;
+  letter-spacing: 0.12em;
+  vertical-align: baseline;
+  transition: opacity var(--dur-press) ease;
+}
+
+/* Restrained editorial micro-interactions */
+.tactile-press {
+  transition:
+    transform var(--dur-press) var(--ease-editorial),
+    background-color var(--dur-press) ease,
+    color var(--dur-press) ease,
+    opacity var(--dur-press) ease;
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+@keyframes scene-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ink-settle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.scene-enter {
+  animation: scene-enter 210ms var(--ease-editorial) both;
+}
+
+.card-reveal {
+  animation: card-reveal var(--dur-enter) var(--ease-editorial) both;
+}
+
+.popover-enter {
+  transform-origin: top center;
+  animation: popover-enter 160ms var(--ease-editorial) both;
+}
+
+.sheet-backdrop {
+  animation: backdrop-enter 170ms ease-out both;
+}
+
+.sheet-panel {
+  animation: sheet-panel-enter var(--dur-sheet) var(--ease-editorial) both;
+}
+
+.ink-settle {
+  animation: ink-settle 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-press:active:not(:disabled) {
+    transform: none;
+  }
+
+  .scene-enter,
+  .card-reveal,
+  .popover-enter,
+  .sheet-panel,
+  .ink-settle {
+    animation: backdrop-enter 100ms linear both;
+  }
 }
 
 /* Echo subtle dotted underline — inherits exact prose font size & serif face */

@@ -17,7 +17,7 @@ export function Onboarding({
 
   return (
     <main
-      className="app-shell"
+      className="app-shell scene-enter"
       style={{
         padding: '72px 28px 48px',
         justifyContent: 'space-between',
@@ -101,6 +101,7 @@ export function Onboarding({
 
       <button
         type="button"
+        className="tactile-press"
         onClick={onEnter}
         style={{
           width: '100%',

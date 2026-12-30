@@ -63,6 +63,7 @@ export function TopBar({
     >
       <button
         type="button"
+        className="tactile-press"
         onClick={onOpenLedger}
         aria-label={`Open Ledger (target V${targetScore})`}
         style={{
@@ -82,6 +83,7 @@ export function TopBar({
       {canPickScene ? (
         <button
           type="button"
+          className="tactile-press"
           onClick={() => setPickerOpen((open) => !open)}
           aria-expanded={pickerOpen}
           aria-label={sceneLabel}
@@ -108,7 +110,14 @@ export function TopBar({
           >
             {sceneLabel}
           </span>
-          <ChevronDown size={13} strokeWidth={1.7} />
+          <ChevronDown
+            size={13}
+            strokeWidth={1.7}
+            style={{
+              transform: pickerOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 180ms var(--ease-editorial)',
+            }}
+          />
         </button>
       ) : (
         <span
@@ -187,7 +196,7 @@ export function TopBar({
             width: `${clampedPct}%`,
             background: 'var(--accent)',
             opacity: 0.65,
-            transition: 'width 0.25s ease',
+            transition: 'width 200ms var(--ease-editorial)',
           }}
         />
       </div>
@@ -196,6 +205,7 @@ export function TopBar({
       {pickerOpen && canPickScene && (
         <>
           <div
+            className="sheet-backdrop"
             onClick={() => setPickerOpen(false)}
             style={{
               position: 'fixed',
@@ -206,6 +216,7 @@ export function TopBar({
             }}
           />
           <nav
+            className="popover-enter"
             aria-label="Scenes in this Act"
             style={{
               position: 'absolute',

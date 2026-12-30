@@ -255,9 +255,19 @@ export function ReaderView({
       } else if (mode === 'ignition_warm2') {
         const isSolved = resolvedSlotIds.has(slot.slotId);
         nodes.push(
-          <span key={slot.slotId} className="slot-ignition-word">
-            {isSolved ? slot.escalatedPhrase : slot.rawPhrase}
-          </span>
+          isSolved ? (
+            <span key={slot.slotId} className="slot-ignition-word ink-settle">
+              {slot.escalatedPhrase}
+            </span>
+          ) : (
+            <span
+              key={slot.slotId}
+              className="slot-cloze-blank"
+              aria-label="Blank to complete"
+            >
+              _____
+            </span>
+          )
         );
       } else if (mode === 'echo') {
         nodes.push(
@@ -296,6 +306,8 @@ export function ReaderView({
 
   return (
     <article
+      key={resolvedScene.scene.sceneId}
+      className="scene-enter"
       style={{
         padding: '28px 24px 0',
         flex: 1,
@@ -305,6 +317,7 @@ export function ReaderView({
     >
       {showRecapBanner && (
         <aside
+          className="card-reveal"
           aria-label="Story recap"
           style={{
             marginBottom: '24px',
@@ -362,6 +375,7 @@ export function ReaderView({
         {previousSceneTitle && onGoPreviousScene && (
           <button
             type="button"
+            className="tactile-press"
             onClick={onGoPreviousScene}
             aria-label={`Back to ${previousSceneTitle}`}
             style={{
@@ -404,6 +418,7 @@ export function ReaderView({
 
       {activeCharacter && (
         <aside
+          className="card-reveal"
           aria-label={`Character reminder: ${activeCharacter.name}`}
           style={{
             position: 'sticky',
@@ -481,6 +496,7 @@ export function ReaderView({
 
               {echoWhisperHere && (
                 <aside
+                  className="card-reveal"
                   aria-label={`Echo whisper for ${echoWhisperHere.lemma}`}
                   style={{
                     margin: '-4px 0 20px',

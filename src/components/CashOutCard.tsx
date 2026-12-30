@@ -64,7 +64,7 @@ export function CashOutCard({
   if (!started || sessionItems.length === 0) {
     return (
       <main
-        className="app-shell"
+        className="app-shell scene-enter"
         style={{
           padding: '48px 24px 36px',
           justifyContent: 'center',
@@ -217,7 +217,11 @@ export function CashOutCard({
   };
 
   return (
-    <main className="app-shell" style={{ padding: '28px 22px 36px', gap: '18px' }}>
+    <main
+      key={item.id}
+      className="app-shell card-reveal"
+      style={{ padding: '28px 22px 36px', gap: '18px' }}
+    >
       <div
         style={{
           display: 'flex',

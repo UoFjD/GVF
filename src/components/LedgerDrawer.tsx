@@ -82,6 +82,7 @@ export function LedgerDrawer({
     firstSceneSentence: string | null;
   } | null>(null);
   const [coldFeedback, setColdFeedback] = useState<Record<string, 'hit' | 'miss'>>({});
+  const [revealedColdIds, setRevealedColdIds] = useState<Record<string, boolean>>({});
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [pasteInput, setPasteInput] = useState('');
   const [importStatus, setImportStatus] = useState<string | null>(null);
@@ -254,8 +255,23 @@ export function LedgerDrawer({
     return nodes;
   };
 
+  const renderColdSentence = (sentence: string, targetPhrase: string): ReactNode => {
+    const idx = sentence.toLowerCase().indexOf(targetPhrase.toLowerCase());
+    if (idx < 0) return sentence;
+    return (
+      <>
+        {sentence.slice(0, idx)}
+        <span className="slot-ignition-word">
+          {sentence.slice(idx, idx + targetPhrase.length)}
+        </span>
+        {sentence.slice(idx + targetPhrase.length)}
+      </>
+    );
+  };
+
   return (
     <div
+      className="sheet-backdrop"
       role="dialog"
       aria-modal="true"
       aria-label="GREFF Ledger"
@@ -270,6 +286,7 @@ export function LedgerDrawer({
       onClick={onClose}
     >
       <div
+        className="sheet-panel"
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
@@ -534,10 +551,14 @@ export function LedgerDrawer({
           )}
 
           {tab === 'cold' && (
-            <section style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <section
+              className="card-reveal"
+              style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
+            >
               {unlockedColdProofs.length > 0 ? (
                 unlockedColdProofs.map((cp) => {
                   const fb = coldFeedback[cp.id];
+                  const isRevealed = Boolean(revealedColdIds[cp.id]) || Boolean(fb);
                   return (
                     <div
                       key={cp.id}
@@ -574,46 +595,93 @@ export function LedgerDrawer({
                           lineHeight: 1.65,
                         }}
                       >
-                        {cp.sentence}
+                        {renderColdSentence(cp.sentence, cp.targetPhrase)}
                       </p>
 
                       <p style={{ margin: 0, fontSize: '13.5px', fontWeight: 500 }}>
                         {cp.promptText}
                       </p>
 
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
-                        {cp.chips.map((chip) => (
+                      {!isRevealed ? (
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                           <button
-                            key={chip.id}
                             type="button"
-                            disabled={Boolean(fb)}
+                            className="tactile-press"
+                            onClick={() =>
+                              setRevealedColdIds((prev) => ({ ...prev, [cp.id]: true }))
+                            }
+                            style={{
+                              flex: 1,
+                              minHeight: '44px',
+                              padding: '10px 14px',
+                              borderRadius: '10px',
+                              background: 'var(--bg-chip)',
+                              color: 'var(--text-primary)',
+                              fontSize: '14px',
+                              fontWeight: 500,
+                            }}
+                          >
+                            Show choices
+                          </button>
+                          <button
+                            type="button"
+                            className="tactile-press"
                             onClick={() => {
-                              if (fb) return;
-                              if (chip.isCorrect) {
-                                setColdFeedback((prev) => ({ ...prev, [cp.id]: 'hit' }));
-                                onColdProofPass(cp.wordId);
-                              } else {
-                                setColdFeedback((prev) => ({ ...prev, [cp.id]: 'miss' }));
-                                onColdProofMiss?.(cp.wordId);
-                              }
+                              setRevealedColdIds((prev) => ({ ...prev, [cp.id]: true }));
+                              setColdFeedback((prev) => ({ ...prev, [cp.id]: 'miss' }));
+                              onColdProofMiss?.(cp.wordId);
                             }}
                             style={{
                               minHeight: '44px',
-                              padding: '10px 13px',
+                              padding: '10px 12px',
                               borderRadius: '10px',
-                              background: 'var(--bg-chip)',
-                              textAlign: 'left',
-                              fontSize: '14px',
-                              opacity: fb ? 0.6 : 1,
+                              fontSize: '13px',
+                              color: 'var(--text-muted)',
                             }}
                           >
-                            {chip.text}
+                            Mind blank
                           </button>
-                        ))}
-                      </div>
+                        </div>
+                      ) : (
+                        <div
+                          className="card-reveal"
+                          style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}
+                        >
+                          {cp.chips.map((chip) => (
+                            <button
+                              key={chip.id}
+                              type="button"
+                              className="tactile-press"
+                              disabled={Boolean(fb)}
+                              onClick={() => {
+                                if (fb) return;
+                                if (chip.isCorrect) {
+                                  setColdFeedback((prev) => ({ ...prev, [cp.id]: 'hit' }));
+                                  onColdProofPass(cp.wordId);
+                                } else {
+                                  setColdFeedback((prev) => ({ ...prev, [cp.id]: 'miss' }));
+                                  onColdProofMiss?.(cp.wordId);
+                                }
+                              }}
+                              style={{
+                                minHeight: '44px',
+                                padding: '10px 13px',
+                                borderRadius: '10px',
+                                background: 'var(--bg-chip)',
+                                textAlign: 'left',
+                                fontSize: '14px',
+                                opacity: fb ? 0.6 : 1,
+                              }}
+                            >
+                              {chip.text}
+                            </button>
+                          ))}
+                        </div>
+                      )}
 
                       {fb && (
                         <p
+                          className="card-reveal"
                           style={{
                             margin: 0,
                             padding: '10px 12px',
@@ -648,7 +716,9 @@ export function LedgerDrawer({
                   </span>
                   {warmingWords.slice(0, 12).map((st) => {
                     const lex = lexiconByWordId.get(st.wordId);
-                    const hits = Math.min(2, st.unassistedHits);
+                    const recognized = st.unassistedHits >= 1 ? 1 : 0;
+                    const recalled = (st.recallHits ?? 0) >= 1 || st.unassistedHits >= 2 ? 1 : 0;
+                    const stageCount = recognized + recalled;
                     return (
                       <div
                         key={st.wordId}
@@ -678,7 +748,10 @@ export function LedgerDrawer({
                             </div>
                           )}
                         </div>
-                        <div style={{ display: 'flex', gap: '5px' }} aria-label={`${hits} of 2 reads`}>
+                        <div
+                          style={{ display: 'flex', gap: '5px' }}
+                          aria-label={`${stageCount} of 2 stages`}
+                        >
                           {[0, 1].map((dot) => (
                             <span
                               key={dot}
@@ -687,7 +760,7 @@ export function LedgerDrawer({
                                 height: '8px',
                                 borderRadius: '999px',
                                 background:
-                                  dot < hits ? 'var(--accent)' : 'var(--bg-elevated)',
+                                  dot < stageCount ? 'var(--accent)' : 'var(--bg-elevated)',
                               }}
                             />
                           ))}

@@ -7,6 +7,7 @@ export interface IgnitionResolutionPayload {
   slotId: string;
   wordId: string;
   clusterId: string;
+  mode: 'recognition' | 'recall';
   outcome: 'hit' | 'miss' | 'peel';
   latencyMs: number;
   assisted: boolean;
@@ -40,6 +41,10 @@ export function IgnitionCard({
   const [undoneLucky, setUndoneLucky] = useState(false);
   const [knownRetired, setKnownRetired] = useState(false);
 
+  const isWarm2 =
+    mode === 'ignition_warm2' && Boolean(slot.warm2Pills && slot.warm2Pills.length === 3);
+  const cognitiveMode: 'recognition' | 'recall' = isWarm2 ? 'recall' : 'recognition';
+
   const handleWarm1Chip = (chipId: string, text: string, isCorrect: boolean) => {
     if (resolution) return;
     const latencyMs = Math.max(1, Date.now() - mountedAtRef.current);
@@ -49,6 +54,7 @@ export function IgnitionCard({
       slotId: slot.slotId,
       wordId: slot.wordId,
       clusterId: slot.clusterId,
+      mode: cognitiveMode,
       outcome,
       latencyMs,
       assisted: showWhisper,
@@ -66,6 +72,7 @@ export function IgnitionCard({
       slotId: slot.slotId,
       wordId: slot.wordId,
       clusterId: slot.clusterId,
+      mode: cognitiveMode,
       outcome,
       latencyMs,
       assisted: showWhisper,
@@ -81,6 +88,7 @@ export function IgnitionCard({
       slotId: slot.slotId,
       wordId: slot.wordId,
       clusterId: slot.clusterId,
+      mode: cognitiveMode,
       outcome: 'peel',
       latencyMs,
       assisted: showWhisper,
@@ -88,11 +96,9 @@ export function IgnitionCard({
     });
   };
 
-  const isWarm2 =
-    mode === 'ignition_warm2' && slot.warm2Pills && slot.warm2Pills.length === 3;
-
   return (
     <aside
+      className="card-reveal"
       aria-label={`Subtext check for ${slot.lemma}`}
       style={{
         margin: '8px 0 26px',
@@ -121,12 +127,11 @@ export function IgnitionCard({
                 lineHeight: 1.45,
               }}
             >
-              {isWarm2
-                ? `Sharpen "${slot.rawPhrase}" into the exact GRE word:`
-                : slot.promptText}
+              {isWarm2 ? 'Which word completes this moment?' : slot.promptText}
             </p>
             <button
               type="button"
+              className="tactile-press"
               onClick={() => setShowWhisper(true)}
               aria-label="Context whisper"
               title="Show context nudge"
@@ -147,6 +152,7 @@ export function IgnitionCard({
 
           {showWhisper && (
             <p
+              className="card-reveal"
               style={{
                 margin: 0,
                 padding: '10px 12px',
@@ -157,7 +163,16 @@ export function IgnitionCard({
                 lineHeight: 1.5,
               }}
             >
-              {slot.whisperNudge}
+              {isWarm2 ? (
+                <>
+                  {slot.whisperNudge}{' '}
+                  <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+                    &ldquo;{slot.rawPhrase}&rdquo;
+                  </strong>
+                </>
+              ) : (
+                slot.whisperNudge
+              )}
             </p>
           )}
 
@@ -167,6 +182,7 @@ export function IgnitionCard({
                 <button
                   key={pill.word}
                   type="button"
+                  className="tactile-press"
                   onClick={() =>
                     handleWarm2Pill(pill.word, pill.isCorrect, pill.mismatchNote)
                   }
@@ -193,6 +209,7 @@ export function IgnitionCard({
                 <button
                   key={chip.id}
                   type="button"
+                  className="tactile-press"
                   onClick={() => handleWarm1Chip(chip.id, chip.text, chip.isCorrect)}
                   style={{
                     width: '100%',
@@ -215,6 +232,7 @@ export function IgnitionCard({
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button
               type="button"
+              className="tactile-press"
               onClick={handleJustPeel}
               style={{
                 display: 'inline-flex',
@@ -231,7 +249,10 @@ export function IgnitionCard({
           </div>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
+        <div
+          className="card-reveal"
+          style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}
+        >
           <div
             style={{
               display: 'flex',

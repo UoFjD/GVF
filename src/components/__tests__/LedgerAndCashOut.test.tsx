@@ -286,8 +286,11 @@ describe('Zero-Badge LedgerDrawer', () => {
     fireEvent.click(screen.getByRole('button', { name: /Betrayal\s+near/i }));
     expect(screen.getByText(/Two-faced tricks and lying/i)).toBeInTheDocument();
 
-    // Cold Proof tab shows unlocked obsequious proof and keeps confirmation visible after passing
+    // Cold Proof tab starts with choices veiled (Cover-First Passive Recall Gate),
+    // unveils choices on tap, and keeps confirmation visible after passing
     fireEvent.click(screen.getByRole('tab', { name: /Cold Proof/i }));
+    expect(screen.queryByRole('button', { name: 'fawningly eager to please' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Show choices/i }));
     fireEvent.click(screen.getByRole('button', { name: 'fawningly eager to please' }));
     expect(onColdProofPass).toHaveBeenCalledWith('obsequious');
     expect(screen.getByText(/Cold-Proofed stamped/i)).toBeInTheDocument();

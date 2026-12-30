@@ -217,4 +217,36 @@ describe('FSRS Anti-False-Pass Engine', () => {
     expect(retired.tier).toBe('cold_proofed');
     expect(retired.card.stability).toBeGreaterThanOrEqual(30);
   });
+
+  it('tracks recallHits and unlocks Cold Proof when a clean Cloze Recall follows passive recognition', () => {
+    const initial = createInitialWordState('belie', 'contradiction-masking', NOW);
+    const afterRecog = recordIgnitionOutcome(initial, {
+      outcome: 'hit',
+      mode: 'recognition',
+      latencyMs: 1800,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'His calm voice belied his panic.',
+      now: NOW,
+    }).state;
+    expect(afterRecog.recallHits).toBe(0);
+    expect(isColdProofEligible(afterRecog)).toBe(false);
+
+    // Within-Act Cloze Recall hit 20 minutes later in Scene 3
+    const afterRecall = recordIgnitionOutcome(afterRecog, {
+      outcome: 'hit',
+      mode: 'recall',
+      latencyMs: 2100,
+      assisted: false,
+      sceneId: 'act-01-s03',
+      sceneIndex: 2,
+      sentence: 'His neat slant belied the trap.',
+      now: NOW + 1_200_000,
+    }).state;
+
+    expect(afterRecall.recallHits).toBe(1);
+    expect(afterRecall.tier).toBe('warm_2');
+    expect(isColdProofEligible(afterRecall)).toBe(true);
+  });
 });

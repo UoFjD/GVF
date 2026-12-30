@@ -44,6 +44,7 @@ export const MIN_IGNITION_WORD_GAP = 180;
 export const MAX_PRIMES_PER_SCENE = 6;
 export const MAX_ECHOES_PER_SCENE = 20;
 const MIN_SCENE_COOLDOWN_DELTA = 2; // At least 1 full scene between re-ignitions
+const MAX_WITHIN_ACT_RECALLS_PER_SCENE = 2; // Keep reading calm while bridging recognition -> recall
 
 function countWords(text: string): number {
   const trimmed = text.trim();
@@ -61,7 +62,12 @@ function ignitionPriority(
   state: WordState | undefined,
   sceneIndex: number,
   now: number
-): { eligible: boolean; score: number; mode: 'ignition_warm1' | 'ignition_warm2' } {
+): {
+  eligible: boolean;
+  score: number;
+  mode: 'ignition_warm1' | 'ignition_warm2';
+  withinActRecall?: boolean;
+} {
   if (state?.coldProofed) {
     return { eligible: false, score: -1, mode: 'ignition_warm1' };
   }
@@ -72,21 +78,35 @@ function ignitionPriority(
   // Due refresher or due warm_2 review gets top priority
   if (state && (state.tier === 'warm_1' || state.tier === 'warm_2')) {
     const isDue = state.card.due <= now;
+    const hasWarm2Pills = Array.isArray(slot.warm2Pills) && slot.warm2Pills.length === 3;
     if (state.needsRefresher) {
       return { eligible: true, score: 10_000 - slot.roiRank, mode: 'ignition_warm1' };
     }
     if (isDue) {
-      const canWarm2 =
-        state.unassistedHits >= 1 &&
-        Array.isArray(slot.warm2Pills) &&
-        slot.warm2Pills.length === 3;
+      const canWarm2 = state.unassistedHits >= 1 && hasWarm2Pills;
       return {
         eligible: true,
         score: 9_000 - slot.roiRank,
         mode: canWarm2 ? 'ignition_warm2' : 'ignition_warm1',
       };
     }
-    // Not due yet: let it serve as an Echo instead
+    // Within-Act delayed Cloze Recall (Laufer & Goldstein Level 2 -> 3 bridge):
+    // Once a word has 1 clean passive recognition hit and >= 2 scenes have passed,
+    // promote it once to blanked-out GRE Cloze Recall even before the 3-day FSRS due date.
+    if (
+      state.tier === 'warm_1' &&
+      state.unassistedHits >= 1 &&
+      (state.recallHits ?? 0) === 0 &&
+      hasWarm2Pills
+    ) {
+      return {
+        eligible: true,
+        score: 7_500 - slot.roiRank,
+        mode: 'ignition_warm2',
+        withinActRecall: true,
+      };
+    }
+    // Otherwise let it serve as a silent Echo
     return { eligible: false, score: -1, mode: 'ignition_warm1' };
   }
 
@@ -138,10 +158,17 @@ export function resolveSceneOverlay(input: ResolveSceneInput): ResolvedScene {
 
   const chosenIgnitions: ResolvedSlot[] = [];
   const ignitedWordIds = new Set<string>();
+  let withinActRecallsUsed = 0;
 
   for (const candidate of ignitionCandidates) {
     if (chosenIgnitions.length >= MAX_IGNITIONS_PER_SCENE) break;
     if (ignitedWordIds.has(candidate.item.slot.wordId)) continue;
+    if (
+      candidate.prio.withinActRecall &&
+      withinActRecallsUsed >= MAX_WITHIN_ACT_RECALLS_PER_SCENE
+    ) {
+      continue;
+    }
 
     const tooClose = chosenIgnitions.some(
       (existing) =>
@@ -153,6 +180,7 @@ export function resolveSceneOverlay(input: ResolveSceneInput): ResolvedScene {
     candidate.item.mode = battery1Pct ? 'prime' : candidate.prio.mode;
     chosenIgnitions.push(candidate.item);
     ignitedWordIds.add(candidate.item.slot.wordId);
+    if (candidate.prio.withinActRecall) withinActRecallsUsed += 1;
   }
 
   // 3. Select Prime slots (<= 6 new pre-priming whispers, prioritizing upcoming scene words)
