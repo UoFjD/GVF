@@ -124,7 +124,7 @@ export function recordIgnitionOutcome(
     ? prev.unassistedHits + 1
     : prev.unassistedHits;
   const isRecallHit = isCleanUnassistedHit && input.mode === 'recall';
-  const recallHits = (prev.recallHits ?? 0) + (isRecallHit ? 1 : 0);
+  const recallHits = prev.recallHits + (isRecallHit ? 1 : 0);
 
   // Clearing an active Cloze Recall check after prior recognition proves stronger
   // retrieval (Laufer & Goldstein Level 2/3) and unlocks Cold Proof readiness cleanly.
@@ -135,7 +135,7 @@ export function recordIgnitionOutcome(
 
   let tier = prev.tier;
   if (!prev.coldProofed) {
-    if (unassistedHits >= 2 || recallHits >= 1) {
+    if (recallHits >= 1) {
       tier = 'warm_2';
     } else {
       tier = 'warm_1';
@@ -175,7 +175,7 @@ export function applyLuckyGuessUndo(
     card: cardToSnapshot(next.card),
     tier: beforeHit.coldProofed ? 'cold_proofed' : 'warm_1',
     unassistedHits: Math.max(0, beforeHit.unassistedHits),
-    recallHits: Math.max(0, beforeHit.recallHits ?? 0),
+    recallHits: Math.max(0, beforeHit.recallHits),
     needsRefresher: true,
     lastIgnitedSceneIndex: sceneIndex,
     firstSceneId: beforeHit.firstSceneId ?? afterHit.firstSceneId,
@@ -251,7 +251,8 @@ export function isColdProofEligible(state: WordState): boolean {
   if (state.coldProofed) return false;
   return (
     state.card.stability >= COLD_PROOF_MIN_STABILITY_DAYS &&
-    state.unassistedHits >= COLD_PROOF_MIN_UNASSISTED_HITS
+    state.unassistedHits >= COLD_PROOF_MIN_UNASSISTED_HITS &&
+    state.recallHits >= 1
   );
 }
 

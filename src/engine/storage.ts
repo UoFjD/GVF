@@ -100,7 +100,7 @@ interface CompactMirrorPayload {
       number, // lapses
       number, // state
       number | null, // last_review
-      number?, // recallHits (optional for backward compatibility with v1 codes)
+      number, // recallHits
     ]
   >;
   s: Array<[string, string, number, number, string[], string[]]>;
@@ -140,7 +140,7 @@ function packCompact(snapshot: RecoverySnapshot): CompactMirrorPayload {
       w.card.lapses,
       w.card.state,
       w.card.last_review !== null ? Math.round(w.card.last_review) : null,
-      w.recallHits ?? 0,
+      w.recallHits,
     ]),
     s: scenes.map((sc) => [
       sc.sceneId,
@@ -173,7 +173,7 @@ function unpackCompact(raw: CompactMirrorPayload): RecoverySnapshot {
       clusterId: t[1],
       tier: IDX_TO_TIER[t[2]] ?? 'unseen',
       unassistedHits: t[3],
-      recallHits: t[19] ?? 0,
+      recallHits: t[19],
       echoCount: t[4],
       echoPeeked: (t[5] & 1) !== 0,
       needsRefresher: (t[5] & 2) !== 0,

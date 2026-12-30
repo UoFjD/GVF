@@ -96,7 +96,7 @@ function ignitionPriority(
     if (
       state.tier === 'warm_1' &&
       state.unassistedHits >= 1 &&
-      (state.recallHits ?? 0) === 0 &&
+      state.recallHits === 0 &&
       hasWarm2Pills
     ) {
       return {

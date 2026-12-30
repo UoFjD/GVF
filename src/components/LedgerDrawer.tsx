@@ -717,7 +717,7 @@ export function LedgerDrawer({
                   {warmingWords.slice(0, 12).map((st) => {
                     const lex = lexiconByWordId.get(st.wordId);
                     const recognized = st.unassistedHits >= 1 ? 1 : 0;
-                    const recalled = (st.recallHits ?? 0) >= 1 || st.unassistedHits >= 2 ? 1 : 0;
+                    const recalled = st.recallHits >= 1 ? 1 : 0;
                     const stageCount = recognized + recalled;
                     return (
                       <div

@@ -222,6 +222,7 @@ describe('Zero-Badge LedgerDrawer', () => {
     }).state;
     st = recordIgnitionOutcome(st, {
       outcome: 'hit',
+      mode: 'recall',
       latencyMs: 1800,
       assisted: false,
       sceneId: 'act-01-s04',

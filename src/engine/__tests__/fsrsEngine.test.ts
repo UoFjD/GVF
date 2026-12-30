@@ -174,10 +174,11 @@ describe('FSRS Anti-False-Pass Engine', () => {
     expect(peeked.needsRefresher).toBe(true);
   });
 
-  it('requires stability >= 5d and >= 2 unassisted hits for Cold-Proof eligibility, and supports Know it fast-retire', () => {
+  it('requires stability >= 5d, >= 2 unassisted hits, and >= 1 recall hit for Cold-Proof eligibility, and supports Know it fast-retire', () => {
     let state = createInitialWordState('implacable', 'stubborn-unyielding', NOW);
     const hit1 = recordIgnitionOutcome(state, {
       outcome: 'hit',
+      mode: 'recognition',
       latencyMs: 2000,
       assisted: false,
       sceneId: 'act-01-s01',
@@ -189,8 +190,22 @@ describe('FSRS Anti-False-Pass Engine', () => {
     expect(isColdProofEligible(state)).toBe(false);
 
     const fourDaysLater = NOW + 4 * 86_400_000;
+    const hit2RecognitionOnly = recordIgnitionOutcome(state, {
+      outcome: 'hit',
+      mode: 'recognition',
+      latencyMs: 1900,
+      assisted: false,
+      sceneId: 'act-01-s04',
+      sceneIndex: 3,
+      sentence: 'His implacable resentment lingered.',
+      now: fourDaysLater,
+    });
+    // Pure passive recognition alone must NOT unlock Cold Proof
+    expect(isColdProofEligible(hit2RecognitionOnly.state)).toBe(false);
+
     const hit2 = recordIgnitionOutcome(state, {
       outcome: 'hit',
+      mode: 'recall',
       latencyMs: 1900,
       assisted: false,
       sceneId: 'act-01-s04',
@@ -200,6 +215,7 @@ describe('FSRS Anti-False-Pass Engine', () => {
     });
     state = hit2.state;
     expect(state.unassistedHits).toBe(2);
+    expect(state.recallHits).toBe(1);
     expect(state.tier).toBe('warm_2');
     expect(state.card.stability).toBeGreaterThanOrEqual(5);
     expect(isColdProofEligible(state)).toBe(true);
