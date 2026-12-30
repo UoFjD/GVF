@@ -1,0 +1,794 @@
+{
+  "coldProofs": [
+    {
+      "id": "cp-belie-0",
+      "wordId": "belie",
+      "lemma": "belie",
+      "clusterId": "contradiction-masking",
+      "stressGuide": "bi·LY",
+      "sentence": "The fossil record's sudden gaps belie the gradualist assumption of uninterrupted evolutionary change.",
+      "targetPhrase": "belie",
+      "promptText": "In this sentence, what does \"belie\" mean?",
+      "chips": [
+        {
+          "id": "c3",
+          "text": "gradually accelerate over many centuries",
+          "isCorrect": false
+        },
+        {
+          "id": "c2",
+          "text": "confirm beyond any reasonable doubt",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "contradict or mask the truth",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "The sudden gaps in the fossil record contradict the assumption of uninterrupted gradual change, so belie means to contradict or give a false impression of."
+    },
+    {
+      "id": "cp-ephemeral-1",
+      "wordId": "ephemeral",
+      "lemma": "ephemeral",
+      "clusterId": "duration-fleeting",
+      "stressGuide": "i·FEM·er·ul",
+      "sentence": "Because desert wildflowers exhibit an ephemeral bloom cycle, botanists have only a narrow window to collect specimens.",
+      "targetPhrase": "ephemeral",
+      "promptText": "In this sentence, what does \"ephemeral\" mean?",
+      "chips": [
+        {
+          "id": "c2",
+          "text": "deeply rooted in ancient soil",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "short-lived and quickly fading",
+          "isCorrect": true
+        },
+        {
+          "id": "c3",
+          "text": "producing toxic chemical compounds",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "The clue \"narrow window to collect specimens\" indicates that the bloom cycle lasts only a very short time."
+    },
+    {
+      "id": "cp-obsequious-2",
+      "wordId": "obsequious",
+      "lemma": "obsequious",
+      "clusterId": "flattery-servility",
+      "stressGuide": "ob·SEE·kwee·us",
+      "sentence": "Rather than offering candid counsel, the minister's obsequious aides praised every flawed fiscal decree.",
+      "targetPhrase": "obsequious",
+      "promptText": "In this sentence, what does \"obsequious\" mean?",
+      "chips": [
+        {
+          "id": "c1",
+          "text": "excessively eager to flatter superiors",
+          "isCorrect": true
+        },
+        {
+          "id": "c3",
+          "text": "carefully analyzing economic data",
+          "isCorrect": false
+        },
+        {
+          "id": "c2",
+          "text": "openly hostile toward new policies",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Contrasted with \"candid counsel,\" praising every flawed decree demonstrates fawning, servile flattery."
+    },
+    {
+      "id": "cp-exacerbate-3",
+      "wordId": "exacerbate",
+      "lemma": "exacerbate",
+      "clusterId": "worsening-provocation",
+      "stressGuide": "ig·ZAS·er·bayt",
+      "sentence": "Unchecked urban sprawl can exacerbate seasonal flooding by replacing permeable soil with concrete.",
+      "targetPhrase": "exacerbate",
+      "promptText": "In this sentence, what does \"exacerbate\" mean?",
+      "chips": [
+        {
+          "id": "c3",
+          "text": "permanently eliminate a natural risk",
+          "isCorrect": false
+        },
+        {
+          "id": "c2",
+          "text": "measure with greater precision",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "make an existing problem worse",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Replacing absorbent soil with concrete increases runoff, making seasonal flooding more severe."
+    },
+    {
+      "id": "cp-equivocate-4",
+      "wordId": "equivocate",
+      "lemma": "equivocate",
+      "clusterId": "contradiction-masking",
+      "stressGuide": "i·KWIV·uh·kayt",
+      "sentence": "Asked whether the tariff would raise consumer prices, the committee chair continued to equivocate throughout the hearing.",
+      "targetPhrase": "equivocate",
+      "promptText": "In this sentence, what does \"equivocate\" mean?",
+      "chips": [
+        {
+          "id": "c2",
+          "text": "deliver a clear, direct refusal",
+          "isCorrect": false
+        },
+        {
+          "id": "c3",
+          "text": "cite supporting statistical evidence",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "use vague, evasive language",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "In response to a direct yes-or-no question, to equivocate is to hedge and speak ambiguously to avoid committing."
+    },
+    {
+      "id": "cp-ingenuous-5",
+      "wordId": "ingenuous",
+      "lemma": "ingenuous",
+      "clusterId": "candor-innocence",
+      "stressGuide": "in·JEN·yoo·us",
+      "sentence": "The researcher's ingenuous assumption that all survey respondents answered honestly weakened the study's validity.",
+      "targetPhrase": "ingenuous",
+      "promptText": "In this sentence, what does \"ingenuous\" mean?",
+      "chips": [
+        {
+          "id": "c3",
+          "text": "mathematically rigorous and sound",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "naively trusting and unguarded",
+          "isCorrect": true
+        },
+        {
+          "id": "c2",
+          "text": "secretly plotting against rivals",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Assuming every respondent told the truth reflects an unguarded, overly trusting attitude."
+    },
+    {
+      "id": "cp-corroborate-6",
+      "wordId": "corroborate",
+      "lemma": "corroborate",
+      "clusterId": "support-corroboration",
+      "stressGuide": "kuh·ROB·uh·rayt",
+      "sentence": "Ice-core samples from Greenland corroborate independent geological evidence of abrupt Holocene cooling.",
+      "targetPhrase": "corroborate",
+      "promptText": "In this sentence, what does \"corroborate\" mean?",
+      "chips": [
+        {
+          "id": "c2",
+          "text": "disprove through laboratory testing",
+          "isCorrect": false
+        },
+        {
+          "id": "c3",
+          "text": "delay publication of findings",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "confirm with independent supporting proof",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Ice-core data serve as separate physical evidence that backs up the independent geological findings."
+    },
+    {
+      "id": "cp-perfunctory-7",
+      "wordId": "perfunctory",
+      "lemma": "perfunctory",
+      "clusterId": "apathy-detachment",
+      "stressGuide": "per·FUNGK·tuh·ree",
+      "sentence": "The inspector's perfunctory review of the safety logs failed to detect systematic equipment neglect.",
+      "targetPhrase": "perfunctory",
+      "promptText": "In this sentence, what does \"perfunctory\" mean?",
+      "chips": [
+        {
+          "id": "c2",
+          "text": "conducted with extreme thoroughness",
+          "isCorrect": false
+        },
+        {
+          "id": "c3",
+          "text": "revised after peer criticism",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "done hastily with minimal care",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Missing systematic neglect suggests the review was superficial and performed merely as a routine formality."
+    },
+    {
+      "id": "cp-disinterested-8",
+      "wordId": "disinterested",
+      "lemma": "disinterested",
+      "clusterId": "polysemy-judgment",
+      "stressGuide": "dis·IN·ter·es·tid",
+      "sentence": "To preserve credibility, the arbitration panel relied exclusively on disinterested historians with no financial stake in the archive.",
+      "targetPhrase": "disinterested",
+      "promptText": "In this sentence, what does \"disinterested\" mean?",
+      "chips": [
+        {
+          "id": "c1",
+          "text": "impartial and free of bias",
+          "isCorrect": true
+        },
+        {
+          "id": "c2",
+          "text": "bored and lacking curiosity",
+          "isCorrect": false
+        },
+        {
+          "id": "c3",
+          "text": "unqualified for historical research",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Having \"no financial stake\" defines disinterested in its formal sense as unbiased and neutral."
+    },
+    {
+      "id": "cp-laconic-9",
+      "wordId": "laconic",
+      "lemma": "laconic",
+      "clusterId": "speech-reticence",
+      "stressGuide": "luh·KON·ik",
+      "sentence": "Known for a laconic prose style, the chronicler summarized a decade of frontier warfare in three terse paragraphs.",
+      "targetPhrase": "laconic",
+      "promptText": "In this sentence, what does \"laconic\" mean?",
+      "chips": [
+        {
+          "id": "c3",
+          "text": "unclear and poorly organized",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "concise and sparing with words",
+          "isCorrect": true
+        },
+        {
+          "id": "c2",
+          "text": "repetitive and overly emotional",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Summarizing ten years in three terse paragraphs exemplifies an economical, laconic style."
+    },
+    {
+      "id": "cp-candor-10",
+      "wordId": "candor",
+      "lemma": "candor",
+      "clusterId": "candor-innocence",
+      "stressGuide": "KAN·der",
+      "sentence": "The memo's unusual candor regarding logistical failures surprised analysts accustomed to sanitized bureaucratic reports.",
+      "targetPhrase": "candor",
+      "promptText": "In this sentence, what does \"candor\" mean?",
+      "chips": [
+        {
+          "id": "c2",
+          "text": "diplomatic silence on sensitive issues",
+          "isCorrect": false
+        },
+        {
+          "id": "c3",
+          "text": "technical jargon for specialists",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "forthright honesty without sugarcoating",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Contrasted with \"sanitized bureaucratic reports,\" candor refers to frank, unfiltered honesty."
+    },
+    {
+      "id": "cp-vindicate-11",
+      "wordId": "vindicate",
+      "lemma": "vindicate",
+      "clusterId": "support-corroboration",
+      "stressGuide": "VIN·di·kayt",
+      "sentence": "Subsequent radiographic scans served to vindicate the curator's disputed attribution of the bronze relief.",
+      "targetPhrase": "vindicate",
+      "promptText": "In this sentence, what does \"vindicate\" mean?",
+      "chips": [
+        {
+          "id": "c3",
+          "text": "remove from public exhibition",
+          "isCorrect": false
+        },
+        {
+          "id": "c2",
+          "text": "destroy to prevent forgery",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "prove right after facing doubt",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "The scans resolved the dispute by confirming the curator's previously questioned claim."
+    },
+    {
+      "id": "cp-check-12",
+      "wordId": "check",
+      "lemma": "check",
+      "clusterId": "polysemy-restraint",
+      "stressGuide": "CHEK",
+      "sentence": "New maritime regulations were enacted to check the rapid depletion of North Atlantic cod stocks.",
+      "targetPhrase": "check",
+      "promptText": "In this sentence, what does \"check\" mean?",
+      "chips": [
+        {
+          "id": "c1",
+          "text": "restrain or halt the growth",
+          "isCorrect": true
+        },
+        {
+          "id": "c3",
+          "text": "subsidize with public funds",
+          "isCorrect": false
+        },
+        {
+          "id": "c2",
+          "text": "verify the exact accuracy of",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "In regulatory contexts, to check an undesirable trend means to curb or hold it back."
+    },
+    {
+      "id": "cp-forestall-13",
+      "wordId": "forestall",
+      "lemma": "forestall",
+      "clusterId": "prevention-avoidance",
+      "stressGuide": "for·STAWL",
+      "sentence": "Central banks often raise benchmark interest rates early to forestall runaway inflation before wages spiral.",
+      "targetPhrase": "forestall",
+      "promptText": "In this sentence, what does \"forestall\" mean?",
+      "chips": [
+        {
+          "id": "c2",
+          "text": "study after an economic collapse",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "prevent by taking early action",
+          "isCorrect": true
+        },
+        {
+          "id": "c3",
+          "text": "encourage through lower borrowing costs",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Raising rates \"early\" and \"before\" wages spiral shows preemptive action to stop inflation ahead of time."
+    },
+    {
+      "id": "cp-austere-14",
+      "wordId": "austere",
+      "lemma": "austere",
+      "clusterId": "severity-mildness",
+      "stressGuide": "aw·STEER",
+      "sentence": "Monastic architecture of the twelfth century favored austere stone facades devoid of ornamental sculpture.",
+      "targetPhrase": "austere",
+      "promptText": "In this sentence, what does \"austere\" mean?",
+      "chips": [
+        {
+          "id": "c2",
+          "text": "lavishly decorated with gold leaf",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "plain, strict, and without ornament",
+          "isCorrect": true
+        },
+        {
+          "id": "c3",
+          "text": "structurally unstable and fragile",
+          "isCorrect": false
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "The phrase \"devoid of ornamental sculpture\" directly defines austere as stark and unadorned."
+    },
+    {
+      "id": "cp-lucid-15",
+      "wordId": "lucid",
+      "lemma": "lucid",
+      "clusterId": "clarity-obscurity",
+      "stressGuide": "LOO·sid",
+      "sentence": "Despite the complexity of quantum electrodynamics, Feynman's introductory lectures remain remarkably lucid for undergraduates.",
+      "targetPhrase": "lucid",
+      "promptText": "In this sentence, what does \"lucid\" mean?",
+      "chips": [
+        {
+          "id": "c3",
+          "text": "historically outdated and flawed",
+          "isCorrect": false
+        },
+        {
+          "id": "c2",
+          "text": "obscure and full of jargon",
+          "isCorrect": false
+        },
+        {
+          "id": "c1",
+          "text": "clear and easy to understand",
+          "isCorrect": true
+        }
+      ],
+      "correctChipId": "c1",
+      "explanation": "Set in contrast to \"complexity\" by \"Despite,\" lucid means crystal clear and intelligible."
+    }
+  ],
+  "cashOuts": [
+    {
+      "id": "cash-act01-01",
+      "type": "tc",
+      "actId": "act-01",
+      "wordIds": [
+        "belie",
+        "corroborate"
+      ],
+      "stem": "The calm demeanor of the veteran pilot during the emergency landing seemed to _______ the severity of the mechanical failure reported in the cockpit recordings.",
+      "options": [
+        {
+          "id": "a",
+          "word": "belie",
+          "wordId": "belie"
+        },
+        {
+          "id": "b",
+          "word": "corroborate",
+          "wordId": "corroborate"
+        },
+        {
+          "id": "c",
+          "word": "amplify"
+        },
+        {
+          "id": "d",
+          "word": "accelerate"
+        },
+        {
+          "id": "e",
+          "word": "resolve"
+        }
+      ],
+      "correctOptionIds": [
+        "a"
+      ],
+      "explanation": "A calm demeanor gives a false impression that contradicts the true severity of the failure, making \"belie\" (mask or contradict) the precise choice."
+    },
+    {
+      "id": "cash-act01-02",
+      "type": "tc",
+      "actId": "act-01",
+      "wordIds": [
+        "check",
+        "bolster",
+        "exacerbate"
+      ],
+      "stem": "Because the city's aging aqueducts could no longer supply a growing population, engineers proposed building secondary reservoirs to _______ the municipal water system against summer droughts.",
+      "options": [
+        {
+          "id": "a",
+          "word": "check",
+          "wordId": "check"
+        },
+        {
+          "id": "b",
+          "word": "bolster",
+          "wordId": "bolster"
+        },
+        {
+          "id": "c",
+          "word": "exacerbate",
+          "wordId": "exacerbate"
+        },
+        {
+          "id": "d",
+          "word": "abandon"
+        },
+        {
+          "id": "e",
+          "word": "erode"
+        }
+      ],
+      "correctOptionIds": [
+        "b"
+      ],
+      "explanation": "Secondary reservoirs strengthen and support an aging water supply, which matches \"bolster\" (reinforce or prop up)."
+    },
+    {
+      "id": "cash-act01-03",
+      "type": "se",
+      "actId": "act-01",
+      "wordIds": [
+        "ephemeral",
+        "austere",
+        "transient",
+        "lucid"
+      ],
+      "stem": "Historians note that the reform coalition's influence was remarkably _______, dissolving within months of the election that had brought it to power.",
+      "options": [
+        {
+          "id": "a",
+          "word": "ephemeral",
+          "wordId": "ephemeral"
+        },
+        {
+          "id": "b",
+          "word": "austere",
+          "wordId": "austere"
+        },
+        {
+          "id": "c",
+          "word": "transient",
+          "wordId": "transient"
+        },
+        {
+          "id": "d",
+          "word": "permanent"
+        },
+        {
+          "id": "e",
+          "word": "lucid",
+          "wordId": "lucid"
+        },
+        {
+          "id": "f",
+          "word": "aggressive"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "The phrase \"dissolving within months\" indicates short duration; both \"ephemeral\" and \"transient\" mean lasting only briefly."
+    },
+    {
+      "id": "cash-act01-04",
+      "type": "se",
+      "actId": "act-01",
+      "wordIds": [
+        "placate",
+        "mollify",
+        "equivocate",
+        "exacerbate"
+      ],
+      "stem": "Hoping to _______ protesters angered by the sudden transit fare hike, the municipal board scheduled an emergency town hall and offered partial rebates to commuters.",
+      "options": [
+        {
+          "id": "a",
+          "word": "placate",
+          "wordId": "placate"
+        },
+        {
+          "id": "b",
+          "word": "provoke"
+        },
+        {
+          "id": "c",
+          "word": "mollify",
+          "wordId": "mollify"
+        },
+        {
+          "id": "d",
+          "word": "ignore"
+        },
+        {
+          "id": "e",
+          "word": "equivocate",
+          "wordId": "equivocate"
+        },
+        {
+          "id": "f",
+          "word": "exacerbate",
+          "wordId": "exacerbate"
+        }
+      ],
+      "correctOptionIds": [
+        "a",
+        "c"
+      ],
+      "explanation": "Offering rebates and a town hall is aimed at calming angry protesters; \"placate\" and \"mollify\" both mean to soothe or win over an angry person."
+    }
+  ],
+  "xRayPassages": [
+    {
+      "id": "xray-act01-01",
+      "title": "Diplomatic Rhetoric in the Late Republic",
+      "registerLabel": "Political History",
+      "text": "Ancient chroniclers frequently contrasted Roman republican ideals of blunt candor with the strategic duplicity practiced in senate chambers. While junior magistrates often adopted an obsequious tone toward influential patrons, veteran envoys learned to equivocate during treaty negotiations, preserving room for maneuver without appearing openly perfidious. Critics nonetheless viewed such verbal evasion with disdain, arguing that polished ambiguity eroded civic trust more swiftly than outright defeat on the battlefield.",
+      "highlights": [
+        {
+          "wordId": "candor",
+          "lemma": "candor",
+          "startOffset": 75,
+          "endOffset": 81,
+          "plainGloss": "blunt honesty"
+        },
+        {
+          "wordId": "duplicity",
+          "lemma": "duplicity",
+          "startOffset": 101,
+          "endOffset": 110,
+          "plainGloss": "double-dealing deceit"
+        },
+        {
+          "wordId": "obsequious",
+          "lemma": "obsequious",
+          "startOffset": 183,
+          "endOffset": 193,
+          "plainGloss": "fawningly servile"
+        },
+        {
+          "wordId": "equivocate",
+          "lemma": "equivocate",
+          "startOffset": 253,
+          "endOffset": 263,
+          "plainGloss": "hedge with slippery words"
+        },
+        {
+          "wordId": "perfidious",
+          "lemma": "perfidious",
+          "startOffset": 346,
+          "endOffset": 356,
+          "plainGloss": "treacherously disloyal"
+        },
+        {
+          "wordId": "disdain",
+          "lemma": "disdain",
+          "startOffset": 410,
+          "endOffset": 417,
+          "plainGloss": "proud contempt"
+        }
+      ]
+    },
+    {
+      "id": "xray-act01-02",
+      "title": "Reassessing Early Modern Travelogues",
+      "registerLabel": "Literary Criticism",
+      "text": "Nineteenth-century editors often dismissed seventeenth-century merchant journals as garrulous compilations of trivial sea-log entries. Yet these seemingly ingenuous accounts frequently belie the sophisticated commercial networks underlying early global trade. Even where a captain's laconic marginalia omit political context, surviving customs ledgers corroborate his itinerary and pricing claims. Modern scholars, initially offering only tepid praise for such vernacular prose, now recognize its indispensable documentary value for reconstructing transoceanic economic history.",
+      "highlights": [
+        {
+          "wordId": "garrulous",
+          "lemma": "garrulous",
+          "startOffset": 84,
+          "endOffset": 93,
+          "plainGloss": "ramblingly talkative"
+        },
+        {
+          "wordId": "ingenuous",
+          "lemma": "ingenuous",
+          "startOffset": 155,
+          "endOffset": 164,
+          "plainGloss": "unguardedly innocent"
+        },
+        {
+          "wordId": "belie",
+          "lemma": "belie",
+          "startOffset": 185,
+          "endOffset": 190,
+          "plainGloss": "mask or contradict"
+        },
+        {
+          "wordId": "laconic",
+          "lemma": "laconic",
+          "startOffset": 283,
+          "endOffset": 290,
+          "plainGloss": "terse, few words"
+        },
+        {
+          "wordId": "corroborate",
+          "lemma": "corroborate",
+          "startOffset": 352,
+          "endOffset": 363,
+          "plainGloss": "back up with evidence"
+        },
+        {
+          "wordId": "tepid",
+          "lemma": "tepid",
+          "startOffset": 439,
+          "endOffset": 444,
+          "plainGloss": "lukewarm, half-hearted"
+        }
+      ]
+    },
+    {
+      "id": "xray-act01-03",
+      "title": "Public Health and Urban Governance",
+      "registerLabel": "Social History",
+      "text": "During the industrial cholera outbreaks of the 1840s, municipal officials feared that quarantine orders would exacerbate commercial panic among merchants. Rather than adopting an imperious tone, progressive physicians sought to assuage public anxiety by publishing transparent mortality tables. Although cynical observers doubted whether any administrator could remain truly disinterested under business pressure, these reforms helped forestall wider contagion, an achievement later matched by magnanimous private endowments funding clean water infrastructure.",
+      "highlights": [
+        {
+          "wordId": "exacerbate",
+          "lemma": "exacerbate",
+          "startOffset": 110,
+          "endOffset": 120,
+          "plainGloss": "make much worse"
+        },
+        {
+          "wordId": "imperious",
+          "lemma": "imperious",
+          "startOffset": 179,
+          "endOffset": 188,
+          "plainGloss": "arrogantly commanding"
+        },
+        {
+          "wordId": "assuage",
+          "lemma": "assuage",
+          "startOffset": 228,
+          "endOffset": 235,
+          "plainGloss": "ease or calm down"
+        },
+        {
+          "wordId": "disinterested",
+          "lemma": "disinterested",
+          "startOffset": 375,
+          "endOffset": 388,
+          "plainGloss": "unbiased, impartial"
+        },
+        {
+          "wordId": "forestall",
+          "lemma": "forestall",
+          "startOffset": 435,
+          "endOffset": 444,
+          "plainGloss": "prevent by acting first"
+        },
+        {
+          "wordId": "magnanimous",
+          "lemma": "magnanimous",
+          "startOffset": 494,
+          "endOffset": 505,
+          "plainGloss": "nobly generous to rivals"
+        }
+      ]
+    }
+  ]
+}

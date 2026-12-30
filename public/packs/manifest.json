@@ -1,0 +1,300 @@
+{
+  "version": "1.0.0",
+  "title": "The Count of Monte Cristo — Showrunner Cut",
+  "totalActs": 1,
+  "totalScenes": 4,
+  "totalWords": 3147,
+  "clusters": [
+    {
+      "clusterId": "flattery-servility",
+      "name": "Flattery & Servility",
+      "subtitle": "Fawning posture toward power",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "deceit-betrayal",
+      "name": "Deceit & Betrayal",
+      "subtitle": "Calculated treachery & guile",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "candor-innocence",
+      "name": "Candor & Innocence",
+      "subtitle": "Unguarded honesty & naivete",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "arrogance-scorn",
+      "name": "Arrogance & Scorn",
+      "subtitle": "Haughty dismissal of others",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "hostility-malice",
+      "name": "Hostility & Malice",
+      "subtitle": "Bitter animosity & venom",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "stubborn-unyielding",
+      "name": "Stubborn & Unyielding",
+      "subtitle": "Refusal to bend or forgive",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "speech-reticence",
+      "name": "Reticence & Brevity",
+      "subtitle": "Sparse words & guarded silence",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "speech-excess",
+      "name": "Loquacity & Bombast",
+      "subtitle": "Wordy bluster & empty grandness",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "praise-reverence",
+      "name": "Praise & Reverence",
+      "subtitle": "High esteem & tribute",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "blame-rebuke",
+      "name": "Blame & Rebuke",
+      "subtitle": "Sharp criticism & condemnation",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "caution-prudence",
+      "name": "Caution & Prudence",
+      "subtitle": "Measured foresight & restraint",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "rashness-boldness",
+      "name": "Rashness & Audacity",
+      "subtitle": "Reckless daring & nerve",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "apathy-detachment",
+      "name": "Apathy & Detachment",
+      "subtitle": "Cool indifference & autopilot",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "generosity-mercy",
+      "name": "Magnanimity & Mercy",
+      "subtitle": "Noble forgiveness & largesse",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "greed-frugality",
+      "name": "Greed & Parsimony",
+      "subtitle": "Tight-fisted grasp & hunger",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "fear-timidity",
+      "name": "Timidity & Dread",
+      "subtitle": "Cowardice & uneasy hesitation",
+      "targetDomain": "attitude_posture"
+    },
+    {
+      "clusterId": "intensity-extremes",
+      "name": "Intensity & Extremes",
+      "subtitle": "Mild vs scorching degree",
+      "targetDomain": "scalar_degree"
+    },
+    {
+      "clusterId": "duration-fleeting",
+      "name": "Fleeting vs Enduring",
+      "subtitle": "Short-lived vs permanent",
+      "targetDomain": "scalar_degree"
+    },
+    {
+      "clusterId": "abundance-scarcity",
+      "name": "Abundance & Scarcity",
+      "subtitle": "Overflow vs bare shortage",
+      "targetDomain": "scalar_degree"
+    },
+    {
+      "clusterId": "clarity-obscurity",
+      "name": "Clarity & Obscurity",
+      "subtitle": "Lucid transparency vs fog",
+      "targetDomain": "scalar_degree"
+    },
+    {
+      "clusterId": "severity-mildness",
+      "name": "Severity & Mildness",
+      "subtitle": "Harsh rigor vs gentle ease",
+      "targetDomain": "scalar_degree"
+    },
+    {
+      "clusterId": "trivial-momentous",
+      "name": "Trivial vs Momentous",
+      "subtitle": "Weightless vs decisive stakes",
+      "targetDomain": "scalar_degree"
+    },
+    {
+      "clusterId": "contradiction-masking",
+      "name": "Contradiction & Masking",
+      "subtitle": "Belie, gainsay & false fronts",
+      "targetDomain": "logical_operator"
+    },
+    {
+      "clusterId": "support-corroboration",
+      "name": "Support & Proof",
+      "subtitle": "Bolster, corroborate & vindicate",
+      "targetDomain": "logical_operator"
+    },
+    {
+      "clusterId": "mitigation-soothing",
+      "name": "Mitigation & Soothing",
+      "subtitle": "Assuage, mollify & temper",
+      "targetDomain": "logical_operator"
+    },
+    {
+      "clusterId": "worsening-provocation",
+      "name": "Worsening & Provocation",
+      "subtitle": "Exacerbate, foment & inflame",
+      "targetDomain": "logical_operator"
+    },
+    {
+      "clusterId": "prevention-avoidance",
+      "name": "Prevention & Evasion",
+      "subtitle": "Forestall, preclude & eschew",
+      "targetDomain": "logical_operator"
+    },
+    {
+      "clusterId": "cause-consequence",
+      "name": "Cause & Consequence",
+      "subtitle": "Engender, precipitate & stem",
+      "targetDomain": "logical_operator"
+    },
+    {
+      "clusterId": "change-instability",
+      "name": "Shift & Volatility",
+      "subtitle": "Vacillate, mercurial & flux",
+      "targetDomain": "logical_operator"
+    },
+    {
+      "clusterId": "polysemy-restraint",
+      "name": "Polysemy: Limit & Check",
+      "subtitle": "Qualify, check & temper",
+      "targetDomain": "polysemy_trap"
+    },
+    {
+      "clusterId": "polysemy-stewardship",
+      "name": "Polysemy: Manage & Signal",
+      "subtitle": "Husband, brook & currency",
+      "targetDomain": "polysemy_trap"
+    },
+    {
+      "clusterId": "polysemy-judgment",
+      "name": "Polysemy: Stance & Craft",
+      "subtitle": "Disinterested, artless & plastic",
+      "targetDomain": "polysemy_trap"
+    }
+  ],
+  "characters": [
+    {
+      "id": "dantes",
+      "name": "Edmond Dantès",
+      "aliases": [
+        "Edmond Dantès",
+        "Dantès",
+        "Edmond"
+      ],
+      "role": "First mate of the Pharaon",
+      "oneLineReminder": "Nineteen-year-old sailor about to be named captain and marry Mercédès—dangerously trusting."
+    },
+    {
+      "id": "danglars",
+      "name": "Danglars",
+      "aliases": [
+        "Danglars"
+      ],
+      "role": "Purser / accountant of the Pharaon",
+      "oneLineReminder": "Envious ship purser who resents Dantès for taking the captaincy he wanted."
+    },
+    {
+      "id": "fernand",
+      "name": "Fernand Mondego",
+      "aliases": [
+        "Fernand Mondego",
+        "Fernand",
+        "Mondego"
+      ],
+      "role": "Catalan fisherman",
+      "oneLineReminder": "Mercédès’s possessive cousin, consumed by quiet, brooding jealousy toward Dantès."
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercédès",
+      "aliases": [
+        "Mercédès"
+      ],
+      "role": "Edmond’s fiancée",
+      "oneLineReminder": "Proud, clear-eyed Catalan woman devoted to Edmond, rejecting Fernand’s obsession."
+    },
+    {
+      "id": "morrel",
+      "name": "Mr. Morrel",
+      "aliases": [
+        "Mr. Morrel",
+        "Monsieur Morrel",
+        "Morrel"
+      ],
+      "role": "Owner of the Pharaon",
+      "oneLineReminder": "Generous Marseille shipowner who admires Dantès’s competence and loyalty."
+    },
+    {
+      "id": "caderousse",
+      "name": "Gaspard Caderousse",
+      "aliases": [
+        "Gaspard Caderousse",
+        "Caderousse"
+      ],
+      "role": "Neighbor & tailor",
+      "oneLineReminder": "Loose-tongued, weak-willed neighbor who drinks too much and lets envy steer him."
+    },
+    {
+      "id": "villefort",
+      "name": "Gérard de Villefort",
+      "aliases": [
+        "Gérard de Villefort",
+        "Villefort"
+      ],
+      "role": "Deputy crown prosecutor",
+      "oneLineReminder": "Ambitious young magistrate who will sacrifice anyone to protect his political ascent."
+    },
+    {
+      "id": "louis-dantes",
+      "name": "Louis Dantès",
+      "aliases": [
+        "Louis Dantès",
+        "old Dantès"
+      ],
+      "role": "Edmond’s father",
+      "oneLineReminder": "Frail, proud old veteran who quietly starved himself to pay Edmond’s debts."
+    }
+  ],
+  "acts": [
+    {
+      "actId": "act-01",
+      "actNumber": 1,
+      "title": "Act I · Marseille, 1815",
+      "subtitle": "Arrival, Envy, and the Anonymous Letter",
+      "file": "acts/act-01.json",
+      "sceneIds": [
+        "act-01-s01",
+        "act-01-s02",
+        "act-01-s03",
+        "act-01-s04"
+      ],
+      "wordCount": 3147
+    }
+  ]
+}

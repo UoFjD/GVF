@@ -10,6 +10,7 @@ dist-ssr/
 !.env.example
 
 # Compiler caches & temporary artifacts
+.cache/
 scripts/compiler/.cache/
 scripts/compiler/raw/
 coverage/
@@ -20,5 +21,6 @@ Thumbs.db
 *.log
 
 # Tooling internal state
+.ryugi/sdd/
 .ryugi/artifacts/.state/
 .artideck/.state/
