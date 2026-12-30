@@ -160,7 +160,7 @@ button {
 .slot-prime-gloss {
   position: absolute;
   left: 50%;
-  bottom: calc(100% - 1px);
+  bottom: calc(100% - 0.22em);
   transform: translateX(-50%);
   white-space: nowrap;
   pointer-events: none;
@@ -299,9 +299,27 @@ button {
   animation: ink-settle 200ms ease-out both;
 }
 
+.segmented-thumb {
+  transition: transform 200ms var(--ease-editorial);
+  will-change: transform;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tactile-press:active:not(:disabled) {
     transform: none;
+  }
+
+  .segmented-thumb {
+    transition: none;
   }
 
   .scene-enter,

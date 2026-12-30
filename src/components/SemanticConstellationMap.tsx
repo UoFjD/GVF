@@ -217,16 +217,33 @@ export function SemanticConstellationMap({
             }}
           >
             <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-serif)',
-                  fontSize: '17px',
-                  fontWeight: 500,
-                  color: 'var(--text-primary)',
-                  lineHeight: 1.25,
-                }}
-              >
-                {activeRow.cluster.name}
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: '17px',
+                    fontWeight: 500,
+                    color: 'var(--text-primary)',
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {activeRow.cluster.name}
+                </div>
+                {activeRow.warmCount > 0 && (
+                  <span
+                    style={{
+                      fontSize: '11.5px',
+                      fontWeight: 500,
+                      fontVariantNumeric: 'tabular-nums',
+                      color:
+                        activeRow.coldCount > 0
+                          ? 'var(--success-ink)'
+                          : 'var(--accent-ink)',
+                    }}
+                  >
+                    {activeRow.warmCount}
+                  </span>
+                )}
               </div>
               <div
                 style={{
@@ -259,41 +276,78 @@ export function SemanticConstellationMap({
           </div>
 
           {activeBucket && activeBucket.warm.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+            <div
+              className="hide-scrollbar"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gap: '6px 10px',
+                maxHeight: '116px',
+                overflowY: 'auto',
+                overscrollBehavior: 'contain',
+              }}
+            >
               {activeBucket.warm.map((st) => {
                 const lex = lexiconByWordId.get(st.wordId);
                 return (
-                  <span
+                  <div
                     key={st.wordId}
                     style={{
-                      display: 'inline-flex',
-                      alignItems: 'baseline',
-                      gap: '6px',
-                      padding: '4px 10px',
+                      minWidth: 0,
+                      padding: '6px 9px',
                       borderRadius: '8px',
-                      fontSize: '12px',
                       background: st.coldProofed
                         ? 'var(--success-soft)'
                         : 'var(--accent-soft)',
-                      color: st.coldProofed ? 'var(--success-ink)' : 'var(--accent-ink)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '1px',
                     }}
                   >
-                    <strong style={{ fontWeight: 600 }}>
+                    <strong
+                      style={{
+                        fontFamily: 'var(--font-serif)',
+                        fontSize: '13.5px',
+                        fontWeight: 600,
+                        color: st.coldProofed
+                          ? 'var(--success-ink)'
+                          : 'var(--accent-ink)',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
                       {lex?.lemma ?? st.wordId}
                     </strong>
                     {lex?.primeGloss && (
-                      <span style={{ opacity: 0.78, fontSize: '11px' }}>
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          color: 'var(--text-secondary)',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}
+                      >
                         {lex.primeGloss}
                       </span>
                     )}
-                  </span>
+                  </div>
                 );
               })}
             </div>
           )}
 
           {activeNeighborLinks.length > 0 && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+            <div
+              className="hide-scrollbar"
+              style={{
+                display: 'flex',
+                flexWrap: 'nowrap',
+                gap: '6px',
+                overflowX: 'auto',
+              }}
+            >
               {activeNeighborLinks.map(({ row: nbr, relation }) => (
                 <button
                   key={nbr.cluster.clusterId}
@@ -301,6 +355,7 @@ export function SemanticConstellationMap({
                   className="tactile-press"
                   onClick={() => onSelectCluster(nbr.cluster.clusterId)}
                   style={{
+                    flexShrink: 0,
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',

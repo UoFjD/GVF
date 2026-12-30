@@ -336,45 +336,70 @@ export function LedgerDrawer({
         </header>
 
         <div style={{ padding: '0 20px 14px' }}>
-          <nav
-            role="tablist"
-            aria-label="Ledger sections"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gap: '4px',
-              padding: '4px',
-              borderRadius: '12px',
-              background: 'var(--bg-surface)',
-            }}
-          >
-            {(
-              [
-                ['territory', 'Map'],
-                ['cold', 'Cold Proof'],
-                ['xray', 'X-Ray'],
-                ['backup', 'Backup'],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={tab === id}
-                onClick={() => setTab(id)}
+          {(() => {
+            const tabs = [
+              ['territory', 'Map'],
+              ['cold', 'Cold Proof'],
+              ['xray', 'X-Ray'],
+              ['backup', 'Backup'],
+            ] as const;
+            const activeTabIdx = Math.max(
+              0,
+              tabs.findIndex(([id]) => id === tab)
+            );
+            return (
+              <nav
+                role="tablist"
+                aria-label="Ledger sections"
                 style={{
-                  padding: '8px 4px',
-                  borderRadius: '9px',
-                  fontSize: '12.5px',
-                  fontWeight: tab === id ? 600 : 500,
-                  background: tab === id ? 'var(--bg-page)' : 'transparent',
-                  color: tab === id ? 'var(--text-primary)' : 'var(--text-muted)',
+                  position: 'relative',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(4, 1fr)',
+                  padding: '4px',
+                  borderRadius: '12px',
+                  background: 'var(--bg-surface)',
                 }}
               >
-                {label}
-              </button>
-            ))}
-          </nav>
+                <div
+                  aria-hidden="true"
+                  className="segmented-thumb"
+                  style={{
+                    position: 'absolute',
+                    top: '4px',
+                    bottom: '4px',
+                    left: '4px',
+                    width: 'calc((100% - 8px) / 4)',
+                    borderRadius: '9px',
+                    background: 'var(--bg-page)',
+                    transform: `translateX(${activeTabIdx * 100}%)`,
+                    pointerEvents: 'none',
+                  }}
+                />
+                {tabs.map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === id}
+                    onClick={() => setTab(id)}
+                    style={{
+                      position: 'relative',
+                      zIndex: 1,
+                      padding: '8px 4px',
+                      borderRadius: '9px',
+                      fontSize: '12.5px',
+                      fontWeight: tab === id ? 600 : 500,
+                      background: 'transparent',
+                      color: tab === id ? 'var(--text-primary)' : 'var(--text-muted)',
+                      transition: 'color 160ms ease',
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </nav>
+            );
+          })()}
         </div>
 
         <div
