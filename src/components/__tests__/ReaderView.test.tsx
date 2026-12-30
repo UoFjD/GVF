@@ -115,6 +115,7 @@ function makeResolvedScene(): ResolvedScene {
   return {
     scene,
     poolCutoff: 815,
+    acquisitionWipCount: 0,
     paragraphs: [
       {
         paragraph: scene.paragraphs[0],
@@ -153,6 +154,7 @@ function makeResolvedScene(): ResolvedScene {
         mode: 'ignition_warm1',
       },
     ],
+    inlineRecallSlots: [],
     primeSlots: [
       { paragraphIdx: 0, wordOffsetInScene: 2, slot: primeSlot, mode: 'prime' },
     ],
@@ -409,5 +411,82 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
       })
     );
     expect(screen.queryByLabelText(/Blank to complete/i)).not.toBeInTheDocument();
+  });
+
+  it('supports non-blocking inline semantic recall with plain gloss reveal and Got it / Missed it / Already known', () => {
+    const base = makeResolvedScene();
+    const inlineSlot = makeTestSlot({
+      slotId: 's1-p0-inline',
+      wordId: 'obsequious',
+      startOffset: 37,
+      endOffset: 44,
+      rawPhrase: 'fawning',
+      escalatedPhrase: 'obsequious',
+      primeGloss: 'too eager',
+    });
+
+    const inlineScene: ResolvedScene = {
+      ...base,
+      paragraphs: [
+        {
+          paragraph: base.scene.paragraphs[0],
+          slots: [
+            {
+              paragraphIdx: 0,
+              wordOffsetInScene: 6,
+              slot: inlineSlot,
+              mode: 'inline_recall',
+            },
+          ],
+        },
+        base.paragraphs[1],
+      ],
+      allSlots: [
+        { paragraphIdx: 0, wordOffsetInScene: 6, slot: inlineSlot, mode: 'inline_recall' },
+        ...base.paragraphs[1].slots,
+      ],
+      ignitionSlots: [],
+      inlineRecallSlots: [
+        { paragraphIdx: 0, wordOffsetInScene: 6, slot: inlineSlot, mode: 'inline_recall' },
+      ],
+    };
+
+    const onInlineRecallResolved = vi.fn();
+    render(
+      <ReaderView
+        resolvedScene={inlineScene}
+        characters={CHARACTERS}
+        showRecapBanner={false}
+        onDismissRecap={vi.fn()}
+        onIgnitionResolved={vi.fn()}
+        onInlineRecallResolved={onInlineRecallResolved}
+        onLuckyGuessUndo={vi.fn()}
+        onKnowIt={vi.fn()}
+        onEchoPeek={vi.fn()}
+        onBookmarkParagraph={vi.fn()}
+        breathingSlot={<div data-testid="breathing-slot">Take a breath</div>}
+      />
+    );
+
+    // Non-blocking: paragraph 2 and breathing landing are visible immediately before tapping
+    expect(screen.getByText(/quiet plot below the deck/i)).toBeInTheDocument();
+    expect(screen.getByTestId('breathing-slot')).toBeInTheDocument();
+
+    // Tap inline recall word -> reveals plain gloss + Got it / Missed it / Already known
+    fireEvent.click(screen.getByRole('button', { name: /Reveal meaning of obsequious/i }));
+    expect(screen.getByLabelText(/Revealed gloss: too eager/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Got it' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Missed it' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Already known' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+    expect(onInlineRecallResolved).toHaveBeenCalledWith(
+      expect.objectContaining({
+        slotId: 's1-p0-inline',
+        wordId: 'obsequious',
+        outcome: 'got_it',
+      })
+    );
+    expect(screen.queryByRole('button', { name: 'Got it' })).not.toBeInTheDocument();
   });
 });

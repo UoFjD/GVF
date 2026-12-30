@@ -17,6 +17,7 @@ import {
   recordEchoGlidePass,
   recordEchoPeek,
   recordIgnitionOutcome,
+  recordInlineRecallOutcome,
 } from './engine/fsrsEngine';
 import {
   loadActPack,
@@ -40,7 +41,7 @@ import {
 } from './engine/streamDirector';
 import { Onboarding } from './components/Onboarding';
 import { TopBar } from './components/TopBar';
-import { ReaderView } from './components/ReaderView';
+import { ReaderView, type InlineRecallResolutionPayload } from './components/ReaderView';
 import { BreathingLanding } from './components/BreathingLanding';
 import { CashOutCard } from './components/CashOutCard';
 import { LedgerDrawer } from './components/LedgerDrawer';
@@ -249,7 +250,9 @@ export function App() {
         if (!prev) return prev;
         const mapSlot = (rs: ResolvedScene['allSlots'][number]) => {
           if (
-            (rs.mode === 'ignition_warm1' || rs.mode === 'ignition_warm2') &&
+            (rs.mode === 'ignition_warm1' ||
+              rs.mode === 'ignition_warm2' ||
+              rs.mode === 'inline_recall') &&
             !ignitedInSceneRef.current.has(rs.slot.wordId)
           ) {
             return { ...rs, mode: 'prime' as const };
@@ -268,6 +271,7 @@ export function App() {
           ignitionSlots: allSlots.filter(
             (s) => s.mode === 'ignition_warm1' || s.mode === 'ignition_warm2'
           ),
+          inlineRecallSlots: allSlots.filter((s) => s.mode === 'inline_recall'),
           primeSlots: allSlots.filter((s) => s.mode === 'prime'),
           echoSlots: allSlots.filter((s) => s.mode === 'echo'),
         };
@@ -310,6 +314,30 @@ export function App() {
         });
         next.set(payload.wordId, res.state);
         void saveWordState(defaultDb, res.state);
+        return next;
+      });
+    },
+    [currentScenePack]
+  );
+
+  const handleInlineRecallResolved = useCallback(
+    (payload: InlineRecallResolutionPayload) => {
+      if (!currentScenePack) return;
+      ignitedInSceneRef.current.add(payload.wordId);
+
+      setWordStates((prev) => {
+        const next = new Map(prev);
+        const existing =
+          next.get(payload.wordId) ??
+          createInitialWordState(payload.wordId, payload.clusterId);
+        const updated = recordInlineRecallOutcome(existing, {
+          outcome: payload.outcome,
+          sceneId: currentScenePack.sceneId,
+          sceneIndex: currentScenePack.globalIndex,
+          sentence: payload.sentence,
+        });
+        next.set(payload.wordId, updated);
+        void saveWordState(defaultDb, updated);
         return next;
       });
     },
@@ -557,7 +585,7 @@ export function App() {
   const recoveryCode = useMemo(() => {
     if (!prefs) return '';
     const snapshot: RecoverySnapshot = {
-      v: 1,
+      v: 2,
       prefs,
       words: [...wordStates.values()],
       scenes: sceneHistory,
@@ -651,6 +679,7 @@ export function App() {
           }
           onDismissRecap={() => setShowRecapBanner(false)}
           onIgnitionResolved={handleIgnitionResolved}
+          onInlineRecallResolved={handleInlineRecallResolved}
           onLuckyGuessUndo={handleLuckyGuessUndo}
           onKnowIt={handleKnowIt}
           onEchoPeek={handleEchoPeek}

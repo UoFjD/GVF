@@ -10,14 +10,14 @@ import {
 } from '../domain/schema';
 import { DEFAULT_TARGET_SCORE } from '../domain/triage';
 
-export const LOCAL_MIRROR_KEY = 'gvf_mirror_v1';
+export const LOCAL_MIRROR_KEY = 'gvf_mirror_v2';
 
 export class GvfDB extends Dexie {
   prefs!: Table<UserPrefs, 'singleton'>;
   wordStates!: Table<WordState, string>;
   sceneHistory!: Table<SceneHistoryEntry, string>;
 
-  constructor(name = 'gvf_local_db') {
+  constructor(name = 'gvf_local_db_v2') {
     super(name);
     this.version(1).stores({
       prefs: 'id',
@@ -67,7 +67,7 @@ const IDX_TO_TIER: WordTier[] = [
 ];
 
 interface CompactMirrorPayload {
-  v: 1;
+  v: 2;
   p: [
     number, // onboarded 0/1
     number, // targetScore
@@ -108,7 +108,7 @@ interface CompactMirrorPayload {
 function packCompact(snapshot: RecoverySnapshot): CompactMirrorPayload {
   const { prefs, words, scenes } = snapshot;
   return {
-    v: 1,
+    v: 2,
     p: [
       prefs.onboarded ? 1 : 0,
       prefs.targetScore,
@@ -155,7 +155,7 @@ function packCompact(snapshot: RecoverySnapshot): CompactMirrorPayload {
 function unpackCompact(raw: CompactMirrorPayload): RecoverySnapshot {
   const [onb, score, bat, theme, actNum, sceneId, paraIdx, lastAt] = raw.p;
   const candidate: RecoverySnapshot = {
-    v: 1,
+    v: 2,
     prefs: {
       id: 'singleton',
       onboarded: onb === 1,
@@ -222,7 +222,7 @@ export function decodeRecoveryCode(code: string): RecoverySnapshot {
     throw new Error('Failed to decompress recovery code');
   }
   const parsed = JSON.parse(jsonStr) as CompactMirrorPayload;
-  if (!parsed || parsed.v !== 1 || !Array.isArray(parsed.p)) {
+  if (!parsed || parsed.v !== 2 || !Array.isArray(parsed.p)) {
     throw new Error('Malformed recovery payload');
   }
   return unpackCompact(parsed);
@@ -256,7 +256,7 @@ async function syncMirrorFromDb(db: GvfDB): Promise<void> {
     db.sceneHistory.orderBy('globalIndex').toArray(),
   ]);
   if (!prefs) return;
-  writeMirror({ v: 1, prefs, words, scenes });
+  writeMirror({ v: 2, prefs, words, scenes });
 }
 
 export async function restoreSnapshotIntoDb(
@@ -319,7 +319,7 @@ export async function loadAppState(db: GvfDB = defaultDb): Promise<LoadedAppStat
 
   const defaults = createDefaultPrefs();
   await db.prefs.put(defaults);
-  writeMirror({ v: 1, prefs: defaults, words: [], scenes: [] });
+  writeMirror({ v: 2, prefs: defaults, words: [], scenes: [] });
   return {
     prefs: defaults,
     wordStates: new Map(),

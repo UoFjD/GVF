@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { resolveSceneOverlay } from '../streamDirector';
+import {
+  ACQUISITION_WIP_CAP,
+  MIN_IGNITION_WORD_GAP,
+  resolveSceneOverlay,
+} from '../streamDirector';
 import { createInitialWordState, recordIgnitionOutcome } from '../fsrsEngine';
 import type { CandidateSlot, Paragraph, ScenePack, WordState } from '../../domain/schema';
 
@@ -105,12 +109,12 @@ describe('Client Stream Director', () => {
     }
   });
 
-  it('enforces <=4 Ignitions spaced >=180 words apart, <=6 Primes, and <=20 Echoes', () => {
+  it('enforces <=4 Ignitions spaced >=145 words apart, 6-8 inline recalls, <=6 Primes, and <=20 Echoes', () => {
     const scene = makeRichScene(3);
     const wordStates = new Map<string, WordState>();
     const now = Date.now();
 
-    // Mark 20 words as previously ignited (eligible for Echo)
+    // Mark 20 words as previously ignited (eligible for Cloze, inline_recall, and Echo)
     for (let p = 0; p < 10; p += 1) {
       for (const suffix of ['a', 'b']) {
         const wid = `echoWord_${p}_${suffix}`;
@@ -139,35 +143,114 @@ describe('Client Stream Director', () => {
 
     expect(resolved.ignitionSlots.length).toBeGreaterThanOrEqual(3);
     expect(resolved.ignitionSlots.length).toBeLessThanOrEqual(4);
+    expect(resolved.inlineRecallSlots.length).toBeGreaterThanOrEqual(6);
+    expect(resolved.inlineRecallSlots.length).toBeLessThanOrEqual(8);
     expect(resolved.primeSlots.length).toBeLessThanOrEqual(6);
     expect(resolved.echoSlots.length).toBeLessThanOrEqual(20);
-    expect(resolved.echoSlots.length).toBeGreaterThanOrEqual(16);
 
-    // Verify >= 180 words spacing between consecutive Ignitions
+    // Verify >= 145 words spacing between consecutive Ignitions
+    expect(MIN_IGNITION_WORD_GAP).toBe(145);
     for (let i = 1; i < resolved.ignitionSlots.length; i += 1) {
       const gap =
         resolved.ignitionSlots[i].wordOffsetInScene -
         resolved.ignitionSlots[i - 1].wordOffsetInScene;
-      expect(gap).toBeGreaterThanOrEqual(180);
+      expect(gap).toBeGreaterThanOrEqual(145);
     }
 
-    // Verify no duplicate wordId in Ignitions
+    // Verify no duplicate wordId across Ignitions and Inline Recalls
     const ignWords = new Set(resolved.ignitionSlots.map((s) => s.slot.wordId));
     expect(ignWords.size).toBe(resolved.ignitionSlots.length);
+    for (const ir of resolved.inlineRecallSlots) {
+      expect(ignWords.has(ir.slot.wordId)).toBe(false);
+    }
   });
 
-  it('collapses all Ignitions into zero-stop Primes when 1% Mode is enabled', () => {
-    const scene = makeRichScene(0);
+  it('collapses both Ignitions and Inline Recalls into zero-stop reading when 1% Mode is enabled', () => {
+    const scene = makeRichScene(2);
+    const wordStates = new Map<string, WordState>();
+    for (let p = 0; p < 6; p += 1) {
+      wordStates.set(`echoWord_${p}_a`, {
+        ...createInitialWordState(`echoWord_${p}_a`, 'cluster-1'),
+        tier: 'primed',
+      });
+    }
     const resolved = resolveSceneOverlay({
       scene,
       targetScore: 160,
       battery1Pct: true,
-      wordStates: new Map(),
+      wordStates,
       upcomingWordIds: new Set(['newWord_0', 'newWord_3']),
     });
 
     expect(resolved.ignitionSlots).toHaveLength(0);
+    expect(resolved.inlineRecallSlots).toHaveLength(0);
     expect(resolved.primeSlots.length).toBeGreaterThan(0);
+  });
+
+  it('routes previously primed words directly into inline_recall without consuming modal Ignition slots', () => {
+    const scene = makeRichScene(2);
+    const wordStates = new Map<string, WordState>();
+    for (let p = 0; p < 8; p += 1) {
+      wordStates.set(`echoWord_${p}_a`, {
+        ...createInitialWordState(`echoWord_${p}_a`, 'cluster-1'),
+        tier: 'primed',
+      });
+    }
+
+    const resolved = resolveSceneOverlay({
+      scene,
+      targetScore: 158,
+      battery1Pct: false,
+      wordStates,
+      upcomingWordIds: new Set(),
+    });
+
+    expect(resolved.inlineRecallSlots.length).toBeGreaterThanOrEqual(6);
+    expect(
+      resolved.inlineRecallSlots.every((s) => wordStates.get(s.slot.wordId)?.tier === 'primed')
+    ).toBe(true);
+  });
+
+  it('halts new unseen word introductions when acquisition WIP hits 100 and prioritizes reviews', () => {
+    const scene = makeRichScene(5);
+    const now = Date.now();
+    const wordStates = new Map<string, WordState>();
+
+    // Fill WIP cap with 100 active words in primed/warm_1
+    for (let i = 0; i < ACQUISITION_WIP_CAP; i += 1) {
+      const wid = i < 10 ? `echoWord_${i}_a` : `wip_other_${i}`;
+      const st = recordIgnitionOutcome(createInitialWordState(wid, 'cluster-1', now - 86_400_000 * 3), {
+        outcome: 'hit',
+        mode: 'recognition',
+        latencyMs: 1800,
+        assisted: false,
+        sceneId: 'act-01-s01',
+        sceneIndex: 0,
+        sentence: 'Line.',
+        now: now - 86_400_000 * 3,
+      }).state;
+      st.card.due = now - 1000;
+      wordStates.set(wid, st);
+    }
+
+    const resolved = resolveSceneOverlay({
+      scene,
+      targetScore: 158,
+      battery1Pct: false,
+      wordStates,
+      upcomingWordIds: new Set(['newWord_0', 'newWord_1']),
+      now,
+    });
+
+    expect(resolved.acquisitionWipCount).toBe(100);
+    // Zero new unseen words should be primed or ignited while WIP >= 100
+    expect(resolved.primeSlots).toHaveLength(0);
+    expect(
+      resolved.ignitionSlots.every((s) => wordStates.has(s.slot.wordId))
+    ).toBe(true);
+    expect(
+      resolved.ignitionSlots.every((s) => s.mode === 'ignition_warm2')
+    ).toBe(true);
   });
 
   it('upgrades a previously ignited word past cooldown to warm_2 Ignition mode', () => {

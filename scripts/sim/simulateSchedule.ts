@@ -543,7 +543,7 @@ function runSimulation(params: {
           totalInlineTaps += 1;
           wordStates.set(wid, recordEchoPeek(prev));
         } else {
-          wordStates.set(wid, recordEchoGlidePass(prev, now));
+          wordStates.set(wid, recordEchoGlidePass(prev));
         }
       }
     }

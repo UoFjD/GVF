@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 import {
   applyKnowItRetire,
   applyLuckyGuessUndo,
+  countAcquisitionWip,
   createInitialWordState,
   isColdProofEligible,
+  isInAcquisitionWip,
   recordColdProofPass,
   recordEchoGlidePass,
   recordEchoPeek,
   recordIgnitionOutcome,
+  recordInlineRecallOutcome,
 } from '../fsrsEngine';
 
 const NOW = new Date('2026-12-30T10:00:00Z').getTime();
@@ -114,7 +117,7 @@ describe('FSRS Anti-False-Pass Engine', () => {
     expect(undone.card.stability).toBeLessThan(hit.state.card.stability);
   });
 
-  it('strictly caps silent Echo glide passes at stability <= 4.5d and blocks silent Cold-Proof graduation', () => {
+  it('never fabricates FSRS stability on passive Echo glides and blocks silent Cold-Proof graduation', () => {
     let state = createInitialWordState('ingenuous', 'candor-innocence', NOW);
     const firstHit = recordIgnitionOutcome(state, {
       outcome: 'hit',
@@ -126,13 +129,14 @@ describe('FSRS Anti-False-Pass Engine', () => {
       now: NOW,
     });
     state = firstHit.state;
+    const originalStability = state.card.stability;
 
     for (let i = 0; i < 40; i += 1) {
-      state = recordEchoGlidePass(state, NOW + (i + 1) * 3600_000);
+      state = recordEchoGlidePass(state);
     }
 
     expect(state.echoCount).toBe(40);
-    expect(state.card.stability).toBeLessThanOrEqual(4.5);
+    expect(state.card.stability).toBe(originalStability);
     expect(isColdProofEligible(state)).toBe(false);
   });
 
@@ -149,11 +153,10 @@ describe('FSRS Anti-False-Pass Engine', () => {
     }).state;
     const originalDue = hit.card.due;
 
-    // Gliding past Echo 10 minutes later must NOT push due days into the future
-    const afterEcho = recordEchoGlidePass(hit, NOW + 600_000);
+    const afterEcho = recordEchoGlidePass(hit);
     expect(afterEcho.card.due).toBe(originalDue);
+    expect(afterEcho.card.stability).toBe(hit.card.stability);
 
-    // Failed/peeled word with needsRefresher=true must NOT gain stability from Echo glides
     const peeled = recordIgnitionOutcome(initial, {
       outcome: 'peel',
       latencyMs: 1200,
@@ -163,7 +166,7 @@ describe('FSRS Anti-False-Pass Engine', () => {
       sentence: 'His calm voice belied his panic.',
       now: NOW,
     }).state;
-    const afterFailedEcho = recordEchoGlidePass(peeled, NOW + 600_000);
+    const afterFailedEcho = recordEchoGlidePass(peeled);
     expect(afterFailedEcho.card.stability).toBe(peeled.card.stability);
   });
 
@@ -263,6 +266,70 @@ describe('FSRS Anti-False-Pass Engine', () => {
 
     expect(afterRecall.recallHits).toBe(1);
     expect(afterRecall.tier).toBe('warm_2');
+    expect(isInAcquisitionWip(afterRecog)).toBe(true);
+    expect(isInAcquisitionWip(afterRecall)).toBe(false);
+    // Pure FSRS stability is NOT artificially forced above 5.5d on same-day recall
+    expect(afterRecall.card.stability).toBeLessThan(5.5);
     expect(isColdProofEligible(afterRecall)).toBe(true);
+  });
+
+  it('handles inline semantic recall self-rating without ever unlocking Cold Proof alone or exiting WIP', () => {
+    const primed = {
+      ...createInitialWordState('duplicity', 'deceit-betrayal', NOW),
+      tier: 'primed' as const,
+    };
+
+    const gotIt = recordInlineRecallOutcome(primed, {
+      outcome: 'got_it',
+      sceneId: 'act-01-s02',
+      sceneIndex: 1,
+      sentence: 'His duplicity was hidden beneath a polite smile.',
+      now: NOW,
+    });
+    expect(gotIt.tier).toBe('warm_1');
+    expect(gotIt.unassistedHits).toBe(1);
+    expect(gotIt.recallHits).toBe(0);
+    expect(isInAcquisitionWip(gotIt)).toBe(true);
+    expect(isColdProofEligible(gotIt)).toBe(false);
+
+    // Even repeated self-rated Got it checks can NEVER unlock Cold Proof alone
+    const gotItAgain = recordInlineRecallOutcome(gotIt, {
+      outcome: 'got_it',
+      sceneId: 'act-01-s04',
+      sceneIndex: 3,
+      sentence: 'Another beat of duplicity.',
+      now: NOW + 3 * 86_400_000,
+    });
+    expect(gotItAgain.recallHits).toBe(0);
+    expect(isColdProofEligible(gotItAgain)).toBe(false);
+
+    // Missed it flags refresher
+    const missed = recordInlineRecallOutcome(gotIt, {
+      outcome: 'missed_it',
+      sceneId: 'act-01-s03',
+      sceneIndex: 2,
+      sentence: 'Another beat of duplicity.',
+      now: NOW + 3600_000,
+    });
+    expect(missed.needsRefresher).toBe(true);
+
+    // Already known retires cleanly and exits WIP
+    const known = recordInlineRecallOutcome(primed, {
+      outcome: 'already_known',
+      sceneId: 'act-01-s02',
+      sceneIndex: 1,
+      sentence: 'His duplicity was hidden.',
+      now: NOW,
+    });
+    expect(known.tier).toBe('cold_proofed');
+    expect(known.coldProofed).toBe(true);
+    expect(isInAcquisitionWip(known)).toBe(false);
+
+    const map = new Map([
+      ['a', primed],
+      ['b', gotIt],
+      ['c', known],
+    ]);
+    expect(countAcquisitionWip(map)).toBe(2);
   });
 });

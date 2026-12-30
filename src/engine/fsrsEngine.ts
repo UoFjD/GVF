@@ -11,9 +11,6 @@ import type { FsrsCardSnapshot, WordState } from '../domain/schema';
 export const FSRS_REQUEST_RETENTION = 0.88;
 export const LATENCY_MIN_MS = 450;
 export const LATENCY_MAX_MS = 9000;
-export const ECHO_MAX_STABILITY_DAYS = 4.5;
-export const COLD_PROOF_MIN_STABILITY_DAYS = 5;
-export const COLD_PROOF_MIN_UNASSISTED_HITS = 2;
 export const KNOW_IT_STABILITY_DAYS = 30;
 
 const scheduler = fsrs(
@@ -75,6 +72,23 @@ export function createInitialWordState(
   };
 }
 
+/**
+ * Words currently in initial acquisition (counted against the 100-word WIP cap).
+ * A word exits this count on its first clean objective Cloze recall (tier -> 'warm_2')
+ * or when explicitly retired ('cold_proofed'), while continuing normal FSRS spaced review.
+ */
+export function isInAcquisitionWip(state: WordState): boolean {
+  return state.tier === 'primed' || state.tier === 'warm_1';
+}
+
+export function countAcquisitionWip(wordStates: Map<string, WordState>): number {
+  let count = 0;
+  wordStates.forEach((state) => {
+    if (isInAcquisitionWip(state)) count += 1;
+  });
+  return count;
+}
+
 export interface IgnitionInput {
   outcome: 'hit' | 'miss' | 'peel';
   mode?: 'recognition' | 'recall';
@@ -116,6 +130,7 @@ export function recordIgnitionOutcome(
     }
   }
 
+  // Pure ts-fsrs retention prediction — zero artificial stability boosts.
   const next = scheduler.next(prevCard, new Date(now), fsrsRating);
   const nextSnap = cardToSnapshot(next.card);
 
@@ -123,16 +138,10 @@ export function recordIgnitionOutcome(
   const unassistedHits = isCleanUnassistedHit
     ? prev.unassistedHits + 1
     : prev.unassistedHits;
-  const isRecallHit = isCleanUnassistedHit && input.mode === 'recall';
-  const recallHits = prev.recallHits + (isRecallHit ? 1 : 0);
+  const isObjectiveRecallHit = isCleanUnassistedHit && input.mode === 'recall';
+  const recallHits = prev.recallHits + (isObjectiveRecallHit ? 1 : 0);
 
-  // Clearing an active Cloze Recall check after prior recognition proves stronger
-  // retrieval (Laufer & Goldstein Level 2/3) and unlocks Cold Proof readiness cleanly.
-  const boostedStability =
-    isRecallHit && unassistedHits >= COLD_PROOF_MIN_UNASSISTED_HITS
-      ? Math.max(nextSnap.stability, COLD_PROOF_MIN_STABILITY_DAYS + 0.5)
-      : nextSnap.stability;
-
+  // Learning stage (`tier`) is tracked independently from FSRS stability.
   let tier = prev.tier;
   if (!prev.coldProofed) {
     if (recallHits >= 1) {
@@ -146,10 +155,7 @@ export function recordIgnitionOutcome(
     effectiveRating,
     state: {
       ...prev,
-      card: {
-        ...nextSnap,
-        stability: Number(boostedStability.toFixed(4)),
-      },
+      card: nextSnap,
       tier,
       unassistedHits,
       recallHits,
@@ -159,6 +165,62 @@ export function recordIgnitionOutcome(
       firstSceneId: prev.firstSceneId ?? input.sceneId,
       firstSceneSentence: prev.firstSceneSentence ?? input.sentence,
     },
+  };
+}
+
+export interface InlineRecallInput {
+  outcome: 'got_it' | 'missed_it' | 'already_known';
+  sceneId: string;
+  sceneIndex: number;
+  sentence: string;
+  now?: number;
+}
+
+/**
+ * Records a non-blocking inline semantic recall check (tap word -> reveal plain gloss -> self-rate).
+ * - 'already_known' immediately retires the word without consuming modal Ignition capacity.
+ * - 'got_it' runs pure ts-fsrs Good and moves 'unseen'/'primed' -> 'warm_1',
+ *   but NEVER increments `recallHits` and NEVER unlocks Cold Proof alone.
+ * - 'missed_it' runs pure ts-fsrs Again and flags `needsRefresher` for follow-up.
+ */
+export function recordInlineRecallOutcome(
+  prev: WordState,
+  input: InlineRecallInput
+): WordState {
+  const now = input.now ?? Date.now();
+  if (input.outcome === 'already_known') {
+    return applyKnowItRetire(
+      {
+        ...prev,
+        firstSceneId: prev.firstSceneId ?? input.sceneId,
+        firstSceneSentence: prev.firstSceneSentence ?? input.sentence,
+      },
+      now
+    );
+  }
+
+  const prevCard = snapshotToCard(prev.card);
+  const fsrsRating = input.outcome === 'got_it' ? Rating.Good : Rating.Again;
+  const next = scheduler.next(prevCard, new Date(now), fsrsRating);
+  const nextSnap = cardToSnapshot(next.card);
+
+  const gotIt = input.outcome === 'got_it';
+  let tier = prev.tier;
+  if (!prev.coldProofed && (tier === 'unseen' || tier === 'primed')) {
+    tier = 'warm_1';
+  }
+
+  return {
+    ...prev,
+    card: nextSnap,
+    tier,
+    unassistedHits: gotIt ? prev.unassistedHits + 1 : prev.unassistedHits,
+    recallHits: prev.recallHits,
+    echoPeeked: false,
+    needsRefresher: !gotIt,
+    lastIgnitedSceneIndex: input.sceneIndex,
+    firstSceneId: prev.firstSceneId ?? input.sceneId,
+    firstSceneSentence: prev.firstSceneSentence ?? input.sentence,
   };
 }
 
@@ -206,29 +268,14 @@ export function applyKnowItRetire(prev: WordState, now = Date.now()): WordState 
   };
 }
 
-export function recordEchoGlidePass(prev: WordState, now = Date.now()): WordState {
-  const echoCount = prev.echoCount + 1;
-  if (prev.coldProofed || prev.needsRefresher) {
-    return { ...prev, echoCount };
-  }
-
-  // Gentle micro-fluency bump strictly capped at ECHO_MAX_STABILITY_DAYS (4.5d).
-  // Crucially, NEVER push `card.due` forward past FSRS's scheduled due timestamp,
-  // so silent Echo glides can never starve scheduled warm_2 / Cold-Proof checks.
-  const currentStability = prev.card.stability;
-  const bumpedStability =
-    currentStability >= ECHO_MAX_STABILITY_DAYS
-      ? currentStability
-      : Math.min(ECHO_MAX_STABILITY_DAYS, Number((currentStability + 0.35).toFixed(4)));
-
+/**
+ * Records a passive Echo exposure during reading.
+ * Never mutates FSRS stability or due date — passive glances do not fabricate memory retention.
+ */
+export function recordEchoGlidePass(prev: WordState): WordState {
   return {
     ...prev,
-    echoCount,
-    card: {
-      ...prev.card,
-      stability: bumpedStability,
-      last_review: now,
-    },
+    echoCount: prev.echoCount + 1,
   };
 }
 
@@ -247,25 +294,22 @@ export function recordEchoPeek(prev: WordState): WordState {
   };
 }
 
+/**
+ * Cold Proof (cross-domain academic transfer) unlocks strictly after at least one
+ * clean objective Cloze recall hit (`tier === 'warm_2' && recallHits >= 1`).
+ * Self-rated inline recall alone can NEVER unlock Cold Proof.
+ */
 export function isColdProofEligible(state: WordState): boolean {
   if (state.coldProofed) return false;
-  return (
-    state.card.stability >= COLD_PROOF_MIN_STABILITY_DAYS &&
-    state.unassistedHits >= COLD_PROOF_MIN_UNASSISTED_HITS &&
-    state.recallHits >= 1
-  );
+  return state.tier === 'warm_2' && state.recallHits >= 1 && !state.needsRefresher;
 }
 
 export function recordColdProofPass(prev: WordState, now = Date.now()): WordState {
   const card = snapshotToCard(prev.card);
   const next = scheduler.next(card, new Date(now), Rating.Good);
-  const snap = cardToSnapshot(next.card);
   return {
     ...prev,
-    card: {
-      ...snap,
-      stability: Math.max(snap.stability, 14),
-    },
+    card: cardToSnapshot(next.card),
     tier: 'cold_proofed',
     coldProofed: true,
     needsRefresher: false,

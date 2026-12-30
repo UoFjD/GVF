@@ -82,7 +82,7 @@ describe('Dual-Layer Persistence & Recovery Codec', () => {
     }
 
     const code = encodeRecoveryCode({
-      v: 1,
+      v: 2,
       prefs: {
         id: 'singleton',
         onboarded: true,

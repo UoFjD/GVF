@@ -197,6 +197,27 @@ button {
   transition: opacity var(--dur-press) ease;
 }
 
+/* Non-blocking inline semantic recall: tap in prose to reveal plain English gloss */
+.slot-inline-recall-word {
+  display: inline;
+  font: inherit;
+  color: var(--accent-ink);
+  font-weight: 500;
+  text-decoration: underline dotted var(--accent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color var(--dur-press) ease, opacity var(--dur-press) ease;
+}
+
+.slot-inline-recall-word:active {
+  opacity: 0.72;
+}
+
+.slot-inline-recall-resolved {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
 /* Restrained editorial micro-interactions */
 .tactile-press {
   transition:

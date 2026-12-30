@@ -284,7 +284,7 @@ export const SceneHistoryEntrySchema = z.object({
 export type SceneHistoryEntry = z.infer<typeof SceneHistoryEntrySchema>;
 
 export const RecoverySnapshotSchema = z.object({
-  v: z.literal(1),
+  v: z.literal(2),
   prefs: UserPrefsSchema,
   words: z.array(WordStateSchema),
   scenes: z.array(SceneHistoryEntrySchema),

@@ -7,11 +7,19 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { ArrowLeft, Check, User, X } from 'lucide-react';
+import { ArrowLeft, Check, CheckCheck, RotateCcw, User, X } from 'lucide-react';
 import type { CharacterInfo, CandidateSlot } from '../domain/schema';
 import type { ResolvedParagraph, ResolvedScene, ResolvedSlot } from '../engine/streamDirector';
 import { IgnitionCard, type IgnitionResolutionPayload } from './IgnitionCard';
 import { PronunciationGuide } from './PronunciationGuide';
+
+export interface InlineRecallResolutionPayload {
+  slotId: string;
+  wordId: string;
+  clusterId: string;
+  outcome: 'got_it' | 'missed_it' | 'already_known';
+  sentence: string;
+}
 
 export interface ReaderViewProps {
   resolvedScene: ResolvedScene;
@@ -22,6 +30,7 @@ export interface ReaderViewProps {
   onGoPreviousScene?: () => void;
   onDismissRecap: () => void;
   onIgnitionResolved: (payload: IgnitionResolutionPayload) => void;
+  onInlineRecallResolved?: (payload: InlineRecallResolutionPayload) => void;
   onLuckyGuessUndo: (wordId: string) => void;
   onKnowIt: (wordId: string) => void;
   onEchoPeek: (wordId: string) => void;
@@ -32,6 +41,12 @@ export interface ReaderViewProps {
 interface ActiveEchoWhisper {
   slot: CandidateSlot;
   paragraphIdx: number;
+}
+
+interface ActiveInlineRecall {
+  slot: CandidateSlot;
+  paragraphIdx: number;
+  sentence: string;
 }
 
 function renderPlainWithCharacters(
@@ -103,6 +118,7 @@ export function ReaderView({
   onGoPreviousScene,
   onDismissRecap,
   onIgnitionResolved,
+  onInlineRecallResolved,
   onLuckyGuessUndo,
   onKnowIt,
   onEchoPeek,
@@ -111,6 +127,10 @@ export function ReaderView({
 }: ReaderViewProps) {
   const [resolvedSlotIds, setResolvedSlotIds] = useState<Set<string>>(() => new Set());
   const [activeEcho, setActiveEcho] = useState<ActiveEchoWhisper | null>(null);
+  const [activeInlineRecall, setActiveInlineRecall] = useState<ActiveInlineRecall | null>(null);
+  const [inlineRecallResults, setInlineRecallResults] = useState<
+    Map<string, 'got_it' | 'missed_it' | 'already_known'>
+  >(() => new Map());
   const [retiredEchoIds, setRetiredEchoIds] = useState<Set<string>>(() => new Set());
   const [activeCharacter, setActiveCharacter] = useState<{
     info: CharacterInfo;
@@ -167,6 +187,8 @@ export function ReaderView({
   useEffect(() => {
     setResolvedSlotIds(new Set());
     setActiveEcho(null);
+    setActiveInlineRecall(null);
+    setInlineRecallResults(new Map());
     setRetiredEchoIds(new Set());
     setActiveCharacter(null);
     setCharacterExiting(false);
@@ -299,6 +321,47 @@ export function ReaderView({
             </span>
           )
         );
+      } else if (mode === 'inline_recall') {
+        const result = inlineRecallResults.get(slot.slotId);
+        const isRevealedHere = activeInlineRecall?.slot.slotId === slot.slotId;
+        if (isRevealedHere || result === 'missed_it') {
+          nodes.push(
+            <span key={slot.slotId} className="slot-prime-wrap">
+              <span className="slot-prime-word ink-settle">{slot.escalatedPhrase}</span>
+              <span
+                className="slot-prime-gloss ink-settle"
+                aria-label={`Revealed gloss: ${slot.primeGloss}`}
+              >
+                {slot.primeGloss}
+              </span>
+            </span>
+          );
+        } else if (result === 'got_it' || result === 'already_known') {
+          nodes.push(
+            <span key={slot.slotId} className="slot-inline-recall-resolved ink-settle">
+              {slot.escalatedPhrase}
+            </span>
+          );
+        } else {
+          nodes.push(
+            <button
+              key={slot.slotId}
+              type="button"
+              className="slot-inline-recall-word"
+              aria-label={`Reveal meaning of ${slot.escalatedPhrase}`}
+              onClick={() => {
+                setActiveEcho(null);
+                setActiveInlineRecall({
+                  slot,
+                  paragraphIdx: rp.paragraph.paragraphIdx,
+                  sentence: rp.paragraph.baseText,
+                });
+              }}
+            >
+              {slot.escalatedPhrase}
+            </button>
+          );
+        }
       } else if (mode === 'echo') {
         nodes.push(
           <button
@@ -306,6 +369,7 @@ export function ReaderView({
             type="button"
             className="slot-echo-word"
             onClick={() => {
+              setActiveInlineRecall(null);
               setActiveEcho({ slot, paragraphIdx: rp.paragraph.paragraphIdx });
               onEchoPeek(slot.wordId);
             }}
@@ -511,6 +575,11 @@ export function ReaderView({
             activeEcho && activeEcho.paragraphIdx === rp.paragraph.paragraphIdx
               ? activeEcho.slot
               : null;
+          const inlineRecallHere =
+            activeInlineRecall &&
+            activeInlineRecall.paragraphIdx === rp.paragraph.paragraphIdx
+              ? activeInlineRecall
+              : null;
 
           return (
             <section
@@ -525,6 +594,118 @@ export function ReaderView({
               }}
             >
               <p>{renderParagraphSegments(rp)}</p>
+
+              {inlineRecallHere && (
+                <aside
+                  className="card-reveal"
+                  aria-label={`Inline recall for ${inlineRecallHere.slot.lemma}`}
+                  style={{
+                    margin: '-4px 0 20px',
+                    padding: '12px 14px',
+                    borderRadius: '12px',
+                    background: 'var(--bg-surface)',
+                    fontFamily: 'var(--font-sans)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      justifyContent: 'space-between',
+                      gap: '10px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'baseline',
+                          gap: '10px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <strong
+                          style={{
+                            fontFamily: 'var(--font-serif)',
+                            fontSize: '16px',
+                            color: 'var(--text-primary)',
+                          }}
+                        >
+                          {inlineRecallHere.slot.escalatedPhrase}
+                        </strong>
+                        <PronunciationGuide guide={inlineRecallHere.slot.stressGuide} />
+                      </div>
+                      <span style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
+                        {inlineRecallHere.slot.primeGloss} — &ldquo;{inlineRecallHere.slot.rawPhrase}&rdquo;
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="tactile-press"
+                      onClick={() => setActiveInlineRecall(null)}
+                      aria-label="Close inline reveal"
+                      style={{ color: 'var(--text-muted)', padding: '2px' }}
+                    >
+                      <X size={14} strokeWidth={1.6} />
+                    </button>
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    {(
+                      [
+                        { outcome: 'got_it', label: 'Got it', Icon: Check, accent: true },
+                        { outcome: 'missed_it', label: 'Missed it', Icon: RotateCcw, accent: false },
+                        { outcome: 'already_known', label: 'Already known', Icon: CheckCheck, accent: false },
+                      ] as const
+                    ).map(({ outcome, label, Icon, accent }) => (
+                      <button
+                        key={outcome}
+                        type="button"
+                        className="tactile-press"
+                        onClick={() => {
+                          setInlineRecallResults((prev) => {
+                            const next = new Map(prev);
+                            next.set(inlineRecallHere.slot.slotId, outcome);
+                            return next;
+                          });
+                          onInlineRecallResolved?.({
+                            slotId: inlineRecallHere.slot.slotId,
+                            wordId: inlineRecallHere.slot.wordId,
+                            clusterId: inlineRecallHere.slot.clusterId,
+                            outcome,
+                            sentence: inlineRecallHere.sentence,
+                          });
+                          setActiveInlineRecall(null);
+                        }}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          padding: '7px 11px',
+                          borderRadius: '9px',
+                          background: accent ? 'var(--accent-soft)' : 'var(--bg-chip)',
+                          color: accent ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                          fontSize: '12.5px',
+                          fontWeight: 500,
+                        }}
+                      >
+                        <Icon size={13} strokeWidth={1.65} />
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </aside>
+              )}
 
               {echoWhisperHere && (
                 <aside

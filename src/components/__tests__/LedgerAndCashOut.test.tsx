@@ -238,7 +238,7 @@ describe('Zero-Badge LedgerDrawer', () => {
     const onImportSnapshot = vi.fn(async () => {});
 
     const recoveryCode = encodeRecoveryCode({
-      v: 1,
+      v: 2,
       prefs: {
         id: 'singleton',
         onboarded: true,
