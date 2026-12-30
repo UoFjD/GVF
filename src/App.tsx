@@ -173,6 +173,17 @@ export function App() {
       title: s.title,
     }));
   }, [currentAct]);
+
+  const actsInBook = useMemo(() => {
+    if (!corePacks) return [];
+    return corePacks.manifest.acts
+      .filter((a) => a.sceneIds.length > 0)
+      .map((a) => ({
+        actNumber: a.actNumber,
+        title: a.title,
+        firstSceneId: a.sceneIds[0],
+      }));
+  }, [corePacks]);
   // Compute honest nextSceneTitle based on whether the next scene/Act is actually compiled in manifest
   const effectiveNextSceneTitle = useMemo(() => {
     if (!corePacks || !currentAct || !currentScenePack) return null;
@@ -636,6 +647,7 @@ export function App() {
     return (
       <CashOutCard
         nextActLabel={cashOutPending.nextActLabel}
+        preferredActId={currentAct?.actId}
         items={corePacks.extras.cashOuts}
         wordStates={wordStates}
         onContinue={cashOutPending.onDone}
@@ -648,10 +660,16 @@ export function App() {
       <TopBar
         targetScore={prefs.targetScore}
         sceneLabel={
-          currentScenePack ? `Scene ${currentScenePack.sceneNumber}` : 'Marseille'
+          currentScenePack
+            ? actsInBook.length > 1
+              ? `Act ${currentScenePack.actNumber}, Scene ${currentScenePack.sceneNumber}`
+              : `Scene ${currentScenePack.sceneNumber}`
+            : 'Marseille'
         }
         currentSceneId={currentScenePack?.sceneId}
+        currentActNumber={currentScenePack?.actNumber}
         scenesInAct={scenesInCurrentAct}
+        acts={actsInBook}
         onSelectScene={(sceneId) => {
           void jumpToScene(sceneId);
         }}

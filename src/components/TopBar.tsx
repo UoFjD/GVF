@@ -15,11 +15,19 @@ export interface SceneNavOption {
   title: string;
 }
 
+export interface ActNavOption {
+  actNumber: number;
+  title: string;
+  firstSceneId: string;
+}
+
 export interface TopBarProps {
   targetScore: number;
   sceneLabel: string;
   currentSceneId?: string;
+  currentActNumber?: number;
   scenesInAct?: SceneNavOption[];
+  acts?: ActNavOption[];
   onSelectScene?: (sceneId: string) => void;
   progressPct?: number;
   battery1Pct: boolean;
@@ -33,7 +41,9 @@ export function TopBar({
   targetScore,
   sceneLabel,
   currentSceneId,
+  currentActNumber,
   scenesInAct = [],
+  acts = [],
   onSelectScene,
   progressPct = 0,
   battery1Pct,
@@ -43,9 +53,12 @@ export function TopBar({
   onCycleTheme,
 }: TopBarProps) {
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerTab, setPickerTab] = useState<'scenes' | 'acts'>('scenes');
   const ThemeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor;
   const clampedPct = Math.max(0, Math.min(100, progressPct));
-  const canPickScene = scenesInAct.length > 1 && Boolean(onSelectScene);
+  const hasMultipleActs = acts.length > 1;
+  const canPickScene =
+    (scenesInAct.length > 1 || hasMultipleActs) && Boolean(onSelectScene);
 
   return (
     <header
@@ -217,7 +230,7 @@ export function TopBar({
           />
           <nav
             className="popover-enter"
-            aria-label="Scenes in this Act"
+            aria-label="Chapter navigation"
             style={{
               position: 'absolute',
               top: '100%',
@@ -230,53 +243,157 @@ export function TopBar({
               background: 'var(--bg-surface)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '4px',
+              gap: '6px',
+              maxHeight: '65dvh',
+              overflowY: 'auto',
             }}
           >
-            {scenesInAct.map((sc) => {
-              const active = sc.sceneId === currentSceneId;
-              return (
+            {hasMultipleActs && (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  padding: '3px',
+                  borderRadius: '10px',
+                  background: 'var(--bg-elevated)',
+                  gap: '3px',
+                }}
+              >
                 <button
-                  key={sc.sceneId}
                   type="button"
-                  onClick={() => {
-                    setPickerOpen(false);
-                    onSelectScene?.(sc.sceneId);
-                  }}
+                  onClick={() => setPickerTab('scenes')}
                   style={{
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    gap: '12px',
-                    padding: '11px 12px',
-                    borderRadius: '10px',
-                    background: active ? 'var(--bg-page)' : 'transparent',
-                    textAlign: 'left',
+                    padding: '6px 8px',
+                    borderRadius: '8px',
+                    fontSize: '12px',
+                    fontWeight: pickerTab === 'scenes' ? 600 : 500,
+                    background:
+                      pickerTab === 'scenes' ? 'var(--bg-page)' : 'transparent',
+                    color:
+                      pickerTab === 'scenes'
+                        ? 'var(--text-primary)'
+                        : 'var(--text-muted)',
                   }}
                 >
-                  <span
-                    style={{
-                      fontSize: '12px',
-                      fontVariantNumeric: 'tabular-nums',
-                      color: active ? 'var(--accent)' : 'var(--text-muted)',
-                      fontWeight: 600,
-                      width: '16px',
-                    }}
-                  >
-                    {sc.sceneNumber}
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: '15.5px',
-                      fontWeight: active ? 600 : 400,
-                      color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                    }}
-                  >
-                    {sc.title}
-                  </span>
+                  {currentActNumber ? `Act ${currentActNumber} Scenes` : 'Scenes'}
                 </button>
-              );
-            })}
+                <button
+                  type="button"
+                  onClick={() => setPickerTab('acts')}
+                  style={{
+                    padding: '6px 8px',
+                    borderRadius: '8px',
+                    fontSize: '12px',
+                    fontWeight: pickerTab === 'acts' ? 600 : 500,
+                    background:
+                      pickerTab === 'acts' ? 'var(--bg-page)' : 'transparent',
+                    color:
+                      pickerTab === 'acts'
+                        ? 'var(--text-primary)'
+                        : 'var(--text-muted)',
+                  }}
+                >
+                  All Acts ({acts.length})
+                </button>
+              </div>
+            )}
+
+            {pickerTab === 'scenes' || !hasMultipleActs
+              ? scenesInAct.map((sc) => {
+                  const active = sc.sceneId === currentSceneId;
+                  return (
+                    <button
+                      key={sc.sceneId}
+                      type="button"
+                      onClick={() => {
+                        setPickerOpen(false);
+                        onSelectScene?.(sc.sceneId);
+                      }}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        gap: '12px',
+                        padding: '11px 12px',
+                        borderRadius: '10px',
+                        background: active ? 'var(--bg-page)' : 'transparent',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '12px',
+                          fontVariantNumeric: 'tabular-nums',
+                          color: active ? 'var(--accent)' : 'var(--text-muted)',
+                          fontWeight: 600,
+                          width: '18px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {sc.sceneNumber}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-serif)',
+                          fontSize: '15.5px',
+                          fontWeight: active ? 600 : 400,
+                          color: active
+                            ? 'var(--text-primary)'
+                            : 'var(--text-secondary)',
+                        }}
+                      >
+                        {sc.title}
+                      </span>
+                    </button>
+                  );
+                })
+              : acts.map((act) => {
+                  const active = act.actNumber === currentActNumber;
+                  return (
+                    <button
+                      key={act.actNumber}
+                      type="button"
+                      onClick={() => {
+                        setPickerOpen(false);
+                        setPickerTab('scenes');
+                        onSelectScene?.(act.firstSceneId);
+                      }}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        gap: '12px',
+                        padding: '10px 12px',
+                        borderRadius: '10px',
+                        background: active ? 'var(--bg-page)' : 'transparent',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '12px',
+                          fontVariantNumeric: 'tabular-nums',
+                          color: active ? 'var(--accent)' : 'var(--text-muted)',
+                          fontWeight: 600,
+                          width: '22px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {act.actNumber}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-serif)',
+                          fontSize: '15px',
+                          fontWeight: active ? 600 : 400,
+                          color: active
+                            ? 'var(--text-primary)'
+                            : 'var(--text-secondary)',
+                        }}
+                      >
+                        {act.title}
+                      </span>
+                    </button>
+                  );
+                })}
           </nav>
         </>
       )}

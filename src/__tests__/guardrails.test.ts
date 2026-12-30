@@ -124,34 +124,35 @@ describe('GVF Architectural & Emotional-Safety Guardrails', () => {
       ).toEqual([]);
     }
 
-    const act1 = JSON.parse(
-      readFileSync(join(process.cwd(), 'public', 'packs', 'acts', 'act-01.json'), 'utf-8')
-    );
-
     let totalChipTokens = 0;
     let oovChipTokens = 0;
 
-    for (const scene of act1.scenes) {
-      for (const para of scene.paragraphs) {
-        for (const slot of para.slots) {
-          expect(
-            slot.primeGloss.length,
-            `primeGloss too wide (${slot.primeGloss.length} chars) for ${slot.lemma}: "${slot.primeGloss}"`
-          ).toBeLessThanOrEqual(18);
+    for (const actMeta of manifest.acts) {
+      const act = JSON.parse(
+        readFileSync(join(process.cwd(), 'public', 'packs', actMeta.file), 'utf-8')
+      );
+      for (const scene of act.scenes) {
+        for (const para of scene.paragraphs) {
+          for (const slot of para.slots) {
+            expect(
+              slot.primeGloss.length,
+              `primeGloss too wide (${slot.primeGloss.length} chars) for ${slot.lemma} in ${scene.sceneId}: "${slot.primeGloss}"`
+            ).toBeLessThanOrEqual(18);
 
-          const glossOov = findNonDefiningWords(slot.primeGloss);
-          expect(
-            glossOov,
-            `Out-of-frequency words in primeGloss for ${slot.lemma} ("${slot.primeGloss}")`
-          ).toEqual([]);
+            const glossOov = findNonDefiningWords(slot.primeGloss);
+            expect(
+              glossOov,
+              `Out-of-frequency words in primeGloss for ${slot.lemma} in ${scene.sceneId} ("${slot.primeGloss}")`
+            ).toEqual([]);
 
-          for (const chip of slot.chips) {
-            const tokens = chip.text
-              .replace(/[“”".,!?;:()—–]/g, ' ')
-              .split(/[\s/-]+/)
-              .filter(Boolean);
-            totalChipTokens += tokens.length;
-            oovChipTokens += findNonDefiningWords(chip.text).length;
+            for (const chip of slot.chips) {
+              const tokens = chip.text
+                .replace(/[“”".,!?;:()—–]/g, ' ')
+                .split(/[\s/-]+/)
+                .filter(Boolean);
+              totalChipTokens += tokens.length;
+              oovChipTokens += findNonDefiningWords(chip.text).length;
+            }
           }
         }
       }

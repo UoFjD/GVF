@@ -80,6 +80,8 @@ export function LedgerDrawer({
   } | null>(null);
   const [coldFeedback, setColdFeedback] = useState<Record<string, 'hit' | 'miss'>>({});
   const [revealedColdIds, setRevealedColdIds] = useState<Record<string, boolean>>({});
+  const [coldVisibleCount, setColdVisibleCount] = useState(12);
+  const [xrayVisibleCount, setXrayVisibleCount] = useState(8);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [pasteInput, setPasteInput] = useState('');
   const [importStatus, setImportStatus] = useState<string | null>(null);
@@ -144,6 +146,25 @@ export function LedgerDrawer({
       return st ? isColdProofEligible(st) : false;
     });
   }, [coldProofs, wordStates, coldFeedback]);
+
+  const sortedXRayPassages = useMemo(() => {
+    return [...xRayPassages].sort((a, b) => {
+      const countUnlocked = (p: XRayPassage) =>
+        p.highlights.reduce((acc, hl) => {
+          const st = wordStates.get(hl.wordId);
+          return (
+            acc +
+            (st &&
+            (st.tier === 'warm_1' ||
+              st.tier === 'warm_2' ||
+              st.tier === 'cold_proofed')
+              ? 1
+              : 0)
+          );
+        }, 0);
+      return countUnlocked(b) - countUnlocked(a);
+    });
+  }, [xRayPassages, wordStates]);
 
   if (!open) return null;
 
@@ -608,7 +629,8 @@ export function LedgerDrawer({
               style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
             >
               {unlockedColdProofs.length > 0 ? (
-                unlockedColdProofs.map((cp) => {
+                <>
+                {unlockedColdProofs.slice(0, coldVisibleCount).map((cp) => {
                   const fb = coldFeedback[cp.id];
                   const isRevealed = Boolean(revealedColdIds[cp.id]) || Boolean(fb);
                   return (
@@ -752,7 +774,25 @@ export function LedgerDrawer({
                       )}
                     </div>
                   );
-                })
+                })}
+                {unlockedColdProofs.length > coldVisibleCount && (
+                  <button
+                    type="button"
+                    className="tactile-press"
+                    onClick={() => setColdVisibleCount((n) => n + 12)}
+                    style={{
+                      padding: '12px 16px',
+                      borderRadius: '12px',
+                      background: 'var(--bg-surface)',
+                      fontSize: '13.5px',
+                      fontWeight: 500,
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    Show more ({unlockedColdProofs.length - coldVisibleCount} remaining)
+                  </button>
+                )}
+                </>
               ) : warmingWords.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <span
@@ -915,7 +955,7 @@ export function LedgerDrawer({
                 </div>
               )}
 
-              {xRayPassages.map((passage) => (
+              {sortedXRayPassages.slice(0, xrayVisibleCount).map((passage) => (
                 <article
                   key={passage.id}
                   style={{
@@ -960,6 +1000,23 @@ export function LedgerDrawer({
                   </p>
                 </article>
               ))}
+              {sortedXRayPassages.length > xrayVisibleCount && (
+                <button
+                  type="button"
+                  className="tactile-press"
+                  onClick={() => setXrayVisibleCount((n) => n + 8)}
+                  style={{
+                    padding: '12px 16px',
+                    borderRadius: '12px',
+                    background: 'var(--bg-surface)',
+                    fontSize: '13.5px',
+                    fontWeight: 500,
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  Show more passages ({sortedXRayPassages.length - xrayVisibleCount} remaining)
+                </button>
+              )}
             </section>
           )}
 

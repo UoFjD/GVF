@@ -4,6 +4,7 @@ import type { CashOutItem, WordState } from '../domain/schema';
 
 export interface CashOutCardProps {
   nextActLabel: string;
+  preferredActId?: string;
   items: CashOutItem[];
   wordStates: Map<string, WordState>;
   onContinue: () => void;
@@ -11,7 +12,8 @@ export interface CashOutCardProps {
 
 function selectFamiliarMixedItems(
   items: CashOutItem[],
-  wordStates: Map<string, WordState>
+  wordStates: Map<string, WordState>,
+  preferredActId?: string
 ): CashOutItem[] {
   const isEncountered = (wid: string) => {
     const st = wordStates.get(wid);
@@ -31,7 +33,15 @@ function selectFamiliarMixedItems(
     return checkIds.some((wid) => isEncountered(wid));
   });
 
-  const pool = eligible.length > 0 ? eligible : items;
+  const basePool = eligible.length > 0 ? eligible : items;
+  // Prioritize items from the Act just completed, then fall back to earlier/other familiar items
+  const pool = preferredActId
+    ? [
+        ...basePool.filter((i) => i.actId === preferredActId),
+        ...basePool.filter((i) => i.actId !== preferredActId),
+      ]
+    : basePool;
+
   const tcItems = pool.filter((i) => i.type === 'tc');
   const seItems = pool.filter((i) => i.type === 'se');
 
@@ -48,13 +58,14 @@ function selectFamiliarMixedItems(
 
 export function CashOutCard({
   nextActLabel,
+  preferredActId,
   items,
   wordStates,
   onContinue,
 }: CashOutCardProps) {
   const sessionItems = useMemo(
-    () => selectFamiliarMixedItems(items, wordStates),
-    [items, wordStates]
+    () => selectFamiliarMixedItems(items, wordStates, preferredActId),
+    [items, wordStates, preferredActId]
   );
   const [started, setStarted] = useState(false);
   const [currentIdx, setCurrentIdx] = useState(0);

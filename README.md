@@ -11,11 +11,12 @@ Built for fluent readers (TOEFL 100+ / IELTS 6.5+) targeting **150–163** on GR
 GVF weaves high-yield GRE vocabulary directly into serialized ~800-word scenes and escalates each word from passive recognition to real exam recall using **FSRS** (`ts-fsrs`):
 
 - **Prime** — Unobtrusive interlinear glosses tucked above first-encounter words so reading flow never breaks.
-- **Ignition (Recognition → Cloze Recall)** — 3–4 short in-story stops per scene. First contact checks meaning in context; after at least two scenes, words graduate to blanked-out **Cloze Recall** with three grammatically matched GRE candidates. Every check includes honest `Just peel` and `Lucky guess` controls.
+- **Inline Semantic Recall** — 6–8 non-blocking in-story recall moments per scene: tap any subtly underlined target word to reveal its plain-English gloss in place and self-rate (`Got it` / `Missed it` / `Already known`) without interrupting prose flow.
+- **Objective Cloze Ignition** — Focused in-story stops reserved for blanked-out **Cloze Recall** (using grammatically matched same-pool GRE decoys) and stubborn misses, backed by honest `Just peel` and `Lucky guess` controls and a 100-word acquisition WIP cap.
 - **Echo** — Previously learned words recur silently in later scenes with subtle tap-to-peek whispers.
 - **Breathing Landing** — Every scene ends on a calm, study-free rest screen with a bottom touch-inert zone so OS home swipes never accidentally advance the page.
-- **Ledger** — Grouped 32-territory vertical arc map, cover-first **Cold Proof** academic register checks, **X-Ray** GRE passages linked back to story scenes, and compact serialized recovery code backup.
-- **1% Mode** — Collapses all stops into pure interlinear reading when energy is low.
+- **Ledger** — Grouped 32-territory vertical arc map, cover-first **Cold Proof** academic register checks (unlocked only via objective Cloze proof, never self-rating alone), **X-Ray** GRE passages linked back to story scenes, and compact serialized recovery code backup.
+- **1% Mode** — Collapses all stops and inline recall prompts into pure interlinear reading when energy is low.
 
 ---
 
@@ -30,8 +31,8 @@ GVF weaves high-yield GRE vocabulary directly into serialized ~800-word scenes a
 
 ## Current Status
 
-- **Playable MVP (Act I):** 4 modernized scenes (3,147 words, 168 verified candidate slots, 16 Cold Proofs, 4 Cash-Outs, 3 X-Ray passages) compiled and bundled in `public/packs/`.
-- **Offline Compiler:** 3-stage pipeline in `scripts/compiler/` ready to compile additional acts (`--max-acts N`).
+- **Complete Showrunner Cut (40 Acts / 158 Scenes):** All 117 chapters of *The Count of Monte Cristo* modernized and planned across an 884-word high-yield GRE Verbal TC/SE pool with cross-Act recurrence, same-pool Cloze decoys, and academic Cold Proof / Cash-Out / X-Ray transfer packs bundled in `public/packs/`.
+- **Offline Compiler:** 3-stage pipeline in `scripts/compiler/` with deterministic greedy full-book planning, Flex-tier resume/retry, and decoupled incremental Extras generation (`npm run compile:book`, `npm run compile:extras`).
 
 ---
 

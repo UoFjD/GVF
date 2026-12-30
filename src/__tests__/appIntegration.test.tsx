@@ -80,6 +80,14 @@ describe('GVF End-to-End Flow on Real Compiled Act 1', () => {
       await screen.findByRole('heading', { name: /Father and Son/i })
     ).toBeInTheDocument();
 
+    // 5d. Multi-Act switcher jumps cleanly to Act 2
+    fireEvent.click(screen.getByRole('button', { name: /Act 1, Scene 2/i }));
+    fireEvent.click(screen.getByRole('button', { name: /All Acts/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Act 2:/i }));
+    expect(
+      await screen.findByRole('button', { name: /Act 2, Scene 1/i })
+    ).toBeInTheDocument();
+
     // 6. Open Ledger and verify 32 clusters and encountered words
     fireEvent.click(screen.getByRole('button', { name: /Ledger/i }));
     await waitFor(() => {

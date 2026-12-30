@@ -209,7 +209,7 @@ export function BreathingLanding({
               }}
             >
               <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
-                End of Act I in this pack.
+                End of The Count of Monte Cristo.
               </p>
               {onEndReachedAction && (
                 <button

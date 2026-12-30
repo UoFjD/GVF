@@ -204,6 +204,56 @@ describe('Post-Act CashOutCard', () => {
     // Item 2 MUST be the Sentence Equivalence (Pick 2) item
     expect(screen.getByText(/Sentence Equivalence/i)).toBeInTheDocument();
   });
+
+  it('prioritizes Cash-Out items from preferredActId when multiple Acts exist', () => {
+    const wordStates = new Map<string, WordState>();
+    for (const wid of ['obsequious', 'belie']) {
+      wordStates.set(
+        wid,
+        recordIgnitionOutcome(createInitialWordState(wid, 'cluster-1', NOW), {
+          outcome: 'hit',
+          latencyMs: 1800,
+          assisted: false,
+          sceneId: 'act-02-s01',
+          sceneIndex: 4,
+          sentence: `Sample ${wid} line.`,
+          now: NOW,
+        }).state
+      );
+    }
+
+    const multiAct: CashOutItem[] = [
+      ...SAMPLE_CASHOUTS,
+      {
+        ...SAMPLE_CASHOUTS[0],
+        id: 'co-act2-tc',
+        actId: 'act-02',
+        wordIds: ['belie'],
+        stem: 'Act Two stem: His calm face ____ his alarm.',
+        options: [
+          { id: 'a', word: 'belied', wordId: 'belie' },
+          { id: 'b', word: 'echoed' },
+          { id: 'c', word: 'funded' },
+          { id: 'd', word: 'aided' },
+          { id: 'e', word: 'cured' },
+        ],
+        correctOptionIds: ['a'],
+      },
+    ];
+
+    render(
+      <CashOutCard
+        nextActLabel="Act III"
+        preferredActId="act-02"
+        items={multiAct}
+        wordStates={wordStates}
+        onContinue={vi.fn()}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Cash out/i }));
+    expect(screen.getByText(/Act Two stem/i)).toBeInTheDocument();
+  });
 });
 
 describe('Zero-Badge LedgerDrawer', () => {
