@@ -11,107 +11,81 @@ export interface SemanticConstellationMapProps {
   totalWarm: number;
 }
 
-interface PositionedNode {
-  cluster: ClusterMeta;
-  x: number;
-  y: number;
-  sectorIdx: number;
-  warmCount: number;
-  coldCount: number;
-  radius: number;
-  driftClass: string;
-  driftDelay: string;
+type EdgeRelation = 'near' | 'contrast';
+
+interface SemanticEdge {
+  from: string;
+  to: string;
+  relation: EdgeRelation;
 }
 
-// Semantic links between neighboring territories across the GRE web
-const SEMANTIC_EDGES: Array<[string, string]> = [
-  ['flattery-servility', 'deceit-betrayal'],
-  ['deceit-betrayal', 'contradiction-masking'],
-  ['candor-innocence', 'clarity-obscurity'],
-  ['candor-innocence', 'polysemy-judgment'],
-  ['arrogance-scorn', 'hostility-malice'],
-  ['hostility-malice', 'worsening-provocation'],
-  ['hostility-malice', 'blame-rebuke'],
-  ['stubborn-unyielding', 'polysemy-restraint'],
-  ['stubborn-unyielding', 'severity-mildness'],
-  ['speech-reticence', 'speech-excess'],
-  ['speech-reticence', 'caution-prudence'],
-  ['praise-reverence', 'blame-rebuke'],
-  ['praise-reverence', 'flattery-servility'],
-  ['caution-prudence', 'rashness-boldness'],
-  ['caution-prudence', 'prevention-avoidance'],
-  ['rashness-boldness', 'cause-consequence'],
-  ['apathy-detachment', 'intensity-extremes'],
-  ['generosity-mercy', 'greed-frugality'],
-  ['generosity-mercy', 'mitigation-soothing'],
-  ['greed-frugality', 'abundance-scarcity'],
-  ['greed-frugality', 'polysemy-stewardship'],
-  ['fear-timidity', 'caution-prudence'],
-  ['intensity-extremes', 'severity-mildness'],
-  ['duration-fleeting', 'change-instability'],
-  ['abundance-scarcity', 'trivial-momentous'],
-  ['clarity-obscurity', 'contradiction-masking'],
-  ['contradiction-masking', 'support-corroboration'],
-  ['mitigation-soothing', 'worsening-provocation'],
-  ['mitigation-soothing', 'polysemy-restraint'],
-  ['prevention-avoidance', 'cause-consequence'],
-  ['polysemy-restraint', 'polysemy-stewardship'],
-  ['polysemy-stewardship', 'polysemy-judgment'],
+const SEMANTIC_EDGES: SemanticEdge[] = [
+  { from: 'flattery-servility', to: 'deceit-betrayal', relation: 'near' },
+  { from: 'deceit-betrayal', to: 'candor-innocence', relation: 'contrast' },
+  { from: 'deceit-betrayal', to: 'contradiction-masking', relation: 'near' },
+  { from: 'candor-innocence', to: 'clarity-obscurity', relation: 'near' },
+  { from: 'candor-innocence', to: 'polysemy-judgment', relation: 'near' },
+  { from: 'arrogance-scorn', to: 'hostility-malice', relation: 'near' },
+  { from: 'hostility-malice', to: 'worsening-provocation', relation: 'near' },
+  { from: 'hostility-malice', to: 'blame-rebuke', relation: 'near' },
+  { from: 'stubborn-unyielding', to: 'polysemy-restraint', relation: 'near' },
+  { from: 'stubborn-unyielding', to: 'severity-mildness', relation: 'near' },
+  { from: 'speech-reticence', to: 'speech-excess', relation: 'contrast' },
+  { from: 'speech-reticence', to: 'caution-prudence', relation: 'near' },
+  { from: 'praise-reverence', to: 'blame-rebuke', relation: 'contrast' },
+  { from: 'praise-reverence', to: 'flattery-servility', relation: 'near' },
+  { from: 'caution-prudence', to: 'rashness-boldness', relation: 'contrast' },
+  { from: 'caution-prudence', to: 'prevention-avoidance', relation: 'near' },
+  { from: 'rashness-boldness', to: 'cause-consequence', relation: 'near' },
+  { from: 'apathy-detachment', to: 'intensity-extremes', relation: 'contrast' },
+  { from: 'generosity-mercy', to: 'greed-frugality', relation: 'contrast' },
+  { from: 'generosity-mercy', to: 'mitigation-soothing', relation: 'near' },
+  { from: 'greed-frugality', to: 'abundance-scarcity', relation: 'near' },
+  { from: 'greed-frugality', to: 'polysemy-stewardship', relation: 'near' },
+  { from: 'fear-timidity', to: 'caution-prudence', relation: 'near' },
+  { from: 'intensity-extremes', to: 'severity-mildness', relation: 'near' },
+  { from: 'duration-fleeting', to: 'change-instability', relation: 'near' },
+  { from: 'abundance-scarcity', to: 'trivial-momentous', relation: 'near' },
+  { from: 'clarity-obscurity', to: 'contradiction-masking', relation: 'contrast' },
+  { from: 'contradiction-masking', to: 'support-corroboration', relation: 'contrast' },
+  { from: 'mitigation-soothing', to: 'worsening-provocation', relation: 'contrast' },
+  { from: 'mitigation-soothing', to: 'polysemy-restraint', relation: 'near' },
+  { from: 'prevention-avoidance', to: 'cause-consequence', relation: 'contrast' },
+  { from: 'polysemy-restraint', to: 'polysemy-stewardship', relation: 'near' },
+  { from: 'polysemy-stewardship', to: 'polysemy-judgment', relation: 'near' },
 ];
 
-const SECTORS: Array<{
+const DOMAIN_SECTIONS: Array<{ domain: WordClass; label: string }> = [
+  { domain: 'attitude_posture', label: 'POSTURE' },
+  { domain: 'scalar_degree', label: 'SCALE' },
+  { domain: 'logical_operator', label: 'LOGIC' },
+  { domain: 'polysemy_trap', label: 'SENSES' },
+];
+
+const VIEW_W = 360;
+const LABEL_X = 12;
+const COUNT_X = 186;
+const RAIL_X = 202;
+const MAX_ARC_REACH = 140; // RAIL_X + MAX_ARC_REACH = 342 <= 360 (18px safe margin)
+const ROW_H = 30;
+const SECTION_HEADER_H = 22;
+const SECTION_GAP = 16;
+const TOP_PAD = 8;
+const BOTTOM_PAD = 14;
+
+interface PositionedRow {
+  cluster: ClusterMeta;
+  y: number;
+  warmCount: number;
+  coldCount: number;
+}
+
+interface SectionHeading {
   domain: WordClass;
-  shortLabel: string;
-  startDeg: number;
-  endDeg: number;
-  labelDeg: number;
-}> = [
-  // Posture has 16 clusters -> gets a generous 180° top hemisphere
-  {
-    domain: 'attitude_posture',
-    shortLabel: 'POSTURE',
-    startDeg: -172,
-    endDeg: -8,
-    labelDeg: -90,
-  },
-  // Scale has 6 clusters -> bottom-right sector (68°)
-  {
-    domain: 'scalar_degree',
-    shortLabel: 'SCALE',
-    startDeg: 6,
-    endDeg: 70,
-    labelDeg: 38,
-  },
-  // Logic has 7 clusters -> bottom-left-center sector (72°)
-  {
-    domain: 'logical_operator',
-    shortLabel: 'LOGIC',
-    startDeg: 82,
-    endDeg: 146,
-    labelDeg: 114,
-  },
-  // Double Meanings has 3 clusters -> crisp left wedge (30°)
-  {
-    domain: 'polysemy_trap',
-    shortLabel: 'SENSES',
-    startDeg: 156,
-    endDeg: 184,
-    labelDeg: 170,
-  },
-];
-
-const CX = 180;
-const CY = 180;
-const OUTER_R = 152;
-const INNER_R = 72;
-const MID_R = 114;
-
-function polarToCartesian(r: number, angleDeg: number): { x: number; y: number } {
-  const rad = (angleDeg * Math.PI) / 180;
-  return {
-    x: Number((CX + r * Math.cos(rad)).toFixed(2)),
-    y: Number((CY + r * Math.sin(rad)).toFixed(2)),
-  };
+  label: string;
+  y: number;
+  ruleY: number;
+  isFirst: boolean;
 }
 
 export function SemanticConstellationMap({
@@ -120,495 +94,448 @@ export function SemanticConstellationMap({
   lexiconByWordId,
   selectedClusterId,
   onSelectCluster,
-  totalWarm,
 }: SemanticConstellationMapProps) {
-  const { nodes, nodeById, neighborIds } = useMemo(() => {
-    const positioned: PositionedNode[] = [];
-    const byId = new Map<string, PositionedNode>();
+  const { rows, rowById, headings, totalHeight, firstRowY, lastRowY } = useMemo(() => {
+    const grouped = new Map<WordClass, ClusterMeta[]>();
+    for (const sec of DOMAIN_SECTIONS) grouped.set(sec.domain, []);
+    for (const c of clusters) {
+      grouped.get(c.targetDomain)?.push(c);
+    }
 
-    SECTORS.forEach((sector, sIdx) => {
-      const group = clusters.filter((c) => c.targetDomain === sector.domain);
-      const count = group.length;
-      const span = sector.endDeg - sector.startDeg;
+    const laidOutRows: PositionedRow[] = [];
+    const byId = new Map<string, PositionedRow>();
+    const sectionHeadings: SectionHeading[] = [];
 
-      group.forEach((cluster, idx) => {
-        // Alternate between inner and outer orbital rings so floating spheres never collide
-        let r: number;
-        let angleDeg: number;
-        if (count >= 12) {
-          // 16 posture nodes: 6 on inner ring, 10 on outer ring
-          const isInner = idx % 3 === 1;
-          const innerCount = Math.floor((count + 1) / 3);
-          const outerCount = count - innerCount;
-          if (isInner) {
-            const innerIdx = Math.floor(idx / 3);
-            r = INNER_R + (innerIdx % 2 === 0 ? 4 : 14);
-            angleDeg =
-              sector.startDeg + ((innerIdx + 0.5) / innerCount) * span;
-          } else {
-            const outerIdx = idx - Math.floor((idx + 1) / 3);
-            r = OUTER_R - 14 - (outerIdx % 2 === 0 ? 0 : 12);
-            angleDeg =
-              sector.startDeg + ((outerIdx + 0.5) / outerCount) * span;
-          }
-        } else if (count >= 5) {
-          const isInner = idx % 2 === 0;
-          r = isInner ? INNER_R + 14 : OUTER_R - 20;
-          angleDeg = sector.startDeg + ((idx + 0.5) / count) * span;
-        } else {
-          // 3 senses nodes: staggered nicely along the left wedge
-          const rings = [INNER_R + 14, MID_R + 2, OUTER_R - 16];
-          r = rings[idx % rings.length];
-          angleDeg = sector.startDeg + ((idx + 0.5) / count) * span;
-        }
+    let cursorY = TOP_PAD;
+    DOMAIN_SECTIONS.forEach((sec, secIdx) => {
+      const list = grouped.get(sec.domain) ?? [];
+      if (list.length === 0) return;
 
-        const pt = polarToCartesian(r, angleDeg);
+      if (secIdx > 0) {
+        cursorY += SECTION_GAP;
+      }
+
+      sectionHeadings.push({
+        domain: sec.domain,
+        label: sec.label,
+        ruleY: cursorY,
+        y: cursorY + 14,
+        isFirst: secIdx === 0,
+      });
+
+      cursorY += SECTION_HEADER_H;
+
+      for (const cluster of list) {
         const bucket = clusterWords.get(cluster.clusterId);
         const warmCount = bucket?.warm.length ?? 0;
         const coldCount = bucket?.cold.length ?? 0;
-        const radius =
-          warmCount > 0
-            ? Math.min(13, 7.5 + Math.log2(warmCount + 1) * 2.4)
-            : 5.2;
-
-        const node: PositionedNode = {
+        const row: PositionedRow = {
           cluster,
-          x: pt.x,
-          y: pt.y,
-          sectorIdx: sIdx,
+          y: cursorY + ROW_H / 2,
           warmCount,
           coldCount,
-          radius,
-          driftClass: idx % 2 === 0 ? 'orb-drift-a' : 'orb-drift-b',
-          driftDelay: `${((idx * 0.43 + sIdx * 0.7) % 4).toFixed(2)}s`,
         };
-        positioned.push(node);
-        byId.set(cluster.clusterId, node);
-      });
+        laidOutRows.push(row);
+        byId.set(cluster.clusterId, row);
+        cursorY += ROW_H;
+      }
     });
 
-    const neighbors = new Set<string>();
-    if (selectedClusterId) {
-      neighbors.add(selectedClusterId);
-      for (const [a, b] of SEMANTIC_EDGES) {
-        if (a === selectedClusterId) neighbors.add(b);
-        if (b === selectedClusterId) neighbors.add(a);
-      }
+    const firstY = laidOutRows[0]?.y ?? TOP_PAD;
+    const lastY = laidOutRows[laidOutRows.length - 1]?.y ?? cursorY;
+
+    return {
+      rows: laidOutRows,
+      rowById: byId,
+      headings: sectionHeadings,
+      totalHeight: cursorY + BOTTOM_PAD,
+      firstRowY: firstY,
+      lastRowY: lastY,
+    };
+  }, [clusters, clusterWords]);
+
+  const neighborsById = useMemo(() => {
+    const map = new Map<string, Array<{ clusterId: string; relation: EdgeRelation }>>();
+    for (const edge of SEMANTIC_EDGES) {
+      if (!rowById.has(edge.from) || !rowById.has(edge.to)) continue;
+      if (!map.has(edge.from)) map.set(edge.from, []);
+      if (!map.has(edge.to)) map.set(edge.to, []);
+      map.get(edge.from)!.push({ clusterId: edge.to, relation: edge.relation });
+      map.get(edge.to)!.push({ clusterId: edge.from, relation: edge.relation });
     }
+    return map;
+  }, [rowById]);
 
-    return { nodes: positioned, nodeById: byId, neighborIds: neighbors };
-  }, [clusters, clusterWords, selectedClusterId]);
-
-  const selectedNode = selectedClusterId ? nodeById.get(selectedClusterId) ?? null : null;
-  const selectedBucket = selectedClusterId ? clusterWords.get(selectedClusterId) : null;
-  const connectedNodes = useMemo(() => {
-    if (!selectedClusterId) return [];
-    const list: PositionedNode[] = [];
-    for (const [a, b] of SEMANTIC_EDGES) {
-      const otherId =
-        a === selectedClusterId ? b : b === selectedClusterId ? a : null;
-      if (!otherId) continue;
-      const other = nodeById.get(otherId);
-      if (other && !list.includes(other)) list.push(other);
+  const selectedNeighbors = useMemo(() => {
+    const set = new Set<string>();
+    if (!selectedClusterId) return set;
+    for (const item of neighborsById.get(selectedClusterId) ?? []) {
+      set.add(item.clusterId);
     }
-    return list;
-  }, [selectedClusterId, nodeById]);
+    return set;
+  }, [selectedClusterId, neighborsById]);
 
-  // Sector boundary rays
-  const sectorBoundaries = [-176, -2, 76, 151];
+  const activeRow = selectedClusterId ? rowById.get(selectedClusterId) ?? null : null;
+  const activeBucket = selectedClusterId ? clusterWords.get(selectedClusterId) : undefined;
+  const activeNeighborLinks = selectedClusterId
+    ? (neighborsById.get(selectedClusterId) ?? [])
+        .map((link) => ({
+          row: rowById.get(link.clusterId),
+          relation: link.relation,
+        }))
+        .filter((x): x is { row: PositionedRow; relation: EdgeRelation } => Boolean(x.row))
+    : [];
 
   return (
     <section
-      aria-label="Semantic constellation map"
-      style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
+      aria-label="Semantic Territory Arc Map"
+      style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}
     >
-      <div
-        style={{
-          position: 'relative',
-          borderRadius: '18px',
-          background: 'var(--bg-surface)',
-          padding: '8px',
-          overflow: 'hidden',
-        }}
-      >
-        <svg
-          viewBox="0 0 360 360"
-          role="img"
-          aria-label="32 semantic territories constellation"
-          style={{
-            width: '100%',
-            height: 'auto',
-            display: 'block',
-            touchAction: 'manipulation',
-          }}
-        >
-          <defs>
-            {/* Glowing warm amber sphere gradient */}
-            <radialGradient id="orb-warm" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="var(--accent-ink)" stopOpacity="1" />
-              <stop offset="65%" stopColor="var(--accent)" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.55" />
-            </radialGradient>
-
-            {/* Glowing sage Cold-Proofed sphere gradient */}
-            <radialGradient id="orb-cold" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="var(--success-ink)" stopOpacity="1" />
-              <stop offset="100%" stopColor="var(--success-ink)" stopOpacity="0.55" />
-            </radialGradient>
-
-            {/* Dormant muted sphere gradient */}
-            <radialGradient id="orb-idle" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stopColor="var(--text-muted)" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="var(--bg-elevated)" stopOpacity="0.9" />
-            </radialGradient>
-
-            {/* Soft ambient halo for lit nodes */}
-            <radialGradient id="orb-halo-warm" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-            </radialGradient>
-
-            <radialGradient id="orb-halo-cold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="var(--success-ink)" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="var(--success-ink)" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          {/* Layer 1: Concentric astrolabe orbital rings & 4 sector dividers */}
-          <g fill="none" stroke="var(--border-subtle)" strokeWidth="0.9">
-            <circle cx={CX} cy={CY} r={34} />
-            <circle cx={CX} cy={CY} r={INNER_R + 8} strokeDasharray="2 4" />
-            <circle cx={CX} cy={CY} r={MID_R} strokeDasharray="2 5" opacity="0.65" />
-            <circle cx={CX} cy={CY} r={OUTER_R} />
-            {sectorBoundaries.map((deg) => {
-              const p1 = polarToCartesian(34, deg);
-              const p2 = polarToCartesian(OUTER_R, deg);
-              return (
-                <line
-                  key={deg}
-                  x1={p1.x}
-                  y1={p1.y}
-                  x2={p2.x}
-                  y2={p2.y}
-                  opacity="0.7"
-                />
-              );
-            })}
-          </g>
-
-          {/* Quiet sector rim labels */}
-          <g
-            fontFamily="var(--font-sans)"
-            fontSize="9"
-            fontWeight="600"
-            letterSpacing="1.4"
-            fill="var(--text-muted)"
-            textAnchor="middle"
-            style={{ pointerEvents: 'none', userSelect: 'none' }}
-          >
-            {SECTORS.map((s) => {
-              const pos = polarToCartesian(OUTER_R + 14, s.labelDeg);
-              return (
-                <text key={s.domain} x={pos.x} y={pos.y + 3}>
-                  {s.shortLabel}
-                </text>
-              );
-            })}
-          </g>
-
-          {/* Layer 2: Curved Bezier constellation filaments connecting related territories */}
-          <g fill="none">
-            {SEMANTIC_EDGES.map(([aId, bId]) => {
-              const a = nodeById.get(aId);
-              const b = nodeById.get(bId);
-              if (!a || !b) return null;
-
-              const isFocusedEdge =
-                selectedClusterId !== null &&
-                (aId === selectedClusterId || bId === selectedClusterId);
-              const eitherLit = a.warmCount > 0 || b.warmCount > 0;
-              const bothLit = a.warmCount > 0 && b.warmCount > 0;
-
-              // Gently bow curve toward the center for organic astrolabe bundling
-              const midX = (a.x + b.x) / 2;
-              const midY = (a.y + b.y) / 2;
-              const ctrlX = midX + (CX - midX) * 0.22;
-              const ctrlY = midY + (CY - midY) * 0.22;
-
-              const stroke = isFocusedEdge || bothLit
-                ? 'var(--accent)'
-                : eitherLit
-                  ? 'var(--accent)'
-                  : 'var(--text-muted)';
-
-              const opacity = selectedClusterId
-                ? isFocusedEdge
-                  ? 0.72
-                  : 0.06
-                : bothLit
-                  ? 0.5
-                  : eitherLit
-                    ? 0.24
-                    : 0.12;
-
-              return (
-                <path
-                  key={`${aId}-${bId}`}
-                  d={`M ${a.x} ${a.y} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${b.x} ${b.y}`}
-                  stroke={stroke}
-                  strokeWidth={isFocusedEdge ? 1.4 : bothLit ? 1.15 : 0.85}
-                  opacity={opacity}
-                  style={{ transition: 'opacity 200ms ease' }}
-                />
-              );
-            })}
-          </g>
-
-          {/* Center compass core: tap to clear selection */}
-          <g
-            onClick={() => onSelectCluster(null)}
-            style={{ cursor: selectedClusterId ? 'pointer' : 'default' }}
-          >
-            <circle
-              cx={CX}
-              cy={CY}
-              r={26}
-              fill="var(--bg-page)"
-              stroke="var(--border-subtle)"
-              strokeWidth="1"
-            />
-            <text
-              x={CX}
-              y={CY - 1}
-              textAnchor="middle"
-              fontFamily="var(--font-serif)"
-              fontSize="15"
-              fontWeight="500"
-              fill="var(--text-primary)"
-            >
-              {totalWarm}
-            </text>
-            <text
-              x={CX}
-              y={CY + 11}
-              textAnchor="middle"
-              fontFamily="var(--font-sans)"
-              fontSize="7.5"
-              letterSpacing="0.8"
-              fill="var(--text-muted)"
-            >
-              LIT
-            </text>
-          </g>
-
-          {/* Layer 3: 32 Floating Interactive Sphere Nodes */}
-          <g>
-            {nodes.map((node) => {
-              const isSelected = selectedClusterId === node.cluster.clusterId;
-              const isNeighbor = neighborIds.has(node.cluster.clusterId);
-              const dimmed = selectedClusterId !== null && !isNeighbor;
-              const isCold = node.coldCount > 0;
-              const isWarm = node.warmCount > 0;
-
-              const fill = isCold
-                ? 'url(#orb-cold)'
-                : isWarm
-                  ? 'url(#orb-warm)'
-                  : 'url(#orb-idle)';
-
-              return (
-                <g
-                  key={node.cluster.clusterId}
-                  data-testid="cluster-tile"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={node.cluster.name}
-                  aria-pressed={isSelected}
-                  onClick={() =>
-                    onSelectCluster(isSelected ? null : node.cluster.clusterId)
-                  }
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectCluster(isSelected ? null : node.cluster.clusterId);
-                    }
-                  }}
-                  style={{
-                    cursor: 'pointer',
-                    opacity: dimmed ? 0.2 : 1,
-                    transition: 'opacity 200ms ease',
-                    outline: 'none',
-                  }}
-                >
-                  <g
-                    className="constellation-orb-drift"
-                    style={{
-                      animation: `${node.driftClass} 5.4s ease-in-out ${node.driftDelay} infinite`,
-                    }}
-                  >
-                    {/* Invisible enlarged mobile hit target (36px diameter) */}
-                    <circle cx={node.x} cy={node.y} r={18} fill="transparent" />
-
-                    {/* Luminous outer aura for encountered or selected orbs */}
-                    {(isWarm || isSelected) && (
-                      <circle
-                        cx={node.x}
-                        cy={node.y}
-                        r={node.radius * 2.2}
-                        fill={isCold ? 'url(#orb-halo-cold)' : 'url(#orb-halo-warm)'}
-                      />
-                    )}
-
-                    {/* Crisp selection ring */}
-                    {isSelected && (
-                      <circle
-                        cx={node.x}
-                        cy={node.y}
-                        r={node.radius + 4}
-                        fill="none"
-                        stroke={isCold ? 'var(--success-ink)' : 'var(--accent)'}
-                        strokeWidth="1.2"
-                      />
-                    )}
-
-                    {/* Floating 3D-shaded sphere */}
-                    <circle
-                      cx={node.x}
-                      cy={node.y}
-                      r={node.radius}
-                      fill={fill}
-                    />
-                  </g>
-                </g>
-              );
-            })}
-          </g>
-
-          {/* Layer 4: Dynamic floating label for the focused node ONLY (zero clutter) */}
-          {selectedNode && (
-            <g style={{ pointerEvents: 'none' }}>
-              <text
-                x={selectedNode.x}
-                y={
-                  selectedNode.y < CY
-                    ? selectedNode.y - selectedNode.radius - 9
-                    : selectedNode.y + selectedNode.radius + 16
-                }
-                textAnchor="middle"
-                fontFamily="var(--font-sans)"
-                fontSize="11"
-                fontWeight="600"
-                fill="var(--text-primary)"
-              >
-                {selectedNode.cluster.name}
-              </text>
-            </g>
-          )}
-        </svg>
-      </div>
-
-      {/* Interactive Inspector Sheet beneath the Constellation */}
-      {selectedNode && selectedBucket && (
+      {/* Sticky editorial inspector when a territory is focused */}
+      {activeRow && (
         <div
           style={{
-            padding: '15px 16px',
-            borderRadius: '14px',
+            position: 'sticky',
+            top: 0,
+            zIndex: 4,
+            padding: '14px 16px',
+            borderRadius: '12px',
             background: 'var(--bg-surface)',
+            border: '1px solid var(--border-subtle)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: '10px',
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              justifyContent: 'space-between',
+              gap: '12px',
+            }}
+          >
             <div>
               <div
                 style={{
                   fontFamily: 'var(--font-serif)',
-                  fontSize: '18px',
+                  fontSize: '17px',
                   fontWeight: 500,
+                  color: 'var(--text-primary)',
+                  lineHeight: 1.25,
                 }}
               >
-                {selectedNode.cluster.name}
+                {activeRow.cluster.name}
               </div>
-              <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '2px' }}>
-                {selectedNode.cluster.subtitle}
+              <div
+                style={{
+                  fontSize: '12px',
+                  color: 'var(--text-muted)',
+                  marginTop: '2px',
+                }}
+              >
+                {activeRow.cluster.subtitle}
               </div>
             </div>
             <button
               type="button"
-              onClick={() => onSelectCluster(null)}
               aria-label="Close territory detail"
-              style={{ color: 'var(--text-muted)', padding: '2px' }}
+              onClick={() => onSelectCluster(null)}
+              style={{
+                width: '28px',
+                height: '28px',
+                borderRadius: '8px',
+                background: 'var(--bg-page)',
+                color: 'var(--text-muted)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
             >
-              <X size={15} strokeWidth={1.6} />
+              <X size={14} strokeWidth={1.6} />
             </button>
           </div>
 
-          {selectedBucket.warm.length > 0 && (
+          {activeBucket && activeBucket.warm.length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-              {selectedBucket.warm.map((st) => {
+              {activeBucket.warm.map((st) => {
                 const lex = lexiconByWordId.get(st.wordId);
                 return (
                   <span
                     key={st.wordId}
                     style={{
-                      padding: '5px 10px',
+                      display: 'inline-flex',
+                      alignItems: 'baseline',
+                      gap: '6px',
+                      padding: '4px 10px',
                       borderRadius: '8px',
-                      fontSize: '13.5px',
-                      fontFamily: 'var(--font-serif)',
+                      fontSize: '12px',
                       background: st.coldProofed
                         ? 'var(--success-soft)'
-                        : 'var(--bg-chip)',
-                      color: st.coldProofed
-                        ? 'var(--success-ink)'
-                        : 'var(--text-primary)',
+                        : 'var(--accent-soft)',
+                      color: st.coldProofed ? 'var(--success-ink)' : 'var(--accent-ink)',
                     }}
                   >
-                    {lex?.lemma ?? st.wordId}
+                    <strong style={{ fontWeight: 600 }}>
+                      {lex?.lemma ?? st.wordId}
+                    </strong>
+                    {lex?.primeGloss && (
+                      <span style={{ opacity: 0.78, fontSize: '11px' }}>
+                        {lex.primeGloss}
+                      </span>
+                    )}
                   </span>
                 );
               })}
             </div>
           )}
 
-          {connectedNodes.length > 0 && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <span
-                style={{
-                  fontSize: '11px',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-muted)',
-                  fontWeight: 600,
-                }}
-              >
-                Connected
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                {connectedNodes.map((cn) => (
-                  <button
-                    key={cn.cluster.clusterId}
-                    type="button"
-                    onClick={() => onSelectCluster(cn.cluster.clusterId)}
-                    style={{
-                      padding: '5px 9px',
-                      borderRadius: '8px',
-                      background: 'var(--bg-page)',
-                      fontSize: '12px',
-                      color:
-                        cn.warmCount > 0
-                          ? 'var(--accent-ink)'
-                          : 'var(--text-secondary)',
-                    }}
-                  >
-                    {cn.cluster.name}
-                  </button>
-                ))}
-              </div>
+          {activeNeighborLinks.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {activeNeighborLinks.map(({ row: nbr, relation }) => (
+                <button
+                  key={nbr.cluster.clusterId}
+                  type="button"
+                  onClick={() => onSelectCluster(nbr.cluster.clusterId)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '4px 9px',
+                    borderRadius: '8px',
+                    fontSize: '11px',
+                    background: 'var(--bg-page)',
+                    color:
+                      nbr.warmCount > 0
+                        ? 'var(--text-primary)'
+                        : 'var(--text-secondary)',
+                    border:
+                      relation === 'contrast'
+                        ? '1px dashed var(--border-strong)'
+                        : '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <span>{nbr.cluster.name}</span>
+                  <span style={{ color: 'var(--text-muted)', fontSize: '10px' }}>
+                    {relation === 'contrast' ? 'vs' : 'near'}
+                  </span>
+                </button>
+              ))}
             </div>
           )}
         </div>
       )}
+
+      {/* Continuous grouped vertical arc diagram */}
+      <div
+        style={{
+          borderRadius: '14px',
+          background: 'var(--bg-surface)',
+          padding: '10px 6px 6px',
+        }}
+      >
+        <svg
+          viewBox={`0 0 ${VIEW_W} ${totalHeight}`}
+          width="100%"
+          role="img"
+          aria-label="Grouped vertical semantic arc diagram"
+          style={{
+            display: 'block',
+            width: '100%',
+            height: 'auto',
+            overflow: 'visible',
+          }}
+        >
+          {/* Unbroken hairline vertical rail connecting all 4 domains */}
+          <line
+            x1={RAIL_X}
+            y1={firstRowY}
+            x2={RAIL_X}
+            y2={lastRowY}
+            stroke="var(--border-strong)"
+            strokeWidth={1}
+            strokeOpacity={0.28}
+          />
+
+          {/* Right-column semi-elliptical semantic arcs */}
+          {SEMANTIC_EDGES.map((edge) => {
+            const a = rowById.get(edge.from);
+            const b = rowById.get(edge.to);
+            if (!a || !b) return null;
+
+            const y1 = Math.min(a.y, b.y);
+            const y2 = Math.max(a.y, b.y);
+            const span = y2 - y1;
+            const rx = Math.min(MAX_ARC_REACH, 16 + Math.pow(span, 0.78) * 1.12);
+            const ry = span / 2;
+
+            const isIncident =
+              selectedClusterId !== null &&
+              (edge.from === selectedClusterId || edge.to === selectedClusterId);
+            const anyLit = a.warmCount > 0 || b.warmCount > 0;
+            const isContrast = edge.relation === 'contrast';
+
+            let stroke = 'var(--border-strong)';
+            let strokeOpacity = anyLit ? 0.34 : 0.12;
+            let strokeWidth = anyLit ? 1 : 0.75;
+
+            if (selectedClusterId) {
+              if (isIncident) {
+                stroke = isContrast ? 'var(--text-primary)' : 'var(--accent)';
+                strokeOpacity = isContrast ? 0.74 : 0.92;
+                strokeWidth = isContrast ? 1.35 : 1.5;
+              } else {
+                strokeOpacity = 0.06;
+                strokeWidth = 0.7;
+              }
+            } else if (anyLit) {
+              stroke = 'var(--accent)';
+            }
+
+            return (
+              <path
+                key={`${edge.from}-${edge.to}`}
+                d={`M ${RAIL_X} ${y1} A ${rx.toFixed(1)} ${ry.toFixed(1)} 0 0 1 ${RAIL_X} ${y2}`}
+                fill="none"
+                stroke={stroke}
+                strokeWidth={strokeWidth}
+                strokeOpacity={strokeOpacity}
+                strokeDasharray={isContrast && (isIncident || !selectedClusterId) ? '3.5 3' : undefined}
+                style={{ transition: 'stroke-opacity 160ms ease, stroke-width 160ms ease' }}
+              />
+            );
+          })}
+
+          {/* Subtle section rules & domain eyebrows on left label track only */}
+          {headings.map((h) => (
+            <g key={h.domain} opacity={selectedClusterId ? 0.55 : 0.9}>
+              {!h.isFirst && (
+                <line
+                  x1={LABEL_X}
+                  y1={h.ruleY}
+                  x2={RAIL_X - 12}
+                  y2={h.ruleY}
+                  stroke="var(--border-subtle)"
+                  strokeWidth={1}
+                />
+              )}
+              <text
+                x={LABEL_X}
+                y={h.y}
+                fontSize={10}
+                fontWeight={600}
+                letterSpacing="0.12em"
+                fill="var(--text-muted)"
+                style={{ userSelect: 'none' }}
+              >
+                {h.label}
+              </text>
+            </g>
+          ))}
+
+          {/* 32 interactive flat cluster rows */}
+          {rows.map((row) => {
+            const id = row.cluster.clusterId;
+            const isSelected = selectedClusterId === id;
+            const isNeighbor = selectedNeighbors.has(id);
+            const isLit = row.warmCount > 0;
+            const isCold = row.coldCount > 0;
+            const dimmed = selectedClusterId !== null && !isSelected && !isNeighbor;
+
+            const dotFill = isCold
+              ? 'var(--success)'
+              : isLit
+                ? 'var(--accent)'
+                : 'var(--border-strong)';
+            const dotRadius = isSelected ? 4.5 : isCold ? 4 : isLit ? 3.5 : 2.1;
+
+            const labelFill =
+              isSelected || isLit || isNeighbor
+                ? 'var(--text-primary)'
+                : 'var(--text-muted)';
+
+            return (
+              <g
+                key={id}
+                data-testid="cluster-tile"
+                role="button"
+                tabIndex={0}
+                aria-label={`${row.cluster.name}: ${row.warmCount} encountered`}
+                aria-pressed={isSelected}
+                onClick={() => onSelectCluster(isSelected ? null : id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectCluster(isSelected ? null : id);
+                  }
+                }}
+                opacity={dimmed ? 0.24 : 1}
+                style={{ cursor: 'pointer', transition: 'opacity 160ms ease' }}
+              >
+                {/* Row touch target & subtle active surface */}
+                <rect
+                  x={4}
+                  y={row.y - ROW_H / 2 + 1}
+                  width={RAIL_X + 12}
+                  height={ROW_H - 2}
+                  rx={7}
+                  fill={isSelected ? 'var(--bg-page)' : 'transparent'}
+                />
+
+                {/* Cluster name */}
+                <text
+                  x={LABEL_X}
+                  y={row.y + 4}
+                  fontSize={12.5}
+                  fontWeight={isSelected ? 600 : isLit ? 500 : 400}
+                  fill={labelFill}
+                  style={{ userSelect: 'none' }}
+                >
+                  {row.cluster.name}
+                </text>
+
+                {/* Encountered count only when > 0 (zero empty 0 noise) */}
+                {row.warmCount > 0 && (
+                  <text
+                    x={COUNT_X}
+                    y={row.y + 3.5}
+                    textAnchor="end"
+                    fontSize={11}
+                    fontWeight={500}
+                    fill={isCold ? 'var(--success-ink)' : 'var(--accent-ink)'}
+                    style={{ fontVariantNumeric: 'tabular-nums', userSelect: 'none' }}
+                  >
+                    {row.warmCount}
+                  </text>
+                )}
+
+                {/* Crisp flat focus ring (zero blur / zero glow) */}
+                {isSelected && (
+                  <circle
+                    cx={RAIL_X}
+                    cy={row.y}
+                    r={7.5}
+                    fill="none"
+                    stroke={dotFill}
+                    strokeWidth={1}
+                    strokeOpacity={0.7}
+                  />
+                )}
+
+                {/* Pure 2D flat dot anchored on the vertical rail */}
+                <circle
+                  cx={RAIL_X}
+                  cy={row.y}
+                  r={dotRadius}
+                  fill={dotFill}
+                  fillOpacity={!isLit && !isSelected ? 0.65 : 1}
+                />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
     </section>
   );
 }

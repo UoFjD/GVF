@@ -57,6 +57,15 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
           content,
           `Colored borderBottom stripe found in ${filePath}`
         ).not.toContain('borderBottom:');
+        // No glossy 3D orb radialGradient or neon blur glow slop in editorial SVGs
+        expect(
+          content,
+          `3D orb radialGradient found in ${filePath}`
+        ).not.toContain('<radialGradient');
+        expect(
+          content,
+          `Neon blur glow filter found in ${filePath}`
+        ).not.toContain('feGaussianBlur');
       }
       for (const pattern of FORBIDDEN_AUDIO_PATTERNS) {
         expect(content, `Audio pattern ${pattern} found in ${filePath}`).not.toMatch(

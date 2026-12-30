@@ -277,8 +277,14 @@ describe('Zero-Badge LedgerDrawer', () => {
       />
     );
 
-    // 32 semantic clusters rendered
+    // 32 semantic clusters rendered on the grouped vertical arc diagram
     expect(screen.getAllByTestId('cluster-tile')).toHaveLength(32);
+
+    // Clicking a cluster opens its sticky inspector with encountered word & connected neighbors
+    fireEvent.click(screen.getByRole('button', { name: /Sweet Talk: 1 encountered/i }));
+    expect(screen.getByText('obsequious')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Betrayal\s+near/i }));
+    expect(screen.getByText(/Two-faced tricks and lying/i)).toBeInTheDocument();
 
     // Cold Proof tab shows unlocked obsequious proof and keeps confirmation visible after passing
     fireEvent.click(screen.getByRole('tab', { name: /Cold Proof/i }));

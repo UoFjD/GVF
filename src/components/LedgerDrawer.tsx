@@ -521,7 +521,7 @@ export function LedgerDrawer({
                 </button>
               )}
 
-              {/* Interactive 4-Sector Floating Constellation Map */}
+              {/* Grouped vertical semantic arc diagram */}
               <SemanticConstellationMap
                 clusters={clusters}
                 clusterWords={clusterWords}
