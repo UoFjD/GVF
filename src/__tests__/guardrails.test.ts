@@ -28,7 +28,7 @@ function collectSourceFiles(dir: string): string[] {
   return results;
 }
 
-describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
+describe('GVF Architectural & Emotional-Safety Guardrails', () => {
   it('contains zero Unicode emojis and zero audio/TTS APIs across all production src/ files', () => {
     const srcFiles = collectSourceFiles(join(process.cwd(), 'src'));
     expect(srcFiles.length).toBeGreaterThan(5);

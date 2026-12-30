@@ -19,7 +19,7 @@ function mockStaticPacksFetch() {
   });
 }
 
-describe('GREFF End-to-End Flow on Real Compiled Act 1', () => {
+describe('GVF End-to-End Flow on Real Compiled Act 1', () => {
   beforeEach(async () => {
     localStorage.clear();
     await defaultDb.prefs.clear();

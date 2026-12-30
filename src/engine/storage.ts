@@ -10,15 +10,14 @@ import {
 } from '../domain/schema';
 import { DEFAULT_TARGET_SCORE } from '../domain/triage';
 
-export const LOCAL_MIRROR_KEY = 'greff_mirror_v1';
-export const RECOVERY_CODE_PREFIX = 'GREFF1:';
+export const LOCAL_MIRROR_KEY = 'gvf_mirror_v1';
 
-export class GreffDB extends Dexie {
+export class GvfDB extends Dexie {
   prefs!: Table<UserPrefs, 'singleton'>;
   wordStates!: Table<WordState, string>;
   sceneHistory!: Table<SceneHistoryEntry, string>;
 
-  constructor(name = 'greff_local_db') {
+  constructor(name = 'gvf_local_db') {
     super(name);
     this.version(1).stores({
       prefs: 'id',
@@ -28,7 +27,7 @@ export class GreffDB extends Dexie {
   }
 }
 
-export const defaultDb = new GreffDB();
+export const defaultDb = new GvfDB();
 
 export function createDefaultPrefs(now = Date.now()): UserPrefs {
   return {
@@ -210,17 +209,15 @@ function unpackCompact(raw: CompactMirrorPayload): RecoverySnapshot {
 export function encodeRecoveryCode(snapshot: RecoverySnapshot): string {
   const validated = RecoverySnapshotSchema.parse(snapshot);
   const packed = packCompact(validated);
-  const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(packed));
-  return `${RECOVERY_CODE_PREFIX}${compressed}`;
+  return LZString.compressToEncodedURIComponent(JSON.stringify(packed));
 }
 
 export function decodeRecoveryCode(code: string): RecoverySnapshot {
   const trimmed = code.trim();
-  if (!trimmed.startsWith(RECOVERY_CODE_PREFIX)) {
-    throw new Error('Invalid recovery code prefix');
+  if (!trimmed) {
+    throw new Error('Empty recovery code');
   }
-  const payload = trimmed.slice(RECOVERY_CODE_PREFIX.length);
-  const jsonStr = LZString.decompressFromEncodedURIComponent(payload);
+  const jsonStr = LZString.decompressFromEncodedURIComponent(trimmed);
   if (!jsonStr) {
     throw new Error('Failed to decompress recovery code');
   }
@@ -229,16 +226,6 @@ export function decodeRecoveryCode(code: string): RecoverySnapshot {
     throw new Error('Malformed recovery payload');
   }
   return unpackCompact(parsed);
-}
-
-export function exportBackupJson(snapshot: RecoverySnapshot): string {
-  const validated = RecoverySnapshotSchema.parse(snapshot);
-  return JSON.stringify(validated, null, 2);
-}
-
-export function importBackupJson(json: string): RecoverySnapshot {
-  const parsed = JSON.parse(json) as unknown;
-  return RecoverySnapshotSchema.parse(parsed);
 }
 
 function writeMirror(snapshot: RecoverySnapshot): void {
@@ -262,7 +249,7 @@ function readMirror(): RecoverySnapshot | null {
   }
 }
 
-async function syncMirrorFromDb(db: GreffDB): Promise<void> {
+async function syncMirrorFromDb(db: GvfDB): Promise<void> {
   const [prefs, words, scenes] = await Promise.all([
     db.prefs.get('singleton'),
     db.wordStates.toArray(),
@@ -273,7 +260,7 @@ async function syncMirrorFromDb(db: GreffDB): Promise<void> {
 }
 
 export async function restoreSnapshotIntoDb(
-  db: GreffDB,
+  db: GvfDB,
   snapshot: RecoverySnapshot
 ): Promise<LoadedAppState> {
   const validated = RecoverySnapshotSchema.parse(snapshot);
@@ -303,7 +290,7 @@ export async function restoreSnapshotIntoDb(
   };
 }
 
-export async function loadAppState(db: GreffDB = defaultDb): Promise<LoadedAppState> {
+export async function loadAppState(db: GvfDB = defaultDb): Promise<LoadedAppState> {
   const [existingPrefs, words, scenes] = await Promise.all([
     db.prefs.get('singleton'),
     db.wordStates.toArray(),
@@ -341,18 +328,18 @@ export async function loadAppState(db: GreffDB = defaultDb): Promise<LoadedAppSt
   };
 }
 
-export async function savePrefs(db: GreffDB, prefs: UserPrefs): Promise<void> {
+export async function savePrefs(db: GvfDB, prefs: UserPrefs): Promise<void> {
   await db.prefs.put(prefs);
   await syncMirrorFromDb(db);
 }
 
-export async function saveWordState(db: GreffDB, wordState: WordState): Promise<void> {
+export async function saveWordState(db: GvfDB, wordState: WordState): Promise<void> {
   await db.wordStates.put(wordState);
   await syncMirrorFromDb(db);
 }
 
 export async function saveWordStatesBatch(
-  db: GreffDB,
+  db: GvfDB,
   wordStates: WordState[]
 ): Promise<void> {
   if (wordStates.length === 0) return;
@@ -361,7 +348,7 @@ export async function saveWordStatesBatch(
 }
 
 export async function recordSceneCompleted(
-  db: GreffDB,
+  db: GvfDB,
   entry: SceneHistoryEntry
 ): Promise<void> {
   await db.sceneHistory.put(entry);

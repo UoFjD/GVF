@@ -26,7 +26,6 @@ import {
 import {
   defaultDb,
   encodeRecoveryCode,
-  exportBackupJson,
   loadAppState,
   recordSceneCompleted,
   requestPersistentStorage,
@@ -123,7 +122,7 @@ export function App() {
         }
       } catch (err) {
         if (!cancelled) {
-          setLoadError(err instanceof Error ? err.message : 'Failed to load GREFF');
+          setLoadError(err instanceof Error ? err.message : 'Failed to load GVF');
           setLoading(false);
         }
       }
@@ -555,18 +554,15 @@ export function App() {
     [corePacks]
   );
 
-  const snapshotBundle = useMemo(() => {
-    if (!prefs) return { recoveryCode: '', backupJson: '{}' };
+  const recoveryCode = useMemo(() => {
+    if (!prefs) return '';
     const snapshot: RecoverySnapshot = {
       v: 1,
       prefs,
       words: [...wordStates.values()],
       scenes: sceneHistory,
     };
-    return {
-      recoveryCode: encodeRecoveryCode(snapshot),
-      backupJson: exportBackupJson(snapshot),
-    };
+    return encodeRecoveryCode(snapshot);
   }, [prefs, sceneHistory, wordStates]);
 
   const encounteredCount = useMemo(() => {
@@ -684,8 +680,7 @@ export function App() {
         wordStates={wordStates}
         coldProofs={corePacks.extras.coldProofs}
         xRayPassages={corePacks.extras.xRayPassages}
-        recoveryCode={snapshotBundle.recoveryCode}
-        backupJson={snapshotBundle.backupJson}
+        recoveryCode={recoveryCode}
         onColdProofPass={handleColdProofPass}
         onColdProofMiss={handleColdProofMiss}
         onJumpToScene={(sceneId) => {

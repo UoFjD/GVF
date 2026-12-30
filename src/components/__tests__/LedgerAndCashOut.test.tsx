@@ -268,7 +268,6 @@ describe('Zero-Badge LedgerDrawer', () => {
         coldProofs={SAMPLE_COLD_PROOFS}
         xRayPassages={SAMPLE_XRAYS}
         recoveryCode={recoveryCode}
-        backupJson="{}"
         onColdProofPass={onColdProofPass}
         onColdProofMiss={onColdProofMiss}
         onJumpToScene={onJumpToScene}
@@ -305,7 +304,7 @@ describe('Zero-Badge LedgerDrawer', () => {
     // Backup tab shows iOS Home Screen note & imports Recovery Code
     fireEvent.click(screen.getByRole('tab', { name: /Backup/i }));
     expect(screen.getByText(/Add to Home Screen/i)).toBeInTheDocument();
-    const textarea = screen.getByPlaceholderText(/Paste GREFF1:/i);
+    const textarea = screen.getByPlaceholderText(/Paste recovery code/i);
     fireEvent.change(textarea, { target: { value: recoveryCode } });
     fireEvent.click(screen.getByRole('button', { name: /Restore code/i }));
     await waitFor(() => {

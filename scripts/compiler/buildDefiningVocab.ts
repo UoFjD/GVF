@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 
 /**
- * Offline corpus builder for GREFF's Zero Chain-Lookup Defining Vocabulary.
+ * Offline corpus builder for GVF's Zero Chain-Lookup Defining Vocabulary.
  *
  * Combines two peer-reviewed / open-source lexical datasets:
  *   1. ECDICT (skywind3000/ECDICT): oxford, collins (1-5), bnc, frq, tag, exchange

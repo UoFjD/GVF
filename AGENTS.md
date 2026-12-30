@@ -1,10 +1,10 @@
-# GREFF — Agent Instructions
+# GVF — Agent Instructions
 
-GREFF is a **100% all-English, zero-wordlist, local-first mobile PWA** designed so maximally fragile / burned-out ("cooked") learners with TOEFL 100+ / IELTS 6.5+ reading baselines can conquer **Shorter GRE Verbal TC/SE (target slider `150`–`163`)** by reading a modernized, showrunner-cut ***The Count of Monte Cristo***.
+GVF is a **100% all-English, zero-wordlist, local-first mobile PWA** designed so maximally fragile / burned-out ("cooked") learners with TOEFL 100+ / IELTS 6.5+ reading baselines can conquer **Shorter GRE Verbal TC/SE (target slider `150`–`163`)** by reading a modernized, showrunner-cut ***The Count of Monte Cristo***.
 
 Before making architectural or product decisions, read the authoritative specs:
-- Full engineering specification: `docs/ryugi/specs/2026-12-30-greff-mvp-design.md`
-- Chinese quick-reference summary: `docs/ryugi/specs/2026-12-30-greff-mvp-design.tldr.md`
+- Full engineering specification: `docs/ryugi/specs/2026-12-30-gvf-mvp-design.md`
+- Chinese quick-reference summary: `docs/ryugi/specs/2026-12-30-gvf-mvp-design.tldr.md`
 
 ---
 

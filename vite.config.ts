@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'packs/**/*.json'],
       manifest: {
-        name: 'GREFF',
-        short_name: 'GREFF',
+        name: 'GVF',
+        short_name: 'GVF',
         description:
           'Read The Count of Monte Cristo while building GRE Verbal precision.',
         theme_color: '#1b1d21',

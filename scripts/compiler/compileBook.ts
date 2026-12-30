@@ -893,7 +893,7 @@ async function compileActs(opts: CliOptions): Promise<void> {
   const targetActs: ActSourceSpec[] = fullPlan.slice(0, opts.maxActs);
 
   console.log(
-    `GREFF Compiler starting: ${targetActs.length} act(s) (--max-acts ${opts.maxActs}), literary=${opts.literaryModel}, judge=${opts.judgeModel}, dryRun=${opts.dryRun}`
+    `GVF Compiler starting: ${targetActs.length} act(s) (--max-acts ${opts.maxActs}), literary=${opts.literaryModel}, judge=${opts.judgeModel}, dryRun=${opts.dryRun}`
   );
 
   const ai = opts.dryRun ? null : getGenAiClient();

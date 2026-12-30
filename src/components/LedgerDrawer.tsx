@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Check,
   Copy,
-  Download,
   Monitor,
   Moon,
   ShieldCheck,
@@ -22,7 +21,7 @@ import type {
 } from '../domain/schema';
 import { clampTargetScore } from '../domain/triage';
 import { isColdProofEligible } from '../engine/fsrsEngine';
-import { decodeRecoveryCode, importBackupJson } from '../engine/storage';
+import { decodeRecoveryCode } from '../engine/storage';
 import { PronunciationGuide } from './PronunciationGuide';
 import { SemanticConstellationMap } from './SemanticConstellationMap';
 import { TubeSlider } from './TubeSlider';
@@ -42,7 +41,6 @@ export interface LedgerDrawerProps {
   coldProofs: ColdProofItem[];
   xRayPassages: XRayPassage[];
   recoveryCode: string;
-  backupJson: string;
   onColdProofPass: (wordId: string) => void;
   onColdProofMiss?: (wordId: string) => void;
   onJumpToScene: (sceneId: string) => void;
@@ -64,7 +62,6 @@ export function LedgerDrawer({
   coldProofs,
   xRayPassages,
   recoveryCode,
-  backupJson,
   onColdProofPass,
   onColdProofMiss,
   onJumpToScene,
@@ -166,26 +163,13 @@ export function LedgerDrawer({
 
   const handleRestoreCode = async () => {
     try {
-      const trimmed = pasteInput.trim();
-      const snapshot = trimmed.startsWith('{')
-        ? importBackupJson(trimmed)
-        : decodeRecoveryCode(trimmed);
+      const snapshot = decodeRecoveryCode(pasteInput);
       await onImportSnapshot(snapshot);
       setImportStatus('Restored.');
       setPasteInput('');
     } catch {
-      setImportStatus('Could not read that code or JSON.');
+      setImportStatus('Could not read that recovery code.');
     }
-  };
-
-  const handleDownloadJson = () => {
-    const blob = new Blob([backupJson], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'greff-backup.json';
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   const renderXRayText = (passage: XRayPassage): ReactNode[] => {
@@ -275,7 +259,7 @@ export function LedgerDrawer({
       className="sheet-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="GREFF Ledger"
+      aria-label="GVF Ledger"
       style={{
         position: 'fixed',
         inset: 0,
@@ -992,64 +976,45 @@ export function LedgerDrawer({
                   gap: '12px',
                 }}
               >
-                <div style={{ display: 'flex', gap: '8px' }}>
-                  <button
-                    type="button"
-                    className="tactile-press"
-                    onClick={() => {
-                      void handleCopyCode();
-                    }}
-                    style={{
-                      flex: 1,
-                      minHeight: '44px',
-                      padding: '10px 12px',
-                      borderRadius: '10px',
-                      background: 'var(--accent)',
-                      color: 'var(--bg-page)',
-                      fontSize: '13.5px',
-                      fontWeight: 600,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '6px',
-                    }}
-                  >
-                    {copyStatus === 'copied' ? (
-                      <Check size={15} strokeWidth={1.7} />
-                    ) : (
-                      <Copy size={15} strokeWidth={1.6} />
-                    )}
-                    <span>
-                      {copyStatus === 'copied'
-                        ? 'Copied'
-                        : copyStatus === 'failed'
-                          ? 'Clipboard unavailable'
-                          : 'Copy Recovery Code'}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="tactile-press"
-                    onClick={handleDownloadJson}
-                    style={{
-                      padding: '10px 14px',
-                      borderRadius: '10px',
-                      background: 'var(--bg-chip)',
-                      fontSize: '13px',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                    }}
-                  >
-                    <Download size={14} strokeWidth={1.6} />
-                    <span>JSON</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="tactile-press"
+                  onClick={() => {
+                    void handleCopyCode();
+                  }}
+                  style={{
+                    width: '100%',
+                    minHeight: '44px',
+                    padding: '10px 12px',
+                    borderRadius: '10px',
+                    background: 'var(--accent)',
+                    color: 'var(--bg-page)',
+                    fontSize: '13.5px',
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  {copyStatus === 'copied' ? (
+                    <Check size={15} strokeWidth={1.7} />
+                  ) : (
+                    <Copy size={15} strokeWidth={1.6} />
+                  )}
+                  <span>
+                    {copyStatus === 'copied'
+                      ? 'Copied'
+                      : copyStatus === 'failed'
+                        ? 'Clipboard unavailable'
+                        : 'Copy Recovery Code'}
+                  </span>
+                </button>
 
                 <textarea
                   value={pasteInput}
                   onChange={(e) => setPasteInput(e.target.value)}
-                  placeholder="Paste GREFF1:... recovery code or JSON"
+                  placeholder="Paste recovery code"
                   rows={3}
                   style={{
                     width: '100%',

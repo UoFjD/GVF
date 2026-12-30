@@ -1,4 +1,4 @@
-# GREFF — Zero-Wordlist GRE Verbal (TC/SE) Immersion Reader Design Spec
+# GVF — Zero-Wordlist GRE Verbal (TC/SE) Immersion Reader Design Spec
 
 - **Date:** 2026-12-30
 - **Size:** Project (Local-First Static Mobile PWA + Offline Multi-Tier Overlay Compiler)
@@ -8,7 +8,7 @@
 
 ## 1. Intent and The Why
 
-GREFF is built for a specific learner whom traditional GRE prep systematically breaks:
+GVF is built for a specific learner whom traditional GRE prep systematically breaks:
 
 1. **Solid English & Logical Foundation:** They already have **TOEFL 100+ or IELTS 6.5+** reading fluency and strong logical reasoning ("讲道理" — once vocabulary fog is lifted, TC/SE deduction is intuitive and trainable).
 2. **Maximally Fragile, Burned-Out ("Cooked") Mental State:** Their frustration tolerance and willpower for mechanical memorization are near zero. Opening a vocab list (*3000 Words*), an Anki review queue, or a raw ETS problem set full of 5 unknown options triggers instant shame, cognitive overload, and avoidance.

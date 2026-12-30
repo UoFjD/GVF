@@ -36,7 +36,7 @@ export function Onboarding({
               fontWeight: 600,
             }}
           >
-            GREFF
+            GVF
           </span>
         </div>
 
