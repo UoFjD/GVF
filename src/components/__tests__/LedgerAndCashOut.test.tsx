@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { CashOutCard } from '../CashOutCard';
 import { LedgerDrawer } from '../LedgerDrawer';
 import { CLUSTERS_32 } from '../../../scripts/compiler/lexiconSeed';
@@ -146,10 +146,68 @@ describe('Post-Act CashOutCard', () => {
       screen.getByText(/At twenty-six, Danglars was obsequious toward superiors\./i)
     ).toBeInTheDocument();
   });
+
+  it('pairs 1 TC and 1 SE item when both exist instead of dropping SE items', () => {
+    const wordStates = new Map<string, WordState>();
+    for (const wid of ['obsequious', 'belie']) {
+      wordStates.set(
+        wid,
+        recordIgnitionOutcome(createInitialWordState(wid, 'cluster-1', NOW), {
+          outcome: 'hit',
+          latencyMs: 1800,
+          assisted: false,
+          sceneId: 'act-01-s01',
+          sceneIndex: 0,
+          sentence: `Sample ${wid} line.`,
+          now: NOW,
+        }).state
+      );
+    }
+
+    const mixed: CashOutItem[] = [
+      ...SAMPLE_CASHOUTS,
+      { ...SAMPLE_CASHOUTS[0], id: 'co-2' },
+      {
+        id: 'co-se-1',
+        type: 'se',
+        actId: 'act-01',
+        wordIds: ['belie'],
+        stem: 'His calm expression ____ his growing alarm.',
+        options: [
+          { id: 'a', word: 'belied', wordId: 'belie' },
+          { id: 'b', word: 'masked' },
+          { id: 'c', word: 'confirmed' },
+          { id: 'd', word: 'echoed' },
+          { id: 'e', word: 'aided' },
+          { id: 'f', word: 'funded' },
+        ],
+        correctOptionIds: ['a', 'b'],
+        explanation: 'Both belied and masked mean contradicted the outward surface.',
+      },
+    ];
+
+    render(
+      <CashOutCard
+        nextActLabel="Act II"
+        items={mixed}
+        wordStates={wordStates}
+        onContinue={vi.fn()}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Cash out/i }));
+    // Answer item 1 (TC)
+    fireEvent.click(screen.getByRole('button', { name: 'obsequious' }));
+    fireEvent.click(screen.getByRole('button', { name: /Check/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Next blank/i }));
+
+    // Item 2 MUST be the Sentence Equivalence (Pick 2) item
+    expect(screen.getByText(/Sentence Equivalence/i)).toBeInTheDocument();
+  });
 });
 
 describe('Zero-Badge LedgerDrawer', () => {
-  it('renders 32 clusters, unlocks eligible Cold Proof, jumps from X-Ray, and restores Recovery Code', () => {
+  it('renders 32 clusters, unlocks eligible Cold Proof, jumps from X-Ray, and restores Recovery Code', async () => {
     const wordStates = new Map<string, WordState>();
     // Make obsequious eligible for Cold Proof (stability >= 5d, unassistedHits >= 2)
     let st = createInitialWordState('obsequious', 'flattery-servility', NOW);
@@ -174,8 +232,9 @@ describe('Zero-Badge LedgerDrawer', () => {
     wordStates.set('obsequious', st);
 
     const onColdProofPass = vi.fn();
+    const onColdProofMiss = vi.fn();
     const onJumpToScene = vi.fn();
-    const onImportSnapshot = vi.fn();
+    const onImportSnapshot = vi.fn(async () => {});
 
     const recoveryCode = encodeRecoveryCode({
       v: 1,
@@ -210,6 +269,7 @@ describe('Zero-Badge LedgerDrawer', () => {
         recoveryCode={recoveryCode}
         backupJson="{}"
         onColdProofPass={onColdProofPass}
+        onColdProofMiss={onColdProofMiss}
         onJumpToScene={onJumpToScene}
         onImportSnapshot={onImportSnapshot}
         onLaunchCashOut={vi.fn()}
@@ -220,10 +280,11 @@ describe('Zero-Badge LedgerDrawer', () => {
     // 32 semantic clusters rendered
     expect(screen.getAllByTestId('cluster-tile')).toHaveLength(32);
 
-    // Cold Proof tab shows unlocked obsequious proof
+    // Cold Proof tab shows unlocked obsequious proof and keeps confirmation visible after passing
     fireEvent.click(screen.getByRole('tab', { name: /Cold Proof/i }));
     fireEvent.click(screen.getByRole('button', { name: 'fawningly eager to please' }));
     expect(onColdProofPass).toHaveBeenCalledWith('obsequious');
+    expect(screen.getByText(/Cold-Proofed stamped/i)).toBeInTheDocument();
 
     // Time-Capsule GRE X-Ray tab allows tapping unlocked word back to Monte Cristo scene
     fireEvent.click(screen.getByRole('tab', { name: /X-Ray/i }));
@@ -237,10 +298,13 @@ describe('Zero-Badge LedgerDrawer', () => {
     const textarea = screen.getByPlaceholderText(/Paste GREFF1:/i);
     fireEvent.change(textarea, { target: { value: recoveryCode } });
     fireEvent.click(screen.getByRole('button', { name: /Restore code/i }));
-    expect(onImportSnapshot).toHaveBeenCalledWith(
-      expect.objectContaining({
-        prefs: expect.objectContaining({ targetScore: 161 }),
-      })
-    );
+    await waitFor(() => {
+      expect(onImportSnapshot).toHaveBeenCalledWith(
+        expect.objectContaining({
+          prefs: expect.objectContaining({ targetScore: 161 }),
+        })
+      );
+    });
+    expect(await screen.findByText(/Progress restored cleanly/i)).toBeInTheDocument();
   });
 });

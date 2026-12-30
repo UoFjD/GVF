@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2 } from 'lucide-react';
 import type { CashOutItem, WordState } from '../domain/schema';
 
@@ -9,13 +9,53 @@ export interface CashOutCardProps {
   onContinue: () => void;
 }
 
+function selectFamiliarMixedItems(
+  items: CashOutItem[],
+  wordStates: Map<string, WordState>
+): CashOutItem[] {
+  const isEncountered = (wid: string) => {
+    const st = wordStates.get(wid);
+    return (
+      st !== undefined &&
+      (st.tier === 'warm_1' || st.tier === 'warm_2' || st.tier === 'cold_proofed')
+    );
+  };
+
+  // Prefer items whose correct target word(s) have already been encountered in Monte Cristo
+  const eligible = items.filter((item) => {
+    const correctTargetWordIds = item.options
+      .filter((o) => item.correctOptionIds.includes(o.id) && o.wordId)
+      .map((o) => o.wordId!);
+    const checkIds =
+      correctTargetWordIds.length > 0 ? correctTargetWordIds : item.wordIds;
+    return checkIds.some((wid) => isEncountered(wid));
+  });
+
+  const pool = eligible.length > 0 ? eligible : items;
+  const tcItems = pool.filter((i) => i.type === 'tc');
+  const seItems = pool.filter((i) => i.type === 'se');
+
+  const chosen: CashOutItem[] = [];
+  if (tcItems.length > 0) chosen.push(tcItems[0]);
+  if (seItems.length > 0) chosen.push(seItems[0]);
+
+  for (const item of pool) {
+    if (chosen.length >= 2) break;
+    if (!chosen.includes(item)) chosen.push(item);
+  }
+  return chosen;
+}
+
 export function CashOutCard({
   nextActLabel,
   items,
   wordStates,
   onContinue,
 }: CashOutCardProps) {
-  const sessionItems = items.slice(0, 2);
+  const sessionItems = useMemo(
+    () => selectFamiliarMixedItems(items, wordStates),
+    [items, wordStates]
+  );
   const [started, setStarted] = useState(false);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -34,18 +74,16 @@ export function CashOutCard({
         <section
           style={{
             background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
             borderRadius: '16px',
-            padding: '24px 20px',
+            padding: '26px 22px',
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
-            boxShadow: 'var(--shadow-card)',
           }}
         >
           <span
             style={{
-              fontSize: '12px',
+              fontSize: '11.5px',
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
               color: 'var(--accent)',
@@ -60,11 +98,11 @@ export function CashOutCard({
               fontFamily: 'var(--font-serif)',
               fontSize: '23px',
               fontWeight: 500,
-              lineHeight: 1.3,
+              lineHeight: 1.32,
               color: 'var(--text-primary)',
             }}
           >
-            Ready to test two real GRE blanks using only words you just read?
+            Test two real GRE blanks using only words you just read?
           </h2>
           <p
             style={{
@@ -77,13 +115,21 @@ export function CashOutCard({
             100% optional. Zero unseen trap words—skip straight into the story anytime.
           </p>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '6px' }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '10px',
+              marginTop: '6px',
+            }}
+          >
             <button
               type="button"
               onClick={onContinue}
               style={{
                 width: '100%',
-                padding: '14px 18px',
+                minHeight: '48px',
+                padding: '13px 18px',
                 borderRadius: '12px',
                 background: 'var(--accent)',
                 color: 'var(--bg-page)',
@@ -105,10 +151,10 @@ export function CashOutCard({
                 onClick={() => setStarted(true)}
                 style={{
                   width: '100%',
-                  padding: '13px 18px',
+                  minHeight: '46px',
+                  padding: '12px 18px',
                   borderRadius: '12px',
                   background: 'var(--bg-chip)',
-                  border: '1px solid var(--border-strong)',
                   color: 'var(--text-primary)',
                   fontSize: '14.5px',
                   fontWeight: 500,
@@ -152,7 +198,11 @@ export function CashOutCard({
     selectedIds.length === item.correctOptionIds.length &&
     item.correctOptionIds.every((id) => selectedIds.includes(id));
 
-  const flashbackSentence = item.wordIds
+  // Derive Scene Flashback from the correct answer's wordId first, then fallback
+  const targetAnswerWordIds = item.options
+    .filter((o) => item.correctOptionIds.includes(o.id) && o.wordId)
+    .map((o) => o.wordId!);
+  const flashbackSentence = [...targetAnswerWordIds, ...item.wordIds]
     .map((wid) => wordStates.get(wid)?.firstSceneSentence)
     .find((s): s is string => Boolean(s));
 
@@ -167,7 +217,7 @@ export function CashOutCard({
   };
 
   return (
-    <main className="app-shell" style={{ padding: '28px 20px 36px', gap: '18px' }}>
+    <main className="app-shell" style={{ padding: '28px 22px 36px', gap: '18px' }}>
       <div
         style={{
           display: 'flex',
@@ -177,22 +227,31 @@ export function CashOutCard({
           color: 'var(--text-muted)',
         }}
       >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>
+            {item.type === 'se' ? 'Sentence Equivalence' : 'Text Completion'}
+          </span>
+          <span
+            style={{
+              padding: '2px 7px',
+              borderRadius: '6px',
+              background: 'var(--bg-surface)',
+              fontSize: '11.5px',
+            }}
+          >
+            {item.type === 'se' ? 'Pick 2' : 'Pick 1'}
+          </span>
+        </div>
         <span>
-          {item.type === 'se'
-            ? 'Sentence Equivalence · Pick 2'
-            : 'Text Completion · Pick 1'}
-        </span>
-        <span>
-          {currentIdx + 1} / {sessionItems.length}
+          {currentIdx + 1} of {sessionItems.length}
         </span>
       </div>
 
       <section
         style={{
           background: 'var(--bg-surface)',
-          border: '1px solid var(--border-subtle)',
           borderRadius: '14px',
-          padding: '18px',
+          padding: '20px',
           display: 'flex',
           flexDirection: 'column',
           gap: '16px',
@@ -202,8 +261,8 @@ export function CashOutCard({
           style={{
             margin: 0,
             fontFamily: 'var(--font-serif)',
-            fontSize: '17.5px',
-            lineHeight: 1.65,
+            fontSize: '18px',
+            lineHeight: 1.68,
             color: 'var(--text-primary)',
           }}
         >
@@ -220,7 +279,7 @@ export function CashOutCard({
           {item.options.map((opt) => {
             const isSelected = selectedIds.includes(opt.id);
             const isCorrectOpt = item.correctOptionIds.includes(opt.id);
-            let border = isSelected ? 'var(--accent)' : 'var(--border-subtle)';
+            let border = isSelected ? 'var(--accent)' : 'transparent';
             let bg = isSelected ? 'var(--accent-soft)' : 'var(--bg-chip)';
 
             if (checked && isCorrectOpt) {
@@ -234,7 +293,8 @@ export function CashOutCard({
                 type="button"
                 onClick={() => toggleOption(opt.id)}
                 style={{
-                  padding: '11px 13px',
+                  minHeight: '44px',
+                  padding: '10px 13px',
                   borderRadius: '10px',
                   background: bg,
                   border: `1px solid ${border}`,
@@ -298,10 +358,9 @@ export function CashOutCard({
                   padding: '12px 14px',
                   borderRadius: '10px',
                   background: 'var(--bg-elevated)',
-                  border: '1px solid var(--border-subtle)',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '4px',
+                  gap: '5px',
                 }}
               >
                 <span
@@ -309,9 +368,9 @@ export function CashOutCard({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
-                    fontSize: '11.5px',
+                    fontSize: '11px',
                     fontWeight: 600,
-                    letterSpacing: '0.07em',
+                    letterSpacing: '0.08em',
                     textTransform: 'uppercase',
                     color: 'var(--accent)',
                   }}
@@ -323,8 +382,8 @@ export function CashOutCard({
                   style={{
                     margin: 0,
                     fontFamily: 'var(--font-serif)',
-                    fontSize: '14.5px',
-                    lineHeight: 1.55,
+                    fontSize: '15px',
+                    lineHeight: 1.58,
                     color: 'var(--text-secondary)',
                   }}
                 >
@@ -338,6 +397,7 @@ export function CashOutCard({
               onClick={handleNext}
               style={{
                 width: '100%',
+                minHeight: '46px',
                 padding: '12px 16px',
                 borderRadius: '10px',
                 background: 'var(--accent)',

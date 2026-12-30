@@ -285,7 +285,7 @@
     {
       "actId": "act-01",
       "actNumber": 1,
-      "title": "Act I · Marseille, 1815",
+      "title": "Act I: Marseille, 1815",
       "subtitle": "Arrival, Envy, and the Anonymous Letter",
       "file": "acts/act-01.json",
       "sceneIds": [

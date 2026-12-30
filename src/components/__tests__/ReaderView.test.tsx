@@ -91,12 +91,12 @@ function makeResolvedScene(): ResolvedScene {
     actNumber: 1,
     sceneNumber: 1,
     globalIndex: 0,
-    title: 'Scene 1 · Arrival of the Pharaon',
+    title: 'Arrival of the Pharaon',
     chapterSource: 'Chapter 1',
     wordCount: 820,
     recapBlurb: 'The Pharaon glides into Marseille harbor without her captain.',
     wellnessCue: 'Drop your shoulders and sip water.',
-    nextSceneTitle: 'Scene 2 · Father and Son',
+    nextSceneTitle: 'Father and Son',
     charactersInScene: ['danglars'],
     paragraphs: [
       {
@@ -202,7 +202,8 @@ describe('Onboarding & TopBar', () => {
     );
 
     expect(container.textContent).not.toMatch(EMOJI_REGEX);
-    fireEvent.click(screen.getByRole('button', { name: /156 · Ledger/i }));
+    expect(container.textContent).not.toContain('·');
+    fireEvent.click(screen.getByRole('button', { name: /Ledger/i }));
     expect(onOpenLedger).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: /1% mode/i }));
@@ -239,8 +240,12 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     expect(screen.getByText(/Previously/i)).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\b\d+\s*(days?|hours?)\b/i);
 
-    // Prime renders inline whisper with plain-letter stress
-    expect(screen.getByText(/in·JEN·yoo·us/)).toBeInTheDocument();
+    // Prime renders clean Kindle Word Wise interlinear ruby gloss (zero inline dots or hyphens)
+    const rt = container.querySelector('ruby rt');
+    expect(rt).toBeInTheDocument();
+    expect(rt?.textContent).toMatch(/unguardedly innocent/i);
+    expect(container.textContent).not.toContain('·');
+    expect(container.textContent).not.toContain('in-JEN-yoo-us');
 
     // Paragraph 1 is paused behind Paragraph 0's Ignition
     expect(screen.queryByText(/quiet plot below the deck/i)).not.toBeInTheDocument();
@@ -253,7 +258,11 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     expect(screen.getByTestId('breathing-slot')).toBeInTheDocument();
     expect(screen.getByText('Clean Read')).toBeInTheDocument();
     expect(screen.getByText(/Raw line:/i)).toBeInTheDocument();
-    expect(screen.getByText(/ob·SEE·kwee·us/)).toBeInTheDocument();
+    // Clean spaced typographic pronunciation (zero dots, zero hyphens)
+    const pron = screen.getByLabelText(/Pronunciation: ob see kwee us/i);
+    expect(pron).toBeInTheDocument();
+    expect(pron.textContent).not.toContain('·');
+    expect(pron.textContent).not.toContain('-');
     expect(onResolved).toHaveBeenCalledWith(
       expect.objectContaining({ wordId: 'obsequious', outcome: 'hit' })
     );
@@ -262,10 +271,10 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     fireEvent.click(screen.getByRole('button', { name: /Lucky guess/i }));
     expect(onLuckyGuess).toHaveBeenCalledWith('obsequious');
 
-    // Echo tap opens inline whisper
+    // Echo tap opens inline whisper with clean typographic pronunciation
     fireEvent.click(screen.getByRole('button', { name: 'belied' }));
     expect(onEchoPeek).toHaveBeenCalledWith('belie');
-    expect(screen.getByText(/bi·LY/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Pronunciation: bi ly/i)).toBeInTheDocument();
 
     // Zero emojis & zero audio tags
     expect(container.textContent).not.toMatch(EMOJI_REGEX);

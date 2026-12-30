@@ -12,6 +12,7 @@ import {
   applyKnowItRetire,
   applyLuckyGuessUndo,
   createInitialWordState,
+  recordColdProofMiss,
   recordColdProofPass,
   recordEchoGlidePass,
   recordEchoPeek,
@@ -77,10 +78,11 @@ export function App() {
     onDone: () => void;
   } | null>(null);
 
-  // Per-scene ephemeral tracking (for Lucky guess undo & untouched Echo glides)
+  // Per-scene ephemeral tracking
   const beforeHitMapRef = useRef<Map<string, WordState>>(new Map());
   const peekedEchoIdsRef = useRef<Set<string>>(new Set());
   const ignitedInSceneRef = useRef<Set<string>>(new Set());
+  const advancingRef = useRef(false);
   const [resolvedScene, setResolvedScene] = useState<ResolvedScene | null>(null);
   const [sceneSessionKey, setSceneSessionKey] = useState(0);
 
@@ -132,7 +134,6 @@ export function App() {
     };
   }, []);
 
-  // Resolve current ScenePack from loaded ActPack
   const currentScenePack: ScenePack | null = useMemo(() => {
     if (!currentAct || !prefs) return null;
     return (
@@ -142,7 +143,20 @@ export function App() {
     );
   }, [currentAct, prefs?.currentSceneId]);
 
-  // Compute upcoming scene candidate wordIds for Prime look-ahead
+  // Compute honest nextSceneTitle based on whether the next scene/Act is actually compiled in manifest
+  const effectiveNextSceneTitle = useMemo(() => {
+    if (!corePacks || !currentAct || !currentScenePack) return null;
+    const idx = currentAct.scenes.findIndex(
+      (s) => s.sceneId === currentScenePack.sceneId
+    );
+    const nextInAct = currentAct.scenes[idx + 1];
+    if (nextInAct) return nextInAct.title;
+    const nextActMeta = corePacks.manifest.acts.find(
+      (a) => a.actNumber === currentAct.actNumber + 1
+    );
+    return nextActMeta ? nextActMeta.title : null;
+  }, [corePacks, currentAct, currentScenePack]);
+
   const upcomingWordIds = useMemo(() => {
     const ids = new Set<string>();
     if (!currentAct || !currentScenePack) return ids;
@@ -160,13 +174,13 @@ export function App() {
     return ids;
   }, [currentAct, currentScenePack]);
 
-  // Freeze scene lattice resolution per scene entry or 1% mode toggle
-  // (Target score changes apply cleanly on the very next scene per spec §4.1)
+  // Freeze scene lattice resolution once per scene entry (never wipe refs mid-scene)
   useEffect(() => {
     if (!currentScenePack || !prefs) return;
     beforeHitMapRef.current.clear();
     peekedEchoIdsRef.current.clear();
     ignitedInSceneRef.current.clear();
+    advancingRef.current = false;
 
     const resolved = resolveSceneOverlay({
       scene: currentScenePack,
@@ -177,7 +191,7 @@ export function App() {
     });
     setResolvedScene(resolved);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentScenePack?.sceneId, prefs?.battery1Pct, sceneSessionKey]);
+  }, [currentScenePack?.sceneId, sceneSessionKey]);
 
   const updatePrefs = useCallback((patch: Partial<UserPrefs>) => {
     setPrefs((prev) => {
@@ -194,6 +208,43 @@ export function App() {
       return next;
     });
   }, []);
+
+  // Toggle 1% Mode in-place on unresolved slots without wiping ephemeral scene refs
+  const handleToggleBattery1Pct = useCallback(() => {
+    if (!prefs) return;
+    const nextBattery = !prefs.battery1Pct;
+    updatePrefs({ battery1Pct: nextBattery });
+
+    if (nextBattery) {
+      setResolvedScene((prev) => {
+        if (!prev) return prev;
+        const mapSlot = (rs: ResolvedScene['allSlots'][number]) => {
+          if (
+            (rs.mode === 'ignition_warm1' || rs.mode === 'ignition_warm2') &&
+            !ignitedInSceneRef.current.has(rs.slot.wordId)
+          ) {
+            return { ...rs, mode: 'prime' as const };
+          }
+          return rs;
+        };
+        const paragraphs = prev.paragraphs.map((rp) => ({
+          ...rp,
+          slots: rp.slots.map(mapSlot),
+        }));
+        const allSlots = paragraphs.flatMap((p) => p.slots);
+        return {
+          ...prev,
+          paragraphs,
+          allSlots,
+          ignitionSlots: allSlots.filter(
+            (s) => s.mode === 'ignition_warm1' || s.mode === 'ignition_warm2'
+          ),
+          primeSlots: allSlots.filter((s) => s.mode === 'prime'),
+          echoSlots: allSlots.filter((s) => s.mode === 'echo'),
+        };
+      });
+    }
+  }, [prefs, updatePrefs]);
 
   const handleEnterMarseille = useCallback(() => {
     updatePrefs({ onboarded: true });
@@ -294,17 +345,26 @@ export function App() {
     });
   }, []);
 
-  const handleBookmarkParagraph = useCallback(
-    (paragraphIdx: number) => {
-      setPrefs((prev) => {
-        if (!prev || prev.bookmarkParagraphIdx === paragraphIdx) return prev;
-        const next = { ...prev, bookmarkParagraphIdx: paragraphIdx };
-        void savePrefs(defaultDb, next);
-        return next;
-      });
-    },
-    []
-  );
+  const handleColdProofMiss = useCallback((wordId: string) => {
+    setWordStates((prev) => {
+      const existing = prev.get(wordId);
+      if (!existing) return prev;
+      const missed = recordColdProofMiss(existing);
+      const next = new Map(prev);
+      next.set(wordId, missed);
+      void saveWordState(defaultDb, missed);
+      return next;
+    });
+  }, []);
+
+  const handleBookmarkParagraph = useCallback((paragraphIdx: number) => {
+    setPrefs((prev) => {
+      if (!prev || prev.bookmarkParagraphIdx === paragraphIdx) return prev;
+      const next = { ...prev, bookmarkParagraphIdx: paragraphIdx };
+      void savePrefs(defaultDb, next);
+      return next;
+    });
+  }, []);
 
   const jumpToScene = useCallback(
     async (sceneId: string) => {
@@ -327,104 +387,113 @@ export function App() {
   );
 
   const handleAdvanceScene = useCallback(async () => {
-    if (!corePacks || !currentAct || !currentScenePack || !resolvedScene || !prefs) {
+    if (
+      advancingRef.current ||
+      !corePacks ||
+      !currentAct ||
+      !currentScenePack ||
+      !resolvedScene ||
+      !prefs
+    ) {
       return;
     }
+    advancingRef.current = true;
 
-    // 1. Commit capped silent Echo glides & Prime markings for completed scene
-    const batchUpdates: WordState[] = [];
-    const nextWords = new Map(wordStates);
-    const echoedWordIds: string[] = [];
+    try {
+      const batchUpdates: WordState[] = [];
+      const nextWords = new Map(wordStates);
+      const echoedWordIds: string[] = [];
 
-    for (const rs of resolvedScene.echoSlots) {
-      if (peekedEchoIdsRef.current.has(rs.slot.wordId)) continue;
-      const existing = nextWords.get(rs.slot.wordId);
-      if (!existing) continue;
-      const bumped = recordEchoGlidePass(existing);
-      nextWords.set(rs.slot.wordId, bumped);
-      batchUpdates.push(bumped);
-      echoedWordIds.push(rs.slot.wordId);
-    }
-
-    for (const rs of resolvedScene.primeSlots) {
-      const existing = nextWords.get(rs.slot.wordId);
-      if (!existing) {
-        const primed: WordState = {
-          ...createInitialWordState(rs.slot.wordId, rs.slot.clusterId),
-          tier: 'primed',
-        };
-        nextWords.set(rs.slot.wordId, primed);
-        batchUpdates.push(primed);
+      for (const rs of resolvedScene.echoSlots) {
+        if (peekedEchoIdsRef.current.has(rs.slot.wordId)) continue;
+        const existing = nextWords.get(rs.slot.wordId);
+        if (!existing) continue;
+        const bumped = recordEchoGlidePass(existing);
+        nextWords.set(rs.slot.wordId, bumped);
+        batchUpdates.push(bumped);
+        echoedWordIds.push(rs.slot.wordId);
       }
-    }
 
-    setWordStates(nextWords);
-    await saveWordStatesBatch(defaultDb, batchUpdates);
+      for (const rs of resolvedScene.primeSlots) {
+        const existing = nextWords.get(rs.slot.wordId);
+        if (!existing) {
+          const primed: WordState = {
+            ...createInitialWordState(rs.slot.wordId, rs.slot.clusterId),
+            tier: 'primed',
+          };
+          nextWords.set(rs.slot.wordId, primed);
+          batchUpdates.push(primed);
+        }
+      }
 
-    const historyEntry: SceneHistoryEntry = {
-      sceneId: currentScenePack.sceneId,
-      actId: currentScenePack.actId,
-      globalIndex: currentScenePack.globalIndex,
-      completedAt: Date.now(),
-      ignitedWordIds: [...ignitedInSceneRef.current],
-      echoedWordIds: [...new Set(echoedWordIds)],
-    };
-    await recordSceneCompleted(defaultDb, historyEntry);
-    setSceneHistory((prev) => [
-      ...prev.filter((h) => h.sceneId !== historyEntry.sceneId),
-      historyEntry,
-    ]);
+      setWordStates(nextWords);
+      await saveWordStatesBatch(defaultDb, batchUpdates);
 
-    // 2. Locate next scene in current Act or next Act
-    const currentIdx = currentAct.scenes.findIndex(
-      (s) => s.sceneId === currentScenePack.sceneId
-    );
-    const nextInAct = currentAct.scenes[currentIdx + 1];
+      const historyEntry: SceneHistoryEntry = {
+        sceneId: currentScenePack.sceneId,
+        actId: currentScenePack.actId,
+        globalIndex: currentScenePack.globalIndex,
+        completedAt: Date.now(),
+        ignitedWordIds: [...ignitedInSceneRef.current],
+        echoedWordIds: [...new Set(echoedWordIds)],
+      };
+      await recordSceneCompleted(defaultDb, historyEntry);
+      setSceneHistory((prev) => [
+        ...prev.filter((h) => h.sceneId !== historyEntry.sceneId),
+        historyEntry,
+      ]);
 
-    if (nextInAct) {
-      updatePrefs({
-        currentSceneId: nextInAct.sceneId,
-        bookmarkParagraphIdx: 0,
-      });
-      setShowRecapBanner(false);
-      window.scrollTo?.(0, 0);
-      return;
-    }
+      const currentIdx = currentAct.scenes.findIndex(
+        (s) => s.sceneId === currentScenePack.sceneId
+      );
+      const nextInAct = currentAct.scenes[currentIdx + 1];
 
-    // Crossing an Act boundary -> check if next Act exists or offer Post-Act Cash-Out
-    const nextActMeta = corePacks.manifest.acts.find(
-      (a) => a.actNumber === currentAct.actNumber + 1
-    );
-    const encounteredCount = [...nextWords.values()].filter(
-      (w) => w.tier === 'warm_1' || w.tier === 'warm_2' || w.tier === 'cold_proofed'
-    ).length;
-
-    const proceedToNextAct = async () => {
-      setCashOutPending(null);
-      if (nextActMeta) {
-        const nextAct = await loadActPack(corePacks.manifest, nextActMeta.actNumber);
-        setCurrentAct(nextAct);
+      if (nextInAct) {
         updatePrefs({
-          currentActNumber: nextAct.actNumber,
-          currentSceneId: nextAct.scenes[0].sceneId,
+          currentSceneId: nextInAct.sceneId,
           bookmarkParagraphIdx: 0,
+        });
+        setShowRecapBanner(false);
+        window.scrollTo?.(0, 0);
+        return;
+      }
+
+      const nextActMeta = corePacks.manifest.acts.find(
+        (a) => a.actNumber === currentAct.actNumber + 1
+      );
+      const encounteredCount = [...nextWords.values()].filter(
+        (w) => w.tier === 'warm_1' || w.tier === 'warm_2' || w.tier === 'cold_proofed'
+      ).length;
+
+      const proceedToNextAct = async () => {
+        setCashOutPending(null);
+        if (nextActMeta) {
+          const nextAct = await loadActPack(corePacks.manifest, nextActMeta.actNumber);
+          setCurrentAct(nextAct);
+          updatePrefs({
+            currentActNumber: nextAct.actNumber,
+            currentSceneId: nextAct.scenes[0].sceneId,
+            bookmarkParagraphIdx: 0,
+          });
+          window.scrollTo?.(0, 0);
+        } else {
+          setLedgerOpen(true);
+        }
+      };
+
+      if (encounteredCount >= 12 && corePacks.extras.cashOuts.length > 0) {
+        setCashOutPending({
+          nextActLabel: nextActMeta ? nextActMeta.title : 'Ledger',
+          onDone: () => {
+            void proceedToNextAct();
+          },
         });
         window.scrollTo?.(0, 0);
       } else {
-        setLedgerOpen(true);
+        await proceedToNextAct();
       }
-    };
-
-    if (encounteredCount >= 12 && corePacks.extras.cashOuts.length > 0) {
-      setCashOutPending({
-        nextActLabel: nextActMeta ? nextActMeta.title : 'Ledger',
-        onDone: () => {
-          void proceedToNextAct();
-        },
-      });
-      window.scrollTo?.(0, 0);
-    } else {
-      await proceedToNextAct();
+    } finally {
+      advancingRef.current = false;
     }
   }, [
     corePacks,
@@ -479,6 +548,12 @@ export function App() {
     return n;
   }, [wordStates]);
 
+  const sceneProgressPct = useMemo(() => {
+    if (!currentScenePack || !prefs) return 0;
+    const total = Math.max(1, currentScenePack.paragraphs.length - 1);
+    return Math.round((prefs.bookmarkParagraphIdx / total) * 100);
+  }, [currentScenePack, prefs]);
+
   if (loading || !prefs || !corePacks) {
     return (
       <main
@@ -518,14 +593,13 @@ export function App() {
       <TopBar
         targetScore={prefs.targetScore}
         sceneLabel={
-          currentScenePack
-            ? `Act ${currentScenePack.actNumber} · Scene ${currentScenePack.sceneNumber}`
-            : 'Marseille'
+          currentScenePack ? `Scene ${currentScenePack.sceneNumber}` : 'Marseille'
         }
+        progressPct={sceneProgressPct}
         battery1Pct={prefs.battery1Pct}
         theme={prefs.theme}
         onOpenLedger={() => setLedgerOpen(true)}
-        onToggleBattery1Pct={() => updatePrefs({ battery1Pct: !prefs.battery1Pct })}
+        onToggleBattery1Pct={handleToggleBattery1Pct}
         onCycleTheme={handleCycleTheme}
       />
 
@@ -544,7 +618,7 @@ export function App() {
           breathingSlot={
             <BreathingLanding
               wellnessCue={resolvedScene.scene.wellnessCue}
-              nextSceneTitle={resolvedScene.scene.nextSceneTitle}
+              nextSceneTitle={effectiveNextSceneTitle}
               onAdvance={() => {
                 void handleAdvanceScene();
               }}
@@ -569,12 +643,11 @@ export function App() {
         recoveryCode={snapshotBundle.recoveryCode}
         backupJson={snapshotBundle.backupJson}
         onColdProofPass={handleColdProofPass}
+        onColdProofMiss={handleColdProofMiss}
         onJumpToScene={(sceneId) => {
           void jumpToScene(sceneId);
         }}
-        onImportSnapshot={(snap) => {
-          void handleImportSnapshot(snap);
-        }}
+        onImportSnapshot={handleImportSnapshot}
         onLaunchCashOut={() => {
           setCashOutPending({
             nextActLabel: 'Reading',

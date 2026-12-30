@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, Check, HelpCircle, RotateCcw } from 'lucide-react';
 import type { CandidateSlot } from '../domain/schema';
+import { PronunciationGuide } from './PronunciationGuide';
 
 export interface IgnitionResolutionPayload {
   slotId: string;
@@ -87,35 +88,35 @@ export function IgnitionCard({
     });
   };
 
-  const isWarm2 = mode === 'ignition_warm2' && slot.warm2Pills && slot.warm2Pills.length === 3;
+  const isWarm2 =
+    mode === 'ignition_warm2' && slot.warm2Pills && slot.warm2Pills.length === 3;
 
   return (
     <aside
       aria-label={`Subtext check for ${slot.lemma}`}
       style={{
-        margin: '10px 0 22px',
-        padding: '15px 16px',
+        margin: '8px 0 26px',
+        padding: '18px 18px 16px',
         borderRadius: '14px',
         background: 'var(--bg-surface)',
-        border: '1px solid var(--border-subtle)',
-        boxShadow: 'var(--shadow-card)',
+        borderLeft: '2.5px solid var(--accent)',
         fontFamily: 'var(--font-sans)',
       }}
     >
       {!resolution ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div
             style={{
               display: 'flex',
               alignItems: 'flex-start',
               justifyContent: 'space-between',
-              gap: '10px',
+              gap: '12px',
             }}
           >
             <p
               style={{
                 margin: 0,
-                fontSize: '14px',
+                fontSize: '14.5px',
                 fontWeight: 500,
                 color: 'var(--text-primary)',
                 lineHeight: 1.45,
@@ -135,14 +136,12 @@ export function IgnitionCard({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
-                padding: '4px 8px',
-                borderRadius: '999px',
-                border: '1px solid var(--border-subtle)',
-                fontSize: '12px',
+                padding: '4px 6px',
+                fontSize: '12.5px',
                 color: 'var(--text-muted)',
               }}
             >
-              <HelpCircle size={13} strokeWidth={1.6} />
+              <HelpCircle size={14} strokeWidth={1.6} />
               <span>Hint</span>
             </button>
           </div>
@@ -151,12 +150,12 @@ export function IgnitionCard({
             <p
               style={{
                 margin: 0,
-                padding: '8px 10px',
-                borderRadius: '8px',
+                padding: '10px 12px',
+                borderRadius: '10px',
                 background: 'var(--accent-cool-soft)',
                 color: 'var(--text-secondary)',
-                fontSize: '13px',
-                lineHeight: 1.45,
+                fontSize: '13.5px',
+                lineHeight: 1.5,
               }}
             >
               {slot.whisperNudge}
@@ -174,11 +173,12 @@ export function IgnitionCard({
                   }
                   style={{
                     flex: '1 1 auto',
+                    minHeight: '44px',
                     padding: '10px 14px',
                     borderRadius: '10px',
                     background: 'var(--bg-chip)',
-                    border: '1px solid var(--border-strong)',
-                    fontSize: '14.5px',
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: '16px',
                     fontWeight: 500,
                     color: 'var(--text-primary)',
                     textAlign: 'center',
@@ -197,12 +197,12 @@ export function IgnitionCard({
                   onClick={() => handleWarm1Chip(chip.id, chip.text, chip.isCorrect)}
                   style={{
                     width: '100%',
-                    padding: '11px 13px',
+                    minHeight: '44px',
+                    padding: '11px 14px',
                     borderRadius: '10px',
                     background: 'var(--bg-chip)',
-                    border: '1px solid var(--border-subtle)',
-                    fontSize: '14px',
-                    lineHeight: 1.35,
+                    fontSize: '14.5px',
+                    lineHeight: 1.38,
                     color: 'var(--text-primary)',
                     textAlign: 'left',
                   }}
@@ -221,7 +221,7 @@ export function IgnitionCard({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '5px',
-                padding: '5px 4px',
+                padding: '6px 4px',
                 fontSize: '13px',
                 color: 'var(--text-muted)',
               }}
@@ -232,23 +232,37 @@ export function IgnitionCard({
           </div>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '11px' }}>
           <div
             style={{
               display: 'flex',
-              alignItems: 'center',
+              alignItems: 'baseline',
               justifyContent: 'space-between',
-              gap: '8px',
+              gap: '12px',
+              flexWrap: 'wrap',
             }}
           >
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' }}>
+              <span
+                style={{
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: '18px',
+                  fontWeight: 600,
+                  color: 'var(--text-primary)',
+                }}
+              >
+                {slot.escalatedPhrase}
+              </span>
+              <PronunciationGuide guide={slot.stressGuide} />
+            </div>
+
             <span
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '6px',
                 padding: '3px 9px',
                 borderRadius: '999px',
-                fontSize: '12px',
+                fontSize: '11.5px',
                 fontWeight: 600,
                 background:
                   resolution.outcome === 'hit' && !undoneLucky
@@ -262,15 +276,6 @@ export function IgnitionCard({
             >
               {resolution.outcome === 'hit' && !undoneLucky ? 'Clean Read' : 'Mask Off'}
             </span>
-            <span
-              style={{
-                fontSize: '13px',
-                fontFamily: 'var(--font-mono)',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              {slot.escalatedPhrase} · {slot.stressGuide}
-            </span>
           </div>
 
           <p
@@ -281,16 +286,16 @@ export function IgnitionCard({
               lineHeight: 1.5,
             }}
           >
-            <strong style={{ color: 'var(--text-primary)' }}>Raw line:</strong> &ldquo;
-            {slot.rawPhrase}&rdquo;
+            <span style={{ color: 'var(--text-muted)' }}>Raw line: </span>
+            <em style={{ color: 'var(--text-primary)' }}>&ldquo;{slot.rawPhrase}&rdquo;</em>
           </p>
 
           <p
             style={{
               margin: 0,
-              fontSize: '13.5px',
+              fontSize: '14px',
               color: 'var(--text-primary)',
-              lineHeight: 1.5,
+              lineHeight: 1.55,
             }}
           >
             {resolution.outcome === 'hit' && !undoneLucky
@@ -305,7 +310,7 @@ export function IgnitionCard({
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '16px',
                 paddingTop: '4px',
               }}
             >
@@ -320,13 +325,10 @@ export function IgnitionCard({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
-                  padding: '6px 10px',
-                  borderRadius: '999px',
-                  border: '1px solid var(--border-subtle)',
+                  padding: '4px 0',
                   fontSize: '12.5px',
-                  color: undoneLucky ? 'var(--accent-ink)' : 'var(--text-secondary)',
-                  background: undoneLucky ? 'var(--accent-soft)' : 'transparent',
-                  opacity: knownRetired ? 0.45 : 1,
+                  color: undoneLucky ? 'var(--accent-ink)' : 'var(--text-muted)',
+                  opacity: knownRetired ? 0.4 : 1,
                 }}
               >
                 <RotateCcw size={13} strokeWidth={1.6} />
@@ -344,13 +346,10 @@ export function IgnitionCard({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
-                  padding: '6px 10px',
-                  borderRadius: '999px',
-                  border: '1px solid var(--border-subtle)',
+                  padding: '4px 0',
                   fontSize: '12.5px',
-                  color: knownRetired ? 'var(--success-ink)' : 'var(--text-secondary)',
-                  background: knownRetired ? 'var(--success-soft)' : 'transparent',
-                  opacity: undoneLucky ? 0.45 : 1,
+                  color: knownRetired ? 'var(--success-ink)' : 'var(--text-muted)',
+                  opacity: undoneLucky ? 0.4 : 1,
                 }}
               >
                 <Check size={13} strokeWidth={1.7} />

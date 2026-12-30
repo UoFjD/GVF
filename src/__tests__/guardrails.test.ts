@@ -35,6 +35,14 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
     for (const filePath of srcFiles) {
       const content = readFileSync(filePath, 'utf-8');
       expect(content, `Emoji found in ${filePath}`).not.toMatch(EMOJI_REGEX);
+      if (filePath.includes('/components/') || filePath.endsWith('/App.tsx')) {
+        // Strip syllable-split regex literal before asserting zero middle-dot UI separators
+        const withoutSplitRegex = content.replace(/\/\[·-\]\+\//g, '');
+        expect(
+          withoutSplitRegex,
+          `Middle-dot separator found in UI file ${filePath}`
+        ).not.toContain('·');
+      }
       for (const pattern of FORBIDDEN_AUDIO_PATTERNS) {
         expect(content, `Audio pattern ${pattern} found in ${filePath}`).not.toMatch(
           pattern

@@ -192,22 +192,18 @@ export function applyKnowItRetire(prev: WordState, now = Date.now()): WordState 
 
 export function recordEchoGlidePass(prev: WordState, now = Date.now()): WordState {
   const echoCount = prev.echoCount + 1;
-  if (prev.coldProofed) {
+  if (prev.coldProofed || prev.needsRefresher) {
     return { ...prev, echoCount };
   }
 
-  // Gentle micro-fluency bump strictly capped at ECHO_MAX_STABILITY_DAYS (4.5d)
-  // so silent Echo passes alone can NEVER graduate a word to Cold-Proofed.
+  // Gentle micro-fluency bump strictly capped at ECHO_MAX_STABILITY_DAYS (4.5d).
+  // Crucially, NEVER push `card.due` forward past FSRS's scheduled due timestamp,
+  // so silent Echo glides can never starve scheduled warm_2 / Cold-Proof checks.
   const currentStability = prev.card.stability;
   const bumpedStability =
     currentStability >= ECHO_MAX_STABILITY_DAYS
       ? currentStability
       : Math.min(ECHO_MAX_STABILITY_DAYS, Number((currentStability + 0.35).toFixed(4)));
-
-  const cappedDue = Math.max(
-    prev.card.due,
-    now + Math.round(bumpedStability * 86_400_000)
-  );
 
   return {
     ...prev,
@@ -215,9 +211,15 @@ export function recordEchoGlidePass(prev: WordState, now = Date.now()): WordStat
     card: {
       ...prev.card,
       stability: bumpedStability,
-      due: cappedDue,
       last_review: now,
     },
+  };
+}
+
+export function recordColdProofMiss(prev: WordState): WordState {
+  return {
+    ...prev,
+    needsRefresher: true,
   };
 }
 

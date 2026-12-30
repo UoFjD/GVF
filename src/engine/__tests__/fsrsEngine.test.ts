@@ -136,6 +136,37 @@ describe('FSRS Anti-False-Pass Engine', () => {
     expect(isColdProofEligible(state)).toBe(false);
   });
 
+  it('never pushes card.due forward on silent Echo glides and skips refresher words', () => {
+    const initial = createInitialWordState('belie', 'contradiction-masking', NOW);
+    const hit = recordIgnitionOutcome(initial, {
+      outcome: 'hit',
+      latencyMs: 1800,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'His calm voice belied his panic.',
+      now: NOW,
+    }).state;
+    const originalDue = hit.card.due;
+
+    // Gliding past Echo 10 minutes later must NOT push due days into the future
+    const afterEcho = recordEchoGlidePass(hit, NOW + 600_000);
+    expect(afterEcho.card.due).toBe(originalDue);
+
+    // Failed/peeled word with needsRefresher=true must NOT gain stability from Echo glides
+    const peeled = recordIgnitionOutcome(initial, {
+      outcome: 'peel',
+      latencyMs: 1200,
+      assisted: false,
+      sceneId: 'act-01-s01',
+      sceneIndex: 0,
+      sentence: 'His calm voice belied his panic.',
+      now: NOW,
+    }).state;
+    const afterFailedEcho = recordEchoGlidePass(peeled, NOW + 600_000);
+    expect(afterFailedEcho.card.stability).toBe(peeled.card.stability);
+  });
+
   it('flags Echo peeks for refresher without shaming or deleting history', () => {
     const base = createInitialWordState('taciturn', 'speech-reticence', NOW);
     const peeked = recordEchoPeek(base);

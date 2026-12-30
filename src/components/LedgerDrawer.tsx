@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   ArrowRight,
   Check,
@@ -29,6 +29,7 @@ import {
 } from '../domain/triage';
 import { isColdProofEligible } from '../engine/fsrsEngine';
 import { decodeRecoveryCode, importBackupJson } from '../engine/storage';
+import { PronunciationGuide } from './PronunciationGuide';
 
 type LedgerTab = 'territory' | 'cold' | 'xray' | 'backup';
 
@@ -47,8 +48,9 @@ export interface LedgerDrawerProps {
   recoveryCode: string;
   backupJson: string;
   onColdProofPass: (wordId: string) => void;
+  onColdProofMiss?: (wordId: string) => void;
   onJumpToScene: (sceneId: string) => void;
-  onImportSnapshot: (snapshot: RecoverySnapshot) => void;
+  onImportSnapshot: (snapshot: RecoverySnapshot) => Promise<void> | void;
   onLaunchCashOut: () => void;
   canLaunchCashOut: boolean;
 }
@@ -68,6 +70,7 @@ export function LedgerDrawer({
   recoveryCode,
   backupJson,
   onColdProofPass,
+  onColdProofMiss,
   onJumpToScene,
   onImportSnapshot,
   onLaunchCashOut,
@@ -82,9 +85,18 @@ export function LedgerDrawer({
     firstSceneSentence: string | null;
   } | null>(null);
   const [coldFeedback, setColdFeedback] = useState<Record<string, 'hit' | 'miss'>>({});
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [pasteInput, setPasteInput] = useState('');
   const [importStatus, setImportStatus] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
   const triage = getShorterGreTriage(targetScore);
   const poolCutoff = getPoolSize(targetScore);
@@ -119,34 +131,38 @@ export function LedgerDrawer({
     return { clusterStats: stats, totalWarm: warm, totalColdProofed: cold };
   }, [clusters, lexicon, poolCutoff, wordStates]);
 
+  // Keep cards that were answered in this drawer session visible so feedback is never lost
   const unlockedColdProofs = useMemo(() => {
     return coldProofs.filter((cp) => {
+      if (coldFeedback[cp.id]) return true;
       const st = wordStates.get(cp.wordId);
       return st ? isColdProofEligible(st) : false;
     });
-  }, [coldProofs, wordStates]);
+  }, [coldProofs, wordStates, coldFeedback]);
 
   if (!open) return null;
 
   const handleCopyCode = async () => {
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(recoveryCode);
+      if (!navigator.clipboard?.writeText) {
+        setCopyStatus('failed');
+        return;
       }
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(recoveryCode);
+      setCopyStatus('copied');
+      setTimeout(() => setCopyStatus('idle'), 2000);
     } catch {
-      setCopied(false);
+      setCopyStatus('failed');
     }
   };
 
-  const handleRestoreCode = () => {
+  const handleRestoreCode = async () => {
     try {
       const trimmed = pasteInput.trim();
       const snapshot = trimmed.startsWith('{')
         ? importBackupJson(trimmed)
         : decodeRecoveryCode(trimmed);
-      onImportSnapshot(snapshot);
+      await onImportSnapshot(snapshot);
       setImportStatus('Progress restored cleanly.');
       setPasteInput('');
     } catch {
@@ -239,7 +255,7 @@ export function LedgerDrawer({
         position: 'fixed',
         inset: 0,
         zIndex: 40,
-        background: 'rgba(15, 16, 18, 0.55)',
+        background: 'rgba(15, 14, 12, 0.56)',
         display: 'flex',
         justifyContent: 'center',
       }}
@@ -259,30 +275,31 @@ export function LedgerDrawer({
       >
         <header
           style={{
-            padding: '14px 18px',
-            borderBottom: '1px solid var(--border-subtle)',
+            padding: '16px 20px 12px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
           }}
         >
-          <div>
-            <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>
-              Ledger · V{triage.score}
-            </h2>
-            <p style={{ margin: '2px 0 0', fontSize: '12.5px', color: 'var(--text-muted)' }}>
-              {totalWarm} encountered · {totalColdProofed} cold-proofed
-            </p>
-          </div>
+          <h2
+            style={{
+              margin: 0,
+              fontFamily: 'var(--font-serif)',
+              fontSize: '22px',
+              fontWeight: 500,
+            }}
+          >
+            Ledger
+          </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close Ledger"
             style={{
-              width: '32px',
-              height: '32px',
-              borderRadius: '999px',
-              border: '1px solid var(--border-subtle)',
+              width: '34px',
+              height: '34px',
+              borderRadius: '10px',
+              background: 'var(--bg-surface)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -293,49 +310,54 @@ export function LedgerDrawer({
           </button>
         </header>
 
-        <nav
-          role="tablist"
-          aria-label="Ledger sections"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            borderBottom: '1px solid var(--border-subtle)',
-            background: 'var(--bg-surface)',
-          }}
-        >
-          {(
-            [
-              ['territory', 'Territory'],
-              ['cold', 'Cold Proof'],
-              ['xray', 'X-Ray'],
-              ['backup', 'Backup'],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              style={{
-                padding: '11px 6px',
-                fontSize: '12.5px',
-                fontWeight: tab === id ? 600 : 500,
-                color: tab === id ? 'var(--accent-ink)' : 'var(--text-muted)',
-                borderBottom:
-                  tab === id ? '2px solid var(--accent)' : '2px solid transparent',
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
+        {/* Segmented control tabs */}
+        <div style={{ padding: '0 20px 14px' }}>
+          <nav
+            role="tablist"
+            aria-label="Ledger sections"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, 1fr)',
+              gap: '4px',
+              padding: '4px',
+              borderRadius: '12px',
+              background: 'var(--bg-surface)',
+            }}
+          >
+            {(
+              [
+                ['territory', 'Map'],
+                ['cold', 'Cold Proof'],
+                ['xray', 'X-Ray'],
+                ['backup', 'Backup'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={tab === id}
+                onClick={() => setTab(id)}
+                style={{
+                  padding: '8px 4px',
+                  borderRadius: '9px',
+                  fontSize: '12.5px',
+                  fontWeight: tab === id ? 600 : 500,
+                  background: tab === id ? 'var(--bg-page)' : 'transparent',
+                  color: tab === id ? 'var(--text-primary)' : 'var(--text-muted)',
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+        </div>
 
         <div
           style={{
             flex: 1,
             overflowY: 'auto',
-            padding: '18px 18px calc(32px + var(--safe-bottom))',
+            padding: '4px 20px calc(36px + var(--safe-bottom))',
             display: 'flex',
             flexDirection: 'column',
             gap: '18px',
@@ -343,22 +365,85 @@ export function LedgerDrawer({
         >
           {tab === 'territory' && (
             <>
+              {/* Clean 2-column summary strip */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: '10px',
+                }}
+              >
+                <div
+                  style={{
+                    padding: '14px 16px',
+                    borderRadius: '14px',
+                    background: 'var(--bg-surface)',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '26px',
+                      fontWeight: 500,
+                      fontVariantNumeric: 'tabular-nums',
+                      lineHeight: 1.1,
+                    }}
+                  >
+                    {totalWarm}
+                  </div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
+                    Encountered
+                  </div>
+                </div>
+                <div
+                  style={{
+                    padding: '14px 16px',
+                    borderRadius: '14px',
+                    background: 'var(--bg-surface)',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '26px',
+                      fontWeight: 500,
+                      fontVariantNumeric: 'tabular-nums',
+                      lineHeight: 1.1,
+                      color: 'var(--success-ink)',
+                    }}
+                  >
+                    {totalColdProofed}
+                  </div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
+                    Cold-Proofed
+                  </div>
+                </div>
+              </div>
+
+              {/* Target Score card */}
               <section
                 style={{
-                  padding: '16px',
+                  padding: '18px',
                   borderRadius: '14px',
                   background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '12px',
+                  gap: '14px',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                   <label htmlFor="ledger-score-slider" style={{ fontSize: '13px', fontWeight: 600 }}>
                     Target Verbal Score
                   </label>
-                  <span style={{ fontSize: '22px', fontWeight: 600, color: 'var(--accent-ink)' }}>
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '26px',
+                      fontWeight: 500,
+                      color: 'var(--accent-ink)',
+                      fontVariantNumeric: 'tabular-nums',
+                    }}
+                  >
                     {triage.score}
                   </span>
                 </div>
@@ -373,12 +458,34 @@ export function LedgerDrawer({
                   onChange={(e) => onChangeTargetScore(Number(e.target.value))}
                   style={{ width: '100%', accentColor: 'var(--accent)' }}
                 />
-                <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                  {triage.summaryLine} Active pool: <strong>{triage.poolSize} words</strong>.
-                  Adjustments apply cleanly on the next scene.
-                </p>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: '12px',
+                    paddingTop: '4px',
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: '14px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
+                      {triage.questionsNeeded} of 27
+                    </div>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                      Questions needed
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '14px', fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
+                      {triage.poolSize.toLocaleString()} words
+                    </div>
+                    <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
+                      Active pool next scene
+                    </div>
+                  </div>
+                </div>
               </section>
 
+              {/* Theme selector */}
               <section
                 style={{
                   display: 'flex',
@@ -387,13 +494,12 @@ export function LedgerDrawer({
                   padding: '12px 14px',
                   borderRadius: '12px',
                   background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
                 }}
               >
                 <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
-                  Display Theme
+                  Appearance
                 </span>
-                <div style={{ display: 'flex', gap: '6px' }}>
+                <div style={{ display: 'flex', gap: '4px' }}>
                   {(
                     [
                       ['system', 'System', Monitor],
@@ -404,6 +510,7 @@ export function LedgerDrawer({
                     <button
                       key={val}
                       type="button"
+                      aria-pressed={theme === val}
                       onClick={() => onChangeTheme(val)}
                       style={{
                         display: 'inline-flex',
@@ -412,9 +519,9 @@ export function LedgerDrawer({
                         padding: '6px 10px',
                         borderRadius: '8px',
                         fontSize: '12px',
-                        background: theme === val ? 'var(--accent-soft)' : 'transparent',
-                        border: `1px solid ${theme === val ? 'var(--accent)' : 'var(--border-subtle)'}`,
-                        color: theme === val ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                        background: theme === val ? 'var(--bg-page)' : 'transparent',
+                        color: theme === val ? 'var(--text-primary)' : 'var(--text-muted)',
+                        fontWeight: theme === val ? 600 : 400,
                       }}
                     >
                       <Icon size={13} strokeWidth={1.6} />
@@ -432,10 +539,9 @@ export function LedgerDrawer({
                     onLaunchCashOut();
                   }}
                   style={{
-                    padding: '13px 16px',
+                    padding: '14px 16px',
                     borderRadius: '12px',
                     background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-strong)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -454,7 +560,7 @@ export function LedgerDrawer({
                     32 Semantic Territories
                   </h3>
                   <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    Ratcheted · never decays
+                    Progress never decays
                   </span>
                 </div>
 
@@ -480,24 +586,20 @@ export function LedgerDrawer({
                         key={cluster.clusterId}
                         data-testid="cluster-tile"
                         style={{
-                          padding: '10px 11px',
-                          borderRadius: '10px',
+                          padding: '11px 12px',
+                          borderRadius: '11px',
                           background: 'var(--bg-surface)',
-                          border: '1px solid var(--border-subtle)',
                           display: 'flex',
                           flexDirection: 'column',
-                          gap: '6px',
+                          gap: '7px',
                         }}
                       >
-                        <div style={{ fontSize: '12.5px', fontWeight: 600, lineHeight: 1.25 }}>
+                        <div style={{ fontSize: '12.5px', fontWeight: 500, lineHeight: 1.3 }}>
                           {cluster.name}
-                        </div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                          {st.warm} warm · {st.cold} proofed
                         </div>
                         <div
                           style={{
-                            height: '5px',
+                            height: '4px',
                             borderRadius: '999px',
                             background: 'var(--bg-elevated)',
                             overflow: 'hidden',
@@ -510,7 +612,7 @@ export function LedgerDrawer({
                               inset: 0,
                               width: `${warmPct}%`,
                               background: 'var(--accent)',
-                              opacity: 0.45,
+                              opacity: 0.5,
                             }}
                           />
                           <div
@@ -522,6 +624,18 @@ export function LedgerDrawer({
                             }}
                           />
                         </div>
+                        <div
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            fontSize: '11px',
+                            color: 'var(--text-muted)',
+                            fontVariantNumeric: 'tabular-nums',
+                          }}
+                        >
+                          <span>{st.warm} warm</span>
+                          <span>{st.cold} proofed</span>
+                        </div>
                       </div>
                     );
                   })}
@@ -532,7 +646,7 @@ export function LedgerDrawer({
 
           {tab === 'cold' && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                 Once a word holds up across multiple unassisted reads, a dry academic
                 sentence unlocks here. Clear it once to stamp a permanent{' '}
                 <strong>Cold-Proofed</strong> receipt.
@@ -541,13 +655,12 @@ export function LedgerDrawer({
               {unlockedColdProofs.length === 0 ? (
                 <div
                   style={{
-                    padding: '20px 16px',
-                    borderRadius: '12px',
+                    padding: '22px 18px',
+                    borderRadius: '14px',
                     background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
                     fontSize: '13.5px',
                     color: 'var(--text-muted)',
-                    lineHeight: 1.55,
+                    lineHeight: 1.6,
                   }}
                 >
                   Keep reading Monte Cristo. Words automatically unlock Cold Proof checks
@@ -561,35 +674,42 @@ export function LedgerDrawer({
                     <div
                       key={cp.id}
                       style={{
-                        padding: '16px',
+                        padding: '18px',
                         borderRadius: '14px',
                         background: 'var(--bg-surface)',
-                        border: '1px solid var(--border-subtle)',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '12px',
                       }}
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-muted)' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          fontSize: '12px',
+                          color: 'var(--text-muted)',
+                        }}
+                      >
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                           <ShieldCheck size={14} strokeWidth={1.6} />
                           <span>Cold ETS Register</span>
                         </span>
-                        <span style={{ fontFamily: 'var(--font-mono)' }}>{cp.stressGuide}</span>
+                        <PronunciationGuide guide={cp.stressGuide} />
                       </div>
 
                       <p
                         style={{
                           margin: 0,
                           fontFamily: 'var(--font-serif)',
-                          fontSize: '16.5px',
-                          lineHeight: 1.6,
+                          fontSize: '17px',
+                          lineHeight: 1.65,
                         }}
                       >
                         {cp.sentence}
                       </p>
 
-                      <p style={{ margin: 0, fontSize: '13px', fontWeight: 500 }}>
+                      <p style={{ margin: 0, fontSize: '13.5px', fontWeight: 500 }}>
                         {cp.promptText}
                       </p>
 
@@ -598,21 +718,25 @@ export function LedgerDrawer({
                           <button
                             key={chip.id}
                             type="button"
+                            disabled={Boolean(fb)}
                             onClick={() => {
+                              if (fb) return;
                               if (chip.isCorrect) {
                                 setColdFeedback((prev) => ({ ...prev, [cp.id]: 'hit' }));
                                 onColdProofPass(cp.wordId);
                               } else {
                                 setColdFeedback((prev) => ({ ...prev, [cp.id]: 'miss' }));
+                                onColdProofMiss?.(cp.wordId);
                               }
                             }}
                             style={{
-                              padding: '10px 12px',
-                              borderRadius: '9px',
+                              minHeight: '44px',
+                              padding: '10px 13px',
+                              borderRadius: '10px',
                               background: 'var(--bg-chip)',
-                              border: '1px solid var(--border-subtle)',
                               textAlign: 'left',
-                              fontSize: '13.5px',
+                              fontSize: '14px',
+                              opacity: fb ? 0.6 : 1,
                             }}
                           >
                             {chip.text}
@@ -624,9 +748,10 @@ export function LedgerDrawer({
                         <p
                           style={{
                             margin: 0,
-                            padding: '9px 11px',
-                            borderRadius: '8px',
+                            padding: '10px 12px',
+                            borderRadius: '10px',
                             fontSize: '13px',
+                            lineHeight: 1.5,
                             background:
                               fb === 'hit' ? 'var(--success-soft)' : 'var(--mask-soft)',
                             color:
@@ -646,26 +771,25 @@ export function LedgerDrawer({
 
           {tab === 'xray' && (
             <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                 Real GRE-register academic prose. Every word you have met in Monte Cristo
-                lights up clear—tap any lit word to jump back to the scene where you met it.
+                lights up clear—tap any lit word to revisit the scene where you met it.
               </p>
 
               {activeXRayWord && (
                 <div
                   style={{
-                    padding: '13px 15px',
+                    padding: '14px 16px',
                     borderRadius: '12px',
                     background: 'var(--bg-elevated)',
-                    border: '1px solid var(--border-strong)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '8px',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <strong>
-                      {activeXRayWord.lemma} — {activeXRayWord.plainGloss}
+                    <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '16px' }}>
+                      {activeXRayWord.lemma}
                     </strong>
                     <button
                       type="button"
@@ -675,12 +799,15 @@ export function LedgerDrawer({
                       <X size={14} strokeWidth={1.6} />
                     </button>
                   </div>
+                  <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                    {activeXRayWord.plainGloss}
+                  </span>
                   {activeXRayWord.firstSceneSentence && (
                     <p
                       style={{
                         margin: 0,
                         fontFamily: 'var(--font-serif)',
-                        fontSize: '14px',
+                        fontSize: '14.5px',
                         color: 'var(--text-secondary)',
                       }}
                     >
@@ -699,8 +826,8 @@ export function LedgerDrawer({
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '6px',
-                        padding: '6px 11px',
-                        borderRadius: '999px',
+                        padding: '7px 12px',
+                        borderRadius: '9px',
                         background: 'var(--accent)',
                         color: 'var(--bg-page)',
                         fontSize: '12.5px',
@@ -718,27 +845,34 @@ export function LedgerDrawer({
                 <article
                   key={passage.id}
                   style={{
-                    padding: '16px',
+                    padding: '18px',
                     borderRadius: '14px',
                     background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '8px',
                   }}
                 >
-                  <span style={{ fontSize: '11.5px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.07em' }}>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      color: 'var(--text-muted)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.08em',
+                      fontWeight: 600,
+                    }}
+                  >
                     {passage.registerLabel}
                   </span>
-                  <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 600 }}>
+                  <h4 style={{ margin: 0, fontFamily: 'var(--font-serif)', fontSize: '17px', fontWeight: 500 }}>
                     {passage.title}
                   </h4>
                   <p
                     style={{
                       margin: 0,
                       fontFamily: 'var(--font-serif)',
-                      fontSize: '16px',
-                      lineHeight: 1.65,
+                      fontSize: '16.5px',
+                      lineHeight: 1.72,
                     }}
                   >
                     {renderXRayText(passage)}
@@ -752,10 +886,9 @@ export function LedgerDrawer({
             <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div
                 style={{
-                  padding: '14px',
+                  padding: '15px',
                   borderRadius: '12px',
                   background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
                   display: 'flex',
                   gap: '10px',
                   alignItems: 'flex-start',
@@ -766,7 +899,7 @@ export function LedgerDrawer({
                   strokeWidth={1.6}
                   style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '2px' }}
                 />
-                <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
                   <strong>Keep your progress permanent on iOS:</strong> tap Safari&apos;s
                   Share icon and choose <strong>Add to Home Screen</strong> so iOS never
                   evicts local storage after 7 idle days.
@@ -775,24 +908,26 @@ export function LedgerDrawer({
 
               <div
                 style={{
-                  padding: '15px',
-                  borderRadius: '12px',
+                  padding: '16px',
+                  borderRadius: '14px',
                   background: 'var(--bg-surface)',
-                  border: '1px solid var(--border-subtle)',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '10px',
+                  gap: '12px',
                 }}
               >
                 <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 600 }}>
-                  1-Tap Portable Recovery Code
+                  Portable Recovery Code
                 </h4>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button
                     type="button"
-                    onClick={handleCopyCode}
+                    onClick={() => {
+                      void handleCopyCode();
+                    }}
                     style={{
                       flex: 1,
+                      minHeight: '42px',
                       padding: '10px 12px',
                       borderRadius: '10px',
                       background: 'var(--accent)',
@@ -805,17 +940,26 @@ export function LedgerDrawer({
                       gap: '6px',
                     }}
                   >
-                    {copied ? <Check size={15} strokeWidth={1.7} /> : <Copy size={15} strokeWidth={1.6} />}
-                    <span>{copied ? 'Copied' : 'Copy Recovery Code'}</span>
+                    {copyStatus === 'copied' ? (
+                      <Check size={15} strokeWidth={1.7} />
+                    ) : (
+                      <Copy size={15} strokeWidth={1.6} />
+                    )}
+                    <span>
+                      {copyStatus === 'copied'
+                        ? 'Copied'
+                        : copyStatus === 'failed'
+                          ? 'Clipboard unavailable'
+                          : 'Copy Recovery Code'}
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={handleDownloadJson}
                     style={{
-                      padding: '10px 12px',
+                      padding: '10px 14px',
                       borderRadius: '10px',
                       background: 'var(--bg-chip)',
-                      border: '1px solid var(--border-strong)',
                       fontSize: '13px',
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -834,8 +978,8 @@ export function LedgerDrawer({
                   rows={3}
                   style={{
                     width: '100%',
-                    padding: '10px',
-                    borderRadius: '9px',
+                    padding: '10px 12px',
+                    borderRadius: '10px',
                     background: 'var(--bg-page)',
                     border: '1px solid var(--border-subtle)',
                     fontSize: '12.5px',
@@ -847,12 +991,14 @@ export function LedgerDrawer({
                 <button
                   type="button"
                   disabled={!pasteInput.trim()}
-                  onClick={handleRestoreCode}
+                  onClick={() => {
+                    void handleRestoreCode();
+                  }}
                   style={{
+                    minHeight: '42px',
                     padding: '10px 14px',
                     borderRadius: '10px',
                     background: 'var(--bg-chip)',
-                    border: '1px solid var(--border-strong)',
                     fontSize: '13.5px',
                     fontWeight: 500,
                     display: 'inline-flex',

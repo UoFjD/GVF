@@ -42,7 +42,7 @@ describe('GREFF End-to-End Flow on Real Compiled Act 1', () => {
 
     // 2. Real compiled Scene 1 loads
     expect(
-      await screen.findByText(/Scene 1 · Arrival of the Pharaon/i)
+      await screen.findByText(/Arrival of the Pharaon/i)
     ).toBeInTheDocument();
 
     // 3. Resolve every Ignition in Scene 1 cleanly until Breathing Landing unlocks
@@ -55,19 +55,19 @@ describe('GREFF End-to-End Flow on Real Compiled Act 1', () => {
 
     expect(await screen.findByTestId('breathing-landing')).toBeInTheDocument();
 
-    // 4. Advance orthogonally via stationary tap (<8px) on Scene 2 button
-    const nextBtn = screen.getByRole('button', { name: /Scene 2 · Father and Son/i });
+    // 4. Advance orthogonally via stationary tap (<8px) on next scene button
+    const nextBtn = screen.getByRole('button', { name: /Father and Son/i });
     fireEvent.pointerDown(nextBtn, { clientX: 200, clientY: 280, pointerId: 1 });
     fireEvent.pointerUp(nextBtn, { clientX: 201, clientY: 281, pointerId: 1 });
 
     // 5. Real compiled Scene 2 loads
-    expect(await screen.findByText(/Scene 2 · Father and Son/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Father and Son/i)).toBeInTheDocument();
 
     // 6. Open Ledger and verify 32 clusters and encountered words
-    fireEvent.click(screen.getByRole('button', { name: /158 · Ledger/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Ledger/i }));
     await waitFor(() => {
       expect(screen.getAllByTestId('cluster-tile')).toHaveLength(32);
     });
-    expect(screen.getByText(/Ledger · V158/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ledger' })).toBeInTheDocument();
   });
 });

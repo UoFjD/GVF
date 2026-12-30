@@ -26,9 +26,12 @@ describe('Sacred Breathing Landing & Orthogonal Touch Isolation', () => {
     fireEvent.pointerUp(landing, { clientX: 200, clientY: 360, pointerId: 2 });
     expect(onAdvance).not.toHaveBeenCalled();
 
-    // Bottom inert cushion exists
+    // Bottom inert cushion exists OUTSIDE swipe handler so horizontal swipes on cushion never fire
     const cushion = screen.getByTestId('breathing-inert-cushion');
     expect(cushion).toHaveClass('breathing-inert-cushion');
+    fireEvent.pointerDown(cushion, { clientX: 320, clientY: 800, pointerId: 3 });
+    fireEvent.pointerUp(cushion, { clientX: 160, clientY: 802, pointerId: 3 });
+    expect(onAdvance).not.toHaveBeenCalled();
   });
 
   it('rejects button drag (>=8px travel) and accepts stationary tap (<8px travel)', () => {

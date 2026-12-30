@@ -3,6 +3,7 @@ import { Check, User, X } from 'lucide-react';
 import type { CharacterInfo, CandidateSlot } from '../domain/schema';
 import type { ResolvedParagraph, ResolvedScene, ResolvedSlot } from '../engine/streamDirector';
 import { IgnitionCard, type IgnitionResolutionPayload } from './IgnitionCard';
+import { PronunciationGuide } from './PronunciationGuide';
 
 export interface ReaderViewProps {
   resolvedScene: ResolvedScene;
@@ -45,7 +46,7 @@ function renderPlainWithCharacters(
   if (aliases.length === 0) return text;
 
   const escaped = aliases.map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const regex = new RegExp(`\\b(${escaped.join('|')})\\b`, 'g');
+  const regex = new RegExp(`(?<![\\p{L}\\p{N}])(${escaped.join('|')})(?![\\p{L}\\p{N}])`, 'gu');
 
   const parts: ReactNode[] = [];
   let lastIdx = 0;
@@ -101,6 +102,7 @@ export function ReaderView({
   const [retiredEchoIds, setRetiredEchoIds] = useState<Set<string>>(() => new Set());
   const [activeCharacter, setActiveCharacter] = useState<CharacterInfo | null>(null);
   const paraRefs = useRef<Map<number, HTMLElement>>(new Map());
+  const restoredSceneIdRef = useRef<string | null>(null);
 
   // Reset per-scene local UI state when scene changes
   useEffect(() => {
@@ -110,15 +112,19 @@ export function ReaderView({
     setActiveCharacter(null);
   }, [resolvedScene.scene.sceneId]);
 
-  // Restore scroll bookmark gently on initial load if paragraph is unlocked
+  // Restore scroll bookmark ONCE per sceneId (prevents scroll-fighting loop on mobile)
   useEffect(() => {
+    const sid = resolvedScene.scene.sceneId;
+    if (restoredSceneIdRef.current === sid) return;
+    restoredSceneIdRef.current = sid;
+
     if (initialBookmarkIdx > 0) {
       const el = paraRefs.current.get(initialBookmarkIdx);
       if (el && typeof el.scrollIntoView === 'function') {
         el.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
     }
-  }, [initialBookmarkIdx, resolvedScene.scene.sceneId]);
+  }, [resolvedScene.scene.sceneId, initialBookmarkIdx]);
 
   // Track visible paragraph for local scroll bookmarking
   useEffect(() => {
@@ -147,7 +153,6 @@ export function ReaderView({
     return filtered.length > 0 ? filtered : characters;
   }, [characters, resolvedScene.scene.charactersInScene]);
 
-  // Determine the highest paragraph index currently unlocked (paused right below first unresolved Ignition)
   const { visibleParagraphs, allIgnitionsResolved } = useMemo(() => {
     const visible: ResolvedParagraph[] = [];
     let blocked = false;
@@ -202,13 +207,12 @@ export function ReaderView({
       }
 
       if (mode === 'prime') {
+        // Kindle Word Wise style interlinear ruby gloss: keeps novel prose unbroken
         nodes.push(
-          <span key={slot.slotId}>
+          <ruby key={slot.slotId} className="slot-prime-ruby">
             <span className="slot-prime-word">{slot.escalatedPhrase}</span>
-            <span className="slot-prime-whisper">
-              ({slot.stressGuide} · {slot.primeGloss})
-            </span>
-          </span>
+            <rt className="slot-prime-rt">{slot.primeGloss}</rt>
+          </ruby>
         );
       } else if (mode === 'ignition_warm1') {
         nodes.push(
@@ -261,7 +265,7 @@ export function ReaderView({
   return (
     <article
       style={{
-        padding: '22px 20px 0',
+        padding: '28px 24px 0',
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
@@ -271,11 +275,10 @@ export function ReaderView({
         <aside
           aria-label="Story recap"
           style={{
-            marginBottom: '20px',
-            padding: '13px 15px',
+            marginBottom: '24px',
+            padding: '14px 16px',
             borderRadius: '12px',
             background: 'var(--bg-surface)',
-            border: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
@@ -285,9 +288,9 @@ export function ReaderView({
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <span
               style={{
-                fontSize: '11.5px',
+                fontSize: '11px',
                 fontWeight: 600,
-                letterSpacing: '0.08em',
+                letterSpacing: '0.09em',
                 textTransform: 'uppercase',
                 color: 'var(--accent)',
               }}
@@ -298,7 +301,7 @@ export function ReaderView({
               style={{
                 margin: 0,
                 fontSize: '13.5px',
-                lineHeight: 1.5,
+                lineHeight: 1.55,
                 color: 'var(--text-secondary)',
               }}
             >
@@ -316,12 +319,12 @@ export function ReaderView({
         </aside>
       )}
 
-      <header style={{ marginBottom: '22px' }}>
+      <header style={{ marginBottom: '28px' }}>
         <p
           style={{
-            margin: '0 0 6px',
-            fontSize: '12px',
-            letterSpacing: '0.09em',
+            margin: '0 0 8px',
+            fontSize: '11.5px',
+            letterSpacing: '0.1em',
             textTransform: 'uppercase',
             color: 'var(--text-muted)',
             fontWeight: 600,
@@ -333,14 +336,24 @@ export function ReaderView({
           style={{
             margin: 0,
             fontFamily: 'var(--font-serif)',
-            fontSize: '24px',
-            lineHeight: 1.25,
+            fontSize: '26px',
+            lineHeight: 1.24,
             fontWeight: 500,
             color: 'var(--text-primary)',
           }}
         >
           {resolvedScene.scene.title}
         </h1>
+        <div
+          aria-hidden="true"
+          style={{
+            width: '36px',
+            height: '1.5px',
+            background: 'var(--accent)',
+            opacity: 0.5,
+            marginTop: '16px',
+          }}
+        />
       </header>
 
       {activeCharacter && (
@@ -348,38 +361,36 @@ export function ReaderView({
           aria-label={`Character reminder: ${activeCharacter.name}`}
           style={{
             position: 'sticky',
-            top: '58px',
+            top: '56px',
             zIndex: 15,
-            marginBottom: '16px',
-            padding: '11px 14px',
+            marginBottom: '18px',
+            padding: '13px 15px',
             borderRadius: '12px',
             background: 'var(--bg-elevated)',
-            border: '1px solid var(--border-strong)',
-            boxShadow: 'var(--shadow-card)',
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
             gap: '10px',
           }}
         >
-          <div style={{ display: 'flex', gap: '9px', alignItems: 'flex-start' }}>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
             <User
               size={16}
               strokeWidth={1.6}
               style={{ color: 'var(--accent)', marginTop: '2px', flexShrink: 0 }}
             />
             <div>
-              <div style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--text-primary)' }}>
-                {activeCharacter.name}{' '}
-                <span style={{ fontWeight: 400, color: 'var(--text-muted)' }}>
-                  · {activeCharacter.role}
-                </span>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                {activeCharacter.name}
+              </div>
+              <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '1px' }}>
+                {activeCharacter.role}
               </div>
               <p
                 style={{
-                  margin: '3px 0 0',
+                  margin: '5px 0 0',
                   fontSize: '13px',
-                  lineHeight: 1.45,
+                  lineHeight: 1.48,
                   color: 'var(--text-secondary)',
                 }}
               >
@@ -426,38 +437,36 @@ export function ReaderView({
                 <aside
                   aria-label={`Echo whisper for ${echoWhisperHere.lemma}`}
                   style={{
-                    margin: '-6px 0 18px',
-                    padding: '10px 13px',
-                    borderRadius: '10px',
+                    margin: '-4px 0 20px',
+                    padding: '12px 14px',
+                    borderRadius: '12px',
                     background: 'var(--bg-surface)',
-                    border: '1px solid var(--border-subtle)',
                     fontFamily: 'var(--font-sans)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: '10px',
+                    gap: '12px',
                     flexWrap: 'wrap',
                   }}
                 >
-                  <div style={{ fontSize: '13px', lineHeight: 1.45 }}>
-                    <strong style={{ color: 'var(--accent-ink)' }}>
-                      {echoWhisperHere.escalatedPhrase}
-                    </strong>{' '}
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '12px',
-                        color: 'var(--text-muted)',
-                      }}
-                    >
-                      {echoWhisperHere.stressGuide}
-                    </span>
-                    <span style={{ color: 'var(--text-secondary)' }}>
-                      {' '}
-                      · &ldquo;{echoWhisperHere.rawPhrase}&rdquo;
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+                      <strong
+                        style={{
+                          fontFamily: 'var(--font-serif)',
+                          fontSize: '16px',
+                          color: 'var(--text-primary)',
+                        }}
+                      >
+                        {echoWhisperHere.escalatedPhrase}
+                      </strong>
+                      <PronunciationGuide guide={echoWhisperHere.stressGuide} />
+                    </div>
+                    <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                      &ldquo;{echoWhisperHere.rawPhrase}&rdquo;
                     </span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <button
                       type="button"
                       disabled={retiredEchoIds.has(echoWhisperHere.wordId)}
@@ -469,9 +478,9 @@ export function ReaderView({
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
-                        padding: '4px 8px',
-                        borderRadius: '999px',
-                        border: '1px solid var(--border-subtle)',
+                        padding: '5px 8px',
+                        borderRadius: '8px',
+                        background: 'var(--bg-chip)',
                         fontSize: '12px',
                         color: 'var(--text-secondary)',
                       }}

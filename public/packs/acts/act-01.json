@@ -1,7 +1,7 @@
 {
   "actId": "act-01",
   "actNumber": 1,
-  "title": "Act I · Marseille, 1815",
+  "title": "Act I: Marseille, 1815",
   "subtitle": "Arrival, Envy, and the Anonymous Letter",
   "scenes": [
     {
@@ -10,12 +10,12 @@
       "actNumber": 1,
       "sceneNumber": 1,
       "globalIndex": 0,
-      "title": "Scene 1 · Arrival of the Pharaon",
-      "chapterSource": "Chapter 1 — Marseilles—The Arrival",
+      "title": "Arrival of the Pharaon",
+      "chapterSource": "Chapter 1 — Marseilles, The Arrival",
       "wordCount": 767,
       "recapBlurb": "In February 1815, the French port of Marseilles watches anxiously as Napoleon sits in exile on nearby Elba. Returning from a three-month Mediterranean voyage, the merchant ship Pharaon glides toward the harbor without her captain.",
       "wellnessCue": "Unclench your jaw and drop your shoulders. Take a sip of water. Stopping here counts as a full scene.",
-      "nextSceneTitle": "Scene 2 · Father and Son",
+      "nextSceneTitle": "Father and Son",
       "paragraphs": [
         {
           "paragraphIdx": 0,
@@ -597,7 +597,7 @@
               "rawPhrase": "fawning",
               "escalatedPhrase": "obsequious",
               "stressGuide": "ob·SEE·kwee·us",
-              "primeGloss": "fawningly overly compliant",
+              "primeGloss": "fawningly servile",
               "whisperNudge": "He bows and scrapes to bosses while kicking downward at sailors.",
               "promptText": "How does Danglars act toward his bosses?",
               "chips": [
@@ -2334,12 +2334,12 @@
       "actNumber": 1,
       "sceneNumber": 2,
       "globalIndex": 1,
-      "title": "Scene 2 · Father and Son",
+      "title": "Father and Son",
       "chapterSource": "Chapter 2 — Father and Son",
       "wordCount": 824,
       "recapBlurb": "Fresh off the Pharaon's return to Marseille, Edmond Dantès has won Morrel's promise of a captaincy, leaving jealous purser Danglars simmering on the docks. Eager to share the news, Edmond hurries home to his father.",
       "wellnessCue": "Look past your phone at the farthest wall for ten seconds. Your eyes did real work—stopping here is a clean exit.",
-      "nextSceneTitle": "Scene 3 · The Catalans",
+      "nextSceneTitle": "The Catalans",
       "paragraphs": [
         {
           "paragraphIdx": 0,
@@ -4767,12 +4767,12 @@
       "actNumber": 1,
       "sceneNumber": 3,
       "globalIndex": 2,
-      "title": "Scene 3 · The Catalans",
+      "title": "The Catalans",
       "chapterSource": "Chapter 3 — The Catalans",
       "wordCount": 775,
       "recapBlurb": "Outside Marseilles, Danglars and Caderousse watch Edmond Dantès hurry toward his fiancée, Mercédès. Just beyond the wall lies the isolated Catalan village, where another man's heartbreak is ready to erupt.",
       "wellnessCue": "Exhale slowly and loosen your grip on the phone. You do not owe the book another paragraph tonight.",
-      "nextSceneTitle": "Scene 4 · The Conspiracy",
+      "nextSceneTitle": "The Conspiracy",
       "paragraphs": [
         {
           "paragraphIdx": 0,
@@ -7201,12 +7201,12 @@
       "actNumber": 1,
       "sceneNumber": 4,
       "globalIndex": 3,
-      "title": "Scene 4 · The Conspiracy",
+      "title": "The Conspiracy",
       "chapterSource": "Chapter 4 — Conspiracy",
       "wordCount": 781,
       "recapBlurb": "Edmond Dantès has just walked away hand in hand with Mercédès, leaving her heartbroken cousin Fernand behind with the tailor Caderousse and Edmond's scheming shipmate Danglars.",
       "wellnessCue": "Rest your thumbs. Let Marseille fade out for a moment—closing the app here keeps everything right where you left it.",
-      "nextSceneTitle": "Act II · The Betrothal Feast",
+      "nextSceneTitle": "Act II: The Betrothal Feast",
       "paragraphs": [
         {
           "paragraphIdx": 0,
