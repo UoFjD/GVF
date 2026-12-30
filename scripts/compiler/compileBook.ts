@@ -1181,6 +1181,7 @@ async function buildExtrasPackIncremental(
   );
 
   const BATCH_SIZE = 25;
+  const coldProofBatches: Array<{ batch: LexiconEntry[]; batchTag: string; batchFile: string }> = [];
   for (let i = 0; i < missingColdProofWords.length; i += BATCH_SIZE) {
     const batch = missingColdProofWords.slice(i, i + BATCH_SIZE);
     const batchTag = `batch-${String(Math.floor(i / BATCH_SIZE) + 1).padStart(3, '0')}-${hashString(
@@ -1189,124 +1190,135 @@ async function buildExtrasPackIncremental(
       .toString(16)
       .slice(0, 6)}`;
     const batchFile = join(EXTRAS_CACHE_DIR, `coldproofs-${batchTag}.json`);
+    coldProofBatches.push({ batch, batchTag, batchFile });
+  }
 
-    let batchItems: ColdProofItem[];
-    if (opts.dryRun || !ai) {
-      batchItems = batch.map((w, idx) => ({
-        id: `cp-${w.wordId}-${idx}`,
-        wordId: w.wordId,
-        lemma: w.lemma,
-        clusterId: w.clusterId,
-        stressGuide: w.stressGuide,
-        sentence: `Policy analysts noted that the committee's ${w.lemma} stance complicated later municipal audits.`,
-        targetPhrase: w.lemma,
-        promptText: `In this dry academic sentence, what does "${w.lemma}" convey?`,
-        chips: [
-          { id: 'c1', text: w.primeGloss, isCorrect: true },
-          { id: 'c2', text: 'strict neutral routine', isCorrect: false },
-          { id: 'c3', text: 'sudden public support', isCorrect: false },
-        ],
-        correctChipId: 'c1',
-        explanation: `In formal academic writing, "${w.lemma}" signals ${w.primeGloss}.`,
-      }));
-    } else {
-      const inv = batch
-        .map(
-          (w) =>
-            `- wordId="${w.wordId}", lemma="${w.lemma}", gloss="${w.primeGloss}", class="${w.wordClass}"`
-        )
-        .join('\n');
-      console.log(
-        `  [Extras ColdProof LLM] ${batchTag} (${batch.length} words) via ${opts.judgeModel} (${opts.judgeThinking})...`
-      );
-      const interaction = await callInteractionsWithRetry(
-        ai,
-        opts,
-        'ExtrasColdProof',
-        batchTag,
-        opts.judgeThinking,
-        {
-          model: opts.judgeModel,
-          system_instruction: `You are an ETS GRE Verbal item writer.
+  const batchResults = await mapConcurrent(
+    coldProofBatches,
+    opts.concurrency,
+    async ({ batch, batchTag, batchFile }) => {
+      let batchItems: ColdProofItem[];
+      if (opts.dryRun || !ai) {
+        batchItems = batch.map((w, idx) => ({
+          id: `cp-${w.wordId}-${idx}`,
+          wordId: w.wordId,
+          lemma: w.lemma,
+          clusterId: w.clusterId,
+          stressGuide: w.stressGuide,
+          sentence: `Policy analysts noted that the committee's ${w.lemma} stance complicated later municipal audits.`,
+          targetPhrase: w.lemma,
+          promptText: `In this dry academic sentence, what does "${w.lemma}" convey?`,
+          chips: [
+            { id: 'c1', text: w.primeGloss, isCorrect: true },
+            { id: 'c2', text: 'strict neutral routine', isCorrect: false },
+            { id: 'c3', text: 'sudden public support', isCorrect: false },
+          ],
+          correctChipId: 'c1',
+          explanation: `In formal academic writing, "${w.lemma}" signals ${w.primeGloss}.`,
+        }));
+      } else {
+        const inv = batch
+          .map(
+            (w) =>
+              `- wordId="${w.wordId}", lemma="${w.lemma}", gloss="${w.primeGloss}", class="${w.wordClass}"`
+          )
+          .join('\n');
+        console.log(
+          `  [Extras ColdProof LLM] ${batchTag} (${batch.length} words) via ${opts.judgeModel} (${opts.judgeThinking})...`
+        );
+        const interaction = await callInteractionsWithRetry(
+          ai,
+          opts,
+          'ExtrasColdProof',
+          batchTag,
+          opts.judgeThinking,
+          {
+            model: opts.judgeModel,
+            system_instruction: `You are an ETS GRE Verbal item writer.
 For EVERY word in the inventory, write ONE dry academic/historical/economic/scientific Cold Proof sentence (1-2 sentences, completely stripped of Monte Cristo fiction) that tests true cross-domain transfer.
 RULES:
 1. sentence MUST contain targetPhrase verbatim (exact inflection of lemma).
 2. All 3 chips (correctChip, distractor1, distractor2) MUST be 3-6 everyday A2/B1 English words (NO C1/C2 chain-lookup vocabulary).
 3. Pay special attention to polysemy_trap words—test the GRE secondary academic sense, with the everyday meaning as one distractor.
 4. ZERO emojis. 100% crisp all-English.`,
-          input: `Generate ${batch.length} academic Cold Proof items for:\n${inv}`,
-          store: false,
-          generation_config: {
-            thinking_level: opts.judgeThinking,
-            temperature: 0.3,
-          },
-          response_format: {
-            type: 'text',
-            mime_type: 'application/json',
-            schema: COLD_PROOF_BATCH_SCHEMA,
-          },
-        }
-      );
-
-      const raw = JSON.parse(interaction.output_text ?? '{}') as {
-        coldProofs?: Array<{
-          wordId: string;
-          lemma: string;
-          sentence: string;
-          targetPhrase: string;
-          promptText: string;
-          correctChip: string;
-          distractor1: string;
-          distractor2: string;
-          explanation: string;
-        }>;
-      };
-
-      batchItems = [];
-      for (let idx = 0; idx < (raw.coldProofs ?? []).length; idx += 1) {
-        const item = raw.coldProofs![idx];
-        const wid = normalizeWordId(item.wordId || item.lemma);
-        const lex = lexiconMap.get(wid);
-        if (!lex) continue;
-        const shuffled = deterministicShuffle(
-          [
-            { id: 'c1', text: item.correctChip.trim(), isCorrect: true },
-            { id: 'c2', text: item.distractor1.trim(), isCorrect: false },
-            { id: 'c3', text: item.distractor2.trim(), isCorrect: false },
-          ],
-          `cp-${wid}-${idx}`
+            input: `Generate ${batch.length} academic Cold Proof items for:\n${inv}`,
+            store: false,
+            generation_config: {
+              thinking_level: opts.judgeThinking,
+              temperature: 0.3,
+            },
+            response_format: {
+              type: 'text',
+              mime_type: 'application/json',
+              schema: COLD_PROOF_BATCH_SCHEMA,
+            },
+          }
         );
-        const correctId = shuffled.find((c) => c.isCorrect)?.id ?? 'c1';
-        batchItems.push({
-          id: `cp-${wid}`,
-          wordId: wid,
-          lemma: lex.lemma,
-          clusterId: lex.clusterId,
-          stressGuide: lex.stressGuide,
-          sentence: item.sentence.trim(),
-          targetPhrase: item.targetPhrase.trim(),
-          promptText: item.promptText.trim(),
-          chips: shuffled,
-          correctChipId: correctId,
-          explanation: item.explanation.trim(),
-        });
-      }
-    }
 
-    writeFileSync(batchFile, JSON.stringify(batchItems, null, 2), 'utf-8');
+        const raw = JSON.parse(interaction.output_text ?? '{}') as {
+          coldProofs?: Array<{
+            wordId: string;
+            lemma: string;
+            sentence: string;
+            targetPhrase: string;
+            promptText: string;
+            correctChip: string;
+            distractor1: string;
+            distractor2: string;
+            explanation: string;
+          }>;
+        };
+
+        batchItems = [];
+        for (let idx = 0; idx < (raw.coldProofs ?? []).length; idx += 1) {
+          const item = raw.coldProofs![idx];
+          const wid = normalizeWordId(item.wordId || item.lemma);
+          const lex = lexiconMap.get(wid);
+          if (!lex) continue;
+          const shuffled = deterministicShuffle(
+            [
+              { id: 'c1', text: item.correctChip.trim(), isCorrect: true },
+              { id: 'c2', text: item.distractor1.trim(), isCorrect: false },
+              { id: 'c3', text: item.distractor2.trim(), isCorrect: false },
+            ],
+            `cp-${wid}-${idx}`
+          );
+          const correctId = shuffled.find((c) => c.isCorrect)?.id ?? 'c1';
+          batchItems.push({
+            id: `cp-${wid}`,
+            wordId: wid,
+            lemma: lex.lemma,
+            clusterId: lex.clusterId,
+            stressGuide: lex.stressGuide,
+            sentence: item.sentence.trim(),
+            targetPhrase: item.targetPhrase.trim(),
+            promptText: item.promptText.trim(),
+            chips: shuffled,
+            correctChipId: correctId,
+            explanation: item.explanation.trim(),
+          });
+        }
+      }
+
+      writeFileSync(batchFile, JSON.stringify(batchItems, null, 2), 'utf-8');
+      return batchItems;
+    }
+  );
+
+  for (const batchItems of batchResults) {
     for (const cp of batchItems) {
       existingColdProofsByWord.set(cp.wordId, cp);
     }
   }
 
   // 2. Per-Act Cash-Out (TC/SE) + Academic X-Ray passages (incremental per Act)
-  const cashOuts: CashOutItem[] = [];
-  const xRayPassages: XRayPassage[] = [];
-
-  for (const act of actPacks) {
-    const actCachePath = join(EXTRAS_CACHE_DIR, `act-extras-${act.actId}.json`);
-    const actWords = (actWordsMap.get(act.actId) ?? []).slice(0, 28);
-    if (actWords.length < 2) continue;
+  const actExtraResults = await mapConcurrent(
+    actPacks,
+    opts.concurrency,
+    async (act) => {
+      const actCachePath = join(EXTRAS_CACHE_DIR, `act-extras-${act.actId}.json`);
+      const actWords = (actWordsMap.get(act.actId) ?? []).slice(0, 28);
+      if (actWords.length < 2) return null;
 
     let cached: { cashOuts: CashOutItem[]; xRayPassages: XRayPassage[] } | null = null;
     if (!opts.force && existsSync(actCachePath)) {
@@ -1509,6 +1521,13 @@ ZERO emojis. 100% crisp all-English.`,
       writeFileSync(actCachePath, JSON.stringify(cached, null, 2), 'utf-8');
     }
 
+      return cached;
+    }
+  );
+
+  const cashOuts: CashOutItem[] = [];
+  const xRayPassages: XRayPassage[] = [];
+  for (const cached of actExtraResults) {
     if (cached) {
       cashOuts.push(...cached.cashOuts);
       xRayPassages.push(...cached.xRayPassages);

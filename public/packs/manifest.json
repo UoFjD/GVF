@@ -1,9 +1,9 @@
 {
   "version": "2.0.0",
   "title": "The Count of Monte Cristo — Showrunner Cut",
-  "totalActs": 3,
-  "totalScenes": 12,
-  "totalWords": 11587,
+  "totalActs": 20,
+  "totalScenes": 80,
+  "totalWords": 76490,
   "clusters": [
     {
       "clusterId": "flattery-servility",
@@ -464,6 +464,244 @@
         "act-03-s04"
       ],
       "wordCount": 3532
+    },
+    {
+      "actId": "act-04",
+      "actNumber": 4,
+      "title": "Act 4: Marseille, 1815",
+      "subtitle": "Chapters 12–15 — Father and Son",
+      "file": "acts/act-04.json",
+      "sceneIds": [
+        "act-04-s01",
+        "act-04-s02",
+        "act-04-s03",
+        "act-04-s04"
+      ],
+      "wordCount": 3833
+    },
+    {
+      "actId": "act-05",
+      "actNumber": 5,
+      "title": "Act 5: The Château d’If",
+      "subtitle": "Chapters 15–17 — Number 34 and Number 27 (Part II)",
+      "file": "acts/act-05.json",
+      "sceneIds": [
+        "act-05-s01",
+        "act-05-s02",
+        "act-05-s03",
+        "act-05-s04"
+      ],
+      "wordCount": 3697
+    },
+    {
+      "actId": "act-06",
+      "actNumber": 6,
+      "title": "Act 6: The Château d’If",
+      "subtitle": "Chapters 18–20 — The Treasure (Part I)",
+      "file": "acts/act-06.json",
+      "sceneIds": [
+        "act-06-s01",
+        "act-06-s02",
+        "act-06-s03",
+        "act-06-s04"
+      ],
+      "wordCount": 3696
+    },
+    {
+      "actId": "act-07",
+      "actNumber": 7,
+      "title": "Act 7: The Château d’If",
+      "subtitle": "Chapters 21–24 — The Island of Tiboulen",
+      "file": "acts/act-07.json",
+      "sceneIds": [
+        "act-07-s01",
+        "act-07-s02",
+        "act-07-s03",
+        "act-07-s04"
+      ],
+      "wordCount": 4022
+    },
+    {
+      "actId": "act-08",
+      "actNumber": 8,
+      "title": "Act 8: Rome & the Carnival",
+      "subtitle": "Chapters 25–27 — The Unknown",
+      "file": "acts/act-08.json",
+      "sceneIds": [
+        "act-08-s01",
+        "act-08-s02",
+        "act-08-s03",
+        "act-08-s04"
+      ],
+      "wordCount": 3505
+    },
+    {
+      "actId": "act-09",
+      "actNumber": 9,
+      "title": "Act 9: Rome & the Carnival",
+      "subtitle": "Chapters 27–30 — The Story (Part II)",
+      "file": "acts/act-09.json",
+      "sceneIds": [
+        "act-09-s01",
+        "act-09-s02",
+        "act-09-s03",
+        "act-09-s04"
+      ],
+      "wordCount": 3999
+    },
+    {
+      "actId": "act-10",
+      "actNumber": 10,
+      "title": "Act 10: Rome & the Carnival",
+      "subtitle": "Chapters 30–31 — The Fifth of September (Part II)",
+      "file": "acts/act-10.json",
+      "sceneIds": [
+        "act-10-s01",
+        "act-10-s02",
+        "act-10-s03",
+        "act-10-s04"
+      ],
+      "wordCount": 3812
+    },
+    {
+      "actId": "act-11",
+      "actNumber": 11,
+      "title": "Act 11: Rome & the Carnival",
+      "subtitle": "Chapters 32–33 — The Waking",
+      "file": "acts/act-11.json",
+      "sceneIds": [
+        "act-11-s01",
+        "act-11-s02",
+        "act-11-s03",
+        "act-11-s04"
+      ],
+      "wordCount": 3578
+    },
+    {
+      "actId": "act-12",
+      "actNumber": 12,
+      "title": "Act 12: Rome & the Carnival",
+      "subtitle": "Chapters 34–35 — The Colosseum (Part I)",
+      "file": "acts/act-12.json",
+      "sceneIds": [
+        "act-12-s01",
+        "act-12-s02",
+        "act-12-s03",
+        "act-12-s04"
+      ],
+      "wordCount": 3839
+    },
+    {
+      "actId": "act-13",
+      "actNumber": 13,
+      "title": "Act 13: Rome & the Carnival",
+      "subtitle": "Chapters 35–37 — La Mazzolata (Part II)",
+      "file": "acts/act-13.json",
+      "sceneIds": [
+        "act-13-s01",
+        "act-13-s02",
+        "act-13-s03",
+        "act-13-s04"
+      ],
+      "wordCount": 3682
+    },
+    {
+      "actId": "act-14",
+      "actNumber": 14,
+      "title": "Act 14: Rome & the Carnival",
+      "subtitle": "Chapters 37–40 — The Catacombs of Saint Sebastian (Part II)",
+      "file": "acts/act-14.json",
+      "sceneIds": [
+        "act-14-s01",
+        "act-14-s02",
+        "act-14-s03",
+        "act-14-s04"
+      ],
+      "wordCount": 3939
+    },
+    {
+      "actId": "act-15",
+      "actNumber": 15,
+      "title": "Act 15: The Count in Paris",
+      "subtitle": "Chapters 40–41 — The Breakfast (Part II)",
+      "file": "acts/act-15.json",
+      "sceneIds": [
+        "act-15-s01",
+        "act-15-s02",
+        "act-15-s03",
+        "act-15-s04"
+      ],
+      "wordCount": 3430
+    },
+    {
+      "actId": "act-16",
+      "actNumber": 16,
+      "title": "Act 16: The Count in Paris",
+      "subtitle": "Chapters 42–44 — Monsieur Bertuccio",
+      "file": "acts/act-16.json",
+      "sceneIds": [
+        "act-16-s01",
+        "act-16-s02",
+        "act-16-s03",
+        "act-16-s04"
+      ],
+      "wordCount": 4125
+    },
+    {
+      "actId": "act-17",
+      "actNumber": 17,
+      "title": "Act 17: The Count in Paris",
+      "subtitle": "Chapters 44–46 — The Vendetta (Part III)",
+      "file": "acts/act-17.json",
+      "sceneIds": [
+        "act-17-s01",
+        "act-17-s02",
+        "act-17-s03",
+        "act-17-s04"
+      ],
+      "wordCount": 3907
+    },
+    {
+      "actId": "act-18",
+      "actNumber": 18,
+      "title": "Act 18: The Count in Paris",
+      "subtitle": "Chapters 46–48 — Unlimited Credit (Part II)",
+      "file": "acts/act-18.json",
+      "sceneIds": [
+        "act-18-s01",
+        "act-18-s02",
+        "act-18-s03",
+        "act-18-s04"
+      ],
+      "wordCount": 3645
+    },
+    {
+      "actId": "act-19",
+      "actNumber": 19,
+      "title": "Act 19: The Count in Paris",
+      "subtitle": "Chapters 48–51 — Ideology (Part II)",
+      "file": "acts/act-19.json",
+      "sceneIds": [
+        "act-19-s01",
+        "act-19-s02",
+        "act-19-s03",
+        "act-19-s04"
+      ],
+      "wordCount": 4342
+    },
+    {
+      "actId": "act-20",
+      "actNumber": 20,
+      "title": "Act 20: The Count in Paris",
+      "subtitle": "Chapters 51–53 — Pyramus and Thisbe (Part II)",
+      "file": "acts/act-20.json",
+      "sceneIds": [
+        "act-20-s01",
+        "act-20-s02",
+        "act-20-s03",
+        "act-20-s04"
+      ],
+      "wordCount": 3852
     }
   ]
 }
