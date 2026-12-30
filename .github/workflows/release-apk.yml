@@ -1,0 +1,86 @@
+name: Release Android APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests and build static web bundle
+        run: |
+          npm test
+          npm run build
+
+      - name: Generate Capacitor Android project
+        env:
+          CAPACITOR_TELEMETRY: 'false'
+        run: |
+          TAG_NAME="${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}"
+          VERSION="${TAG_NAME#v}"
+          echo "TAG_NAME=${TAG_NAME}" >> "$GITHUB_ENV"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+          # Remove web-host-only Brotli sidecar files before bundling into APK
+          find dist -name '*.br' -delete
+
+          npx cap add android
+          sed -i "s/versionName \"1.0\"/versionName \"${VERSION}\"/" android/app/build.gradle
+
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Build Android APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare release asset
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "gvf-${VERSION}-android.apk"
+          ls -lh "gvf-${VERSION}-android.apk"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" "gvf-${VERSION}-android.apk" --clobber
+          else
+            gh release create "${TAG_NAME}" "gvf-${VERSION}-android.apk" \
+              --title "GVF ${TAG_NAME}" \
+              --notes "GVF ${TAG_NAME} — Android APK (package \`io.gre.gvf\`, Act I playable MVP, debug-signed for direct sideloading)."
+          fi
