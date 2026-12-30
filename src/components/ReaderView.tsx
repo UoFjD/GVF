@@ -1,5 +1,13 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Check, User, X } from 'lucide-react';
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from 'react';
+import { ArrowLeft, Check, User, X } from 'lucide-react';
 import type { CharacterInfo, CandidateSlot } from '../domain/schema';
 import type { ResolvedParagraph, ResolvedScene, ResolvedSlot } from '../engine/streamDirector';
 import { IgnitionCard, type IgnitionResolutionPayload } from './IgnitionCard';
@@ -10,6 +18,8 @@ export interface ReaderViewProps {
   characters: CharacterInfo[];
   showRecapBanner: boolean;
   initialBookmarkIdx?: number;
+  previousSceneTitle?: string | null;
+  onGoPreviousScene?: () => void;
   onDismissRecap: () => void;
   onIgnitionResolved: (payload: IgnitionResolutionPayload) => void;
   onLuckyGuessUndo: (wordId: string) => void;
@@ -89,6 +99,8 @@ export function ReaderView({
   characters,
   showRecapBanner,
   initialBookmarkIdx = 0,
+  previousSceneTitle = null,
+  onGoPreviousScene,
   onDismissRecap,
   onIgnitionResolved,
   onLuckyGuessUndo,
@@ -103,6 +115,24 @@ export function ReaderView({
   const [activeCharacter, setActiveCharacter] = useState<CharacterInfo | null>(null);
   const paraRefs = useRef<Map<number, HTMLElement>>(new Map());
   const restoredSceneIdRef = useRef<string | null>(null);
+  const backSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+
+  const handleHeaderPointerDown = (e: PointerEvent<HTMLElement>) => {
+    // Ignore left-edge (<28px) so we never fight iOS Safari's system edge-back swipe
+    if (!onGoPreviousScene || !previousSceneTitle || e.clientX < 28) return;
+    backSwipeRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+  };
+
+  const handleHeaderPointerUp = (e: PointerEvent<HTMLElement>) => {
+    const start = backSwipeRef.current;
+    backSwipeRef.current = null;
+    if (!start || start.pointerId !== e.pointerId || !onGoPreviousScene) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (dx > 56 && Math.abs(dx) > 2.5 * Math.abs(dy)) {
+      onGoPreviousScene();
+    }
+  };
 
   // Reset per-scene local UI state when scene changes
   useEffect(() => {
@@ -319,19 +349,33 @@ export function ReaderView({
         </aside>
       )}
 
-      <header style={{ marginBottom: '28px' }}>
-        <p
-          style={{
-            margin: '0 0 8px',
-            fontSize: '11.5px',
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            color: 'var(--text-muted)',
-            fontWeight: 600,
-          }}
-        >
-          {resolvedScene.scene.chapterSource}
-        </p>
+      <header
+        style={{ marginBottom: '26px' }}
+        onPointerDown={handleHeaderPointerDown}
+        onPointerUp={handleHeaderPointerUp}
+        onPointerCancel={() => {
+          backSwipeRef.current = null;
+        }}
+      >
+        {previousSceneTitle && onGoPreviousScene && (
+          <button
+            type="button"
+            onClick={onGoPreviousScene}
+            aria-label={`Back to ${previousSceneTitle}`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              marginBottom: '14px',
+              padding: '4px 0',
+              fontSize: '12.5px',
+              color: 'var(--text-muted)',
+            }}
+          >
+            <ArrowLeft size={14} strokeWidth={1.6} />
+            <span>{previousSceneTitle}</span>
+          </button>
+        )}
         <h1
           style={{
             margin: 0,

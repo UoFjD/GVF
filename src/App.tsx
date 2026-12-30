@@ -143,6 +143,36 @@ export function App() {
     );
   }, [currentAct, prefs?.currentSceneId]);
 
+  // Compute previous scene (for 1-tap / swipe-right accidental-advance recovery)
+  const previousSceneInfo = useMemo(() => {
+    if (!corePacks || !currentAct || !currentScenePack) return null;
+    const idx = currentAct.scenes.findIndex(
+      (s) => s.sceneId === currentScenePack.sceneId
+    );
+    if (idx > 0) {
+      const prev = currentAct.scenes[idx - 1];
+      return { sceneId: prev.sceneId, title: prev.title };
+    }
+    const prevActMeta = corePacks.manifest.acts.find(
+      (a) => a.actNumber === currentAct.actNumber - 1
+    );
+    if (prevActMeta && prevActMeta.sceneIds.length > 0) {
+      return {
+        sceneId: prevActMeta.sceneIds[prevActMeta.sceneIds.length - 1],
+        title: prevActMeta.title,
+      };
+    }
+    return null;
+  }, [corePacks, currentAct, currentScenePack]);
+
+  const scenesInCurrentAct = useMemo(() => {
+    if (!currentAct) return [];
+    return currentAct.scenes.map((s) => ({
+      sceneId: s.sceneId,
+      sceneNumber: s.sceneNumber,
+      title: s.title,
+    }));
+  }, [currentAct]);
   // Compute honest nextSceneTitle based on whether the next scene/Act is actually compiled in manifest
   const effectiveNextSceneTitle = useMemo(() => {
     if (!corePacks || !currentAct || !currentScenePack) return null;
@@ -595,6 +625,11 @@ export function App() {
         sceneLabel={
           currentScenePack ? `Scene ${currentScenePack.sceneNumber}` : 'Marseille'
         }
+        currentSceneId={currentScenePack?.sceneId}
+        scenesInAct={scenesInCurrentAct}
+        onSelectScene={(sceneId) => {
+          void jumpToScene(sceneId);
+        }}
         progressPct={sceneProgressPct}
         battery1Pct={prefs.battery1Pct}
         theme={prefs.theme}
@@ -609,6 +644,14 @@ export function App() {
           characters={corePacks.manifest.characters}
           showRecapBanner={showRecapBanner}
           initialBookmarkIdx={prefs.bookmarkParagraphIdx}
+          previousSceneTitle={previousSceneInfo?.title ?? null}
+          onGoPreviousScene={
+            previousSceneInfo
+              ? () => {
+                  void jumpToScene(previousSceneInfo.sceneId);
+                }
+              : undefined
+          }
           onDismissRecap={() => setShowRecapBanner(false)}
           onIgnitionResolved={handleIgnitionResolved}
           onLuckyGuessUndo={handleLuckyGuessUndo}

@@ -1,9 +1,26 @@
-import { BatteryLow, BookOpen, Monitor, Moon, Sun } from 'lucide-react';
+import { useState } from 'react';
+import {
+  BatteryLow,
+  ChevronDown,
+  Compass,
+  Monitor,
+  Moon,
+  Sun,
+} from 'lucide-react';
 import type { ThemePreference } from '../domain/schema';
+
+export interface SceneNavOption {
+  sceneId: string;
+  sceneNumber: number;
+  title: string;
+}
 
 export interface TopBarProps {
   targetScore: number;
   sceneLabel: string;
+  currentSceneId?: string;
+  scenesInAct?: SceneNavOption[];
+  onSelectScene?: (sceneId: string) => void;
   progressPct?: number;
   battery1Pct: boolean;
   theme: ThemePreference;
@@ -15,6 +32,9 @@ export interface TopBarProps {
 export function TopBar({
   targetScore,
   sceneLabel,
+  currentSceneId,
+  scenesInAct = [],
+  onSelectScene,
   progressPct = 0,
   battery1Pct,
   theme,
@@ -22,8 +42,10 @@ export function TopBar({
   onToggleBattery1Pct,
   onCycleTheme,
 }: TopBarProps) {
+  const [pickerOpen, setPickerOpen] = useState(false);
   const ThemeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor;
   const clampedPct = Math.max(0, Math.min(100, progressPct));
+  const canPickScene = scenesInAct.length > 1 && Boolean(onSelectScene);
 
   return (
     <header
@@ -53,24 +75,57 @@ export function TopBar({
           color: 'var(--text-primary)',
         }}
       >
-        <BookOpen size={17} strokeWidth={1.6} style={{ color: 'var(--accent)' }} />
+        <Compass size={17} strokeWidth={1.6} style={{ color: 'var(--accent)' }} />
         <span>Ledger</span>
       </button>
 
-      <span
-        style={{
-          fontSize: '12px',
-          letterSpacing: '0.06em',
-          textTransform: 'uppercase',
-          color: 'var(--text-muted)',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          maxWidth: '150px',
-        }}
-      >
-        {sceneLabel}
-      </span>
+      {canPickScene ? (
+        <button
+          type="button"
+          onClick={() => setPickerOpen((open) => !open)}
+          aria-expanded={pickerOpen}
+          aria-label={sceneLabel}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            padding: '5px 8px',
+            borderRadius: '8px',
+            fontSize: '12px',
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            color: pickerOpen ? 'var(--text-primary)' : 'var(--text-muted)',
+            background: pickerOpen ? 'var(--bg-surface)' : 'transparent',
+            maxWidth: '160px',
+          }}
+        >
+          <span
+            style={{
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {sceneLabel}
+          </span>
+          <ChevronDown size={13} strokeWidth={1.7} />
+        </button>
+      ) : (
+        <span
+          style={{
+            fontSize: '12px',
+            letterSpacing: '0.06em',
+            textTransform: 'uppercase',
+            color: 'var(--text-muted)',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            maxWidth: '150px',
+          }}
+        >
+          {sceneLabel}
+        </span>
+      )}
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
         <button
@@ -136,6 +191,84 @@ export function TopBar({
           }}
         />
       </div>
+
+      {/* Quiet Scene Switcher Sheet */}
+      {pickerOpen && canPickScene && (
+        <>
+          <div
+            onClick={() => setPickerOpen(false)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              top: '52px',
+              zIndex: 24,
+              background: 'rgba(15, 14, 12, 0.35)',
+            }}
+          />
+          <nav
+            aria-label="Scenes in this Act"
+            style={{
+              position: 'absolute',
+              top: '100%',
+              left: '14px',
+              right: '14px',
+              marginTop: '6px',
+              zIndex: 25,
+              padding: '8px',
+              borderRadius: '14px',
+              background: 'var(--bg-surface)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '4px',
+            }}
+          >
+            {scenesInAct.map((sc) => {
+              const active = sc.sceneId === currentSceneId;
+              return (
+                <button
+                  key={sc.sceneId}
+                  type="button"
+                  onClick={() => {
+                    setPickerOpen(false);
+                    onSelectScene?.(sc.sceneId);
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'baseline',
+                    gap: '12px',
+                    padding: '11px 12px',
+                    borderRadius: '10px',
+                    background: active ? 'var(--bg-page)' : 'transparent',
+                    textAlign: 'left',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: '12px',
+                      fontVariantNumeric: 'tabular-nums',
+                      color: active ? 'var(--accent)' : 'var(--text-muted)',
+                      fontWeight: 600,
+                      width: '16px',
+                    }}
+                  >
+                    {sc.sceneNumber}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: '15.5px',
+                      fontWeight: active ? 600 : 400,
+                      color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {sc.title}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+        </>
+      )}
     </header>
   );
 }

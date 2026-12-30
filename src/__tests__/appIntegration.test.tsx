@@ -61,7 +61,24 @@ describe('GREFF End-to-End Flow on Real Compiled Act 1', () => {
     fireEvent.pointerUp(nextBtn, { clientX: 201, clientY: 281, pointerId: 1 });
 
     // 5. Real compiled Scene 2 loads
-    expect(await screen.findByText(/Father and Son/i)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /Father and Son/i })
+    ).toBeInTheDocument();
+
+    // 5b. Accidental advance recovery: return to previous scene in one tap
+    fireEvent.click(
+      screen.getByRole('button', { name: /Back to Arrival of the Pharaon/i })
+    );
+    expect(
+      await screen.findByRole('heading', { name: /Arrival of the Pharaon/i })
+    ).toBeInTheDocument();
+
+    // 5c. TopBar scene switcher jumps cleanly back to Scene 2
+    fireEvent.click(screen.getByRole('button', { name: /Scene 1/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Father and Son/i }));
+    expect(
+      await screen.findByRole('heading', { name: /Father and Son/i })
+    ).toBeInTheDocument();
 
     // 6. Open Ledger and verify 32 clusters and encountered words
     fireEvent.click(screen.getByRole('button', { name: /Ledger/i }));
