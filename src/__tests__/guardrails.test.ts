@@ -76,10 +76,30 @@ describe('GREFF Architectural & Emotional-Safety Guardrails', () => {
     expect(viteCfg).toContain('brotliCompress');
   });
 
-  it('enforces Zero Chain-Lookup Defining Vocabulary via the ~7,000-word Oxford/Longman/Subtlex corpus', () => {
+  it('enforces Zero Chain-Lookup Defining Vocabulary via the ~7,000-word ECDICT + SUBTLEX-US corpus', () => {
     const vocab = loadDefiningVocab();
     expect(vocab.size).toBeGreaterThanOrEqual(6000);
     expect(vocab.size).toBeLessThanOrEqual(8000);
+
+    // Data-driven verification: low-frequency C1/C2 / GRE chain-lookup words must fail
+    const chainLookupTraps = [
+      'deceit',
+      'evince',
+      'servile',
+      'malice',
+      'caustic',
+      'candor',
+      'duplicity',
+      'reticence',
+      'loquacity',
+      'parsimony',
+      'scorn',
+      'rebuke',
+      'fleeting',
+    ];
+    expect(findNonDefiningWords(chainLookupTraps.join(' '))).toEqual(chainLookupTraps);
+    // Inflected everyday forms resolve cleanly via ECDICT exchange + wink-lemmatizer
+    expect(findNonDefiningWords('went taught children worse softening overflowing')).toEqual([]);
 
     const manifest = JSON.parse(
       readFileSync(join(process.cwd(), 'public', 'packs', 'manifest.json'), 'utf-8')
