@@ -41,20 +41,48 @@ jobs:
           npm test
           npm run build
 
-      - name: Generate Capacitor Android project
+      - name: Generate Capacitor Android project and configure release signing
         env:
           CAPACITOR_TELEMETRY: 'false'
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           TAG_NAME="${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}"
           VERSION="${TAG_NAME#v}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${VERSION%%-*}"
+          VERSION_CODE=$(( ${MAJOR:-0} * 10000 + ${MINOR:-0} * 100 + ${PATCH:-0} ))
+          if [ "$VERSION_CODE" -lt 1 ]; then VERSION_CODE=1; fi
+
           echo "TAG_NAME=${TAG_NAME}" >> "$GITHUB_ENV"
           echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=${VERSION_CODE}" >> "$GITHUB_ENV"
 
           # Remove web-host-only Brotli sidecar files before bundling into APK
           find dist -name '*.br' -delete
 
           npx cap add android
+          sed -i "s/versionCode 1/versionCode ${VERSION_CODE}/" android/app/build.gradle
           sed -i "s/versionName \"1.0\"/versionName \"${VERSION}\"/" android/app/build.gradle
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file('release.keystore')
+                      storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                      keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                      keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          GRADLE
 
       - name: Accept Android SDK licenses
         run: |
@@ -62,25 +90,40 @@ jobs:
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           fi
 
-      - name: Build Android APK
+      - name: Build release-signed Android APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
 
-      - name: Prepare release asset
+      - name: Verify APK signature and prepare release asset
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "gvf-${VERSION}-android.apk"
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$APK_PATH"
+          fi
+          cp "$APK_PATH" "gvf-${VERSION}-android.apk"
           ls -lh "gvf-${VERSION}-android.apk"
+
+      - name: Clean up keystore
+        if: always()
+        run: rm -f android/app/release.keystore
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          NOTES="GVF ${TAG_NAME} — Release-signed Android APK (package \`io.gre.gvf\`, versionCode \`${VERSION_CODE}\`, Act I playable MVP)."
           if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
             gh release upload "${TAG_NAME}" "gvf-${VERSION}-android.apk" --clobber
+            gh release edit "${TAG_NAME}" --title "GVF ${TAG_NAME}" --notes "${NOTES}"
           else
             gh release create "${TAG_NAME}" "gvf-${VERSION}-android.apk" \
               --title "GVF ${TAG_NAME}" \
-              --notes "GVF ${TAG_NAME} — Android APK (package \`io.gre.gvf\`, Act I playable MVP, debug-signed for direct sideloading)."
+              --notes "${NOTES}"
           fi
