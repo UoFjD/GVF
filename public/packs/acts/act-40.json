@@ -1,0 +1,4233 @@
+{
+  "actId": "act-40",
+  "actNumber": 40,
+  "title": "Act 40: The Reckoning",
+  "subtitle": "Chapter 117 — The Fifth of October (Part I)",
+  "scenes": [
+    {
+      "sceneId": "act-40-s01",
+      "actId": "act-40",
+      "actNumber": 40,
+      "sceneNumber": 1,
+      "globalIndex": 156,
+      "title": "The Fifth of October (Part I)",
+      "chapterSource": "Chapter 117 — The Fifth of October (Part I)",
+      "wordCount": 1015,
+      "recapBlurb": "After enduring a month of agonizing grief over Valentine's apparent death, Maximilian Morrel has held onto Monte Cristo's promise that his suffering would end on the fifth of October. Now, as twilight falls over the Mediterranean, Maximilian arrives at the count's remote island to claim the peace of death.",
+      "wellnessCue": "Unclench your jaw and drop your shoulders. Take a sip of water. Stopping here counts as a full scene.",
+      "nextSceneTitle": "The Fifth of October (Part II)",
+      "paragraphs": [
+        {
+          "paragraphIdx": 0,
+          "baseText": "Around six o'clock in the evening, an opal-colored light bathed the blue ocean as the autumn sun sank low. The heat of the day had begun to ease, and a gentle breeze drifted across the Mediterranean, carrying the sweet scent of coastal plants mixed with the crisp tang of salt water. A sleek yacht, refined and graceful in its lines, glided smoothly through the gathering dusk, leaving a shimmering trail of white foam behind it.",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p0-0",
+              "wordId": "abate",
+              "lemma": "abate",
+              "roiRank": 65,
+              "clusterId": "mitigation-soothing",
+              "wordClass": "logical_operator",
+              "startOffset": 140,
+              "endOffset": 144,
+              "rawPhrase": "ease",
+              "escalatedPhrase": "abate",
+              "stressGuide": "uh·BAYT",
+              "primeGloss": "calm down",
+              "whisperNudge": "Heat dropping at dusk",
+              "promptText": "Here, 'abate' means the heat began to:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "grow weaker and fade",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "get much hotter fast",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "stay the exact same",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "intensify",
+              "blurbHit": "Yes—abate means to become less strong or intense.",
+              "blurbMiss": "Not quite; abate means to ease off, the opposite of intensify.",
+              "warm2Pills": [
+                {
+                  "word": "abate",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "foster",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to encourage growth, not ease off."
+                },
+                {
+                  "word": "magnify",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to make larger or stronger, not fade."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p0-1",
+              "wordId": "chaste",
+              "lemma": "chaste",
+              "roiRank": 1300,
+              "clusterId": "polysemy-restraint",
+              "wordClass": "polysemy_trap",
+              "startOffset": 299,
+              "endOffset": 306,
+              "rawPhrase": "refined",
+              "escalatedPhrase": "chaste",
+              "stressGuide": "CHAYST",
+              "primeGloss": "clean-lined",
+              "whisperNudge": "Simple, graceful yacht design",
+              "promptText": "For a yacht's style, 'chaste' means:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "pure in morals",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "simple and clean",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "cheap and plain",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "ornate",
+              "blurbHit": "Right—in design, chaste means simple, pure, and not showy.",
+              "blurbMiss": "Watch the trap: 'pure in morals' is the everyday sense, not the design sense.",
+              "warm2Pills": [
+                {
+                  "word": "lax",
+                  "isCorrect": false,
+                  "mismatchNote": "Means careless or loose, which does not fit sleek lines."
+                },
+                {
+                  "word": "chaste",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "opulent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means rich and showy, the opposite of simple."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 1,
+          "baseText": "Standing at the bow was a tall, dark-haired young man whose eyes widened as a cone-shaped mass of rock rose out of the twilight sea. \"Is that Monte Cristo?\" Maximilian asked, his voice heavy with deep sorrow. \"Yes, sir,\" the captain replied. \"We have reached it.\" Maximilian echoed the words in a tone of unspoken sadness, his strained smile revealing far more anguish than tears ever could.",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p1-0",
+              "wordId": "melancholy",
+              "lemma": "melancholy",
+              "roiRank": 1146,
+              "clusterId": "apathy-detachment",
+              "wordClass": "attitude_posture",
+              "startOffset": 196,
+              "endOffset": 207,
+              "rawPhrase": "deep sorrow",
+              "escalatedPhrase": "melancholy",
+              "stressGuide": "MEL·un·kol·ee",
+              "primeGloss": "deep sadness",
+              "whisperNudge": "Heavy sorrow in his voice",
+              "promptText": "Maximilian's tone of 'melancholy' shows:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "bored, cold distance",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "quiet, lasting sadness",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "sudden, loud anger",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "apathy",
+              "blurbHit": "Spot on—melancholy is a deep, thoughtful sadness.",
+              "blurbMiss": "Careful; melancholy is deep sorrow, not cold apathy.",
+              "warm2Pills": [
+                {
+                  "word": "ardor",
+                  "isCorrect": false,
+                  "mismatchNote": "Means warm passion, which clashes with his grief."
+                },
+                {
+                  "word": "melancholy",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "zeal",
+                  "isCorrect": false,
+                  "mismatchNote": "Means eager energy, the opposite of heavy sorrow."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p1-1",
+              "wordId": "ineffable",
+              "lemma": "ineffable",
+              "roiRank": 1229,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 305,
+              "endOffset": 313,
+              "rawPhrase": "unspoken",
+              "escalatedPhrase": "ineffable",
+              "stressGuide": "in·EF·uh·bul",
+              "primeGloss": "beyond words",
+              "whisperNudge": "Sadness too deep to say",
+              "promptText": "In this scene, 'ineffable' sadness is:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "too deep for words",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "fake and put on",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "easy to talk about",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "expressible",
+              "blurbHit": "Yes—ineffable means too great or deep to put into words.",
+              "blurbMiss": "Not quite; ineffable means beyond words, unlike expressible.",
+              "warm2Pills": [
+                {
+                  "word": "ineffable",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "trivial",
+                  "isCorrect": false,
+                  "mismatchNote": "Means small and unimportant, not overwhelming."
+                },
+                {
+                  "word": "lukewarm",
+                  "isCorrect": false,
+                  "mismatchNote": "Means mild or half-hearted, not deep."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p1-2",
+              "wordId": "forced",
+              "lemma": "forced",
+              "roiRank": 883,
+              "clusterId": "polysemy-judgment",
+              "wordClass": "polysemy_trap",
+              "startOffset": 327,
+              "endOffset": 335,
+              "rawPhrase": "strained",
+              "escalatedPhrase": "forced",
+              "stressGuide": "FORST",
+              "primeGloss": "fake-feeling",
+              "whisperNudge": "A smile hiding pain",
+              "promptText": "A 'forced' smile here means:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "bright and joyful",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "not natural or real",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "made by a law",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "spontaneous",
+              "blurbHit": "Right—a forced smile is strained and not natural.",
+              "blurbMiss": "Watch the trap: 'made by a law' is the literal sense, not spontaneous.",
+              "warm2Pills": [
+                {
+                  "word": "affluent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means wealthy, which does not fit a smile."
+                },
+                {
+                  "word": "forced",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "bountiful",
+                  "isCorrect": false,
+                  "mismatchNote": "Means generous and plentiful, not strained."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 2,
+          "baseText": "A sharp flash of light flickered on the dark shore, followed by the crack of a gunshot. Maximilian took the loaded rifle the captain offered, raised it slowly, and fired into the air in reply. Minutes later, the sails came down, and a rowboat carried him into a sheltered natural cove. Refusing the sailors' offer to carry him ashore, he stepped straight into waist-deep water with quiet indifference, waded to the sand, and stood dripping in the dark.",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p2-0",
+              "wordId": "unassuming",
+              "lemma": "unassuming",
+              "roiRank": 104,
+              "clusterId": "candor-innocence",
+              "wordClass": "attitude_posture",
+              "startOffset": 382,
+              "endOffset": 387,
+              "rawPhrase": "quiet",
+              "escalatedPhrase": "unassuming",
+              "stressGuide": "un·uh·SOO·ming",
+              "primeGloss": "low-key",
+              "whisperNudge": "Wading ashore without fuss",
+              "promptText": "'Unassuming' indifference means he is:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "modest and not loud",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "proud and bossy",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "shy and afraid",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "pretentious",
+              "blurbHit": "Yes—unassuming means modest and not trying to impress.",
+              "blurbMiss": "Not quite; unassuming is low-key, the opposite of pretentious.",
+              "warm2Pills": [
+                {
+                  "word": "vain",
+                  "isCorrect": false,
+                  "mismatchNote": "Means overly proud of looks, which clashes here."
+                },
+                {
+                  "word": "conceited",
+                  "isCorrect": false,
+                  "mismatchNote": "Means full of oneself, the opposite of modest."
+                },
+                {
+                  "word": "unassuming",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 3,
+          "baseText": "As Maximilian turned to look for a guide, a firm hand settled on his shoulder. \"Good evening, Maximilian,\" Monte Cristo said warmly. \"You are right on time.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 4,
+          "baseText": "\"Count,\" Maximilian replied, grasping his friend's hand with sudden warmth, before glancing back in surprise at the silent sailors already rowing away without taking a single coin. \"Never mind them,\" Monte Cristo said with a smile. \"I have a standing arrangement here.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 5,
+          "baseText": "Maximilian stared at him. \"You are not the same man here as you were in Paris. Here, you actually laugh.\" Monte Cristo's brow darkened for a fraction of a second, and he accepted the reminder with a quiet nod. \"You are right to call me back to myself,\" the count said softly. \"Seeing you again made me forget, for one carefree moment, how quickly happiness fades.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p5-0",
+              "wordId": "acquiesce",
+              "lemma": "acquiesce",
+              "roiRank": 74,
+              "clusterId": "stubborn-unyielding",
+              "wordClass": "attitude_posture",
+              "startOffset": 170,
+              "endOffset": 178,
+              "rawPhrase": "accepted",
+              "escalatedPhrase": "acquiesced to",
+              "stressGuide": "ak·wee·ES",
+              "primeGloss": "quietly agree",
+              "whisperNudge": "Accepting with a quiet nod",
+              "promptText": "'Acquiesced to' shows he:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "cheered with joy",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "gave in without fighting",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "fought back right away",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "resisted",
+              "blurbHit": "Spot on—acquiesce means to accept something quietly without protest.",
+              "blurbMiss": "Careful; acquiesce means to give in quietly, unlike resisted.",
+              "warm2Pills": [
+                {
+                  "word": "reproved",
+                  "isCorrect": false,
+                  "mismatchNote": "Means scolded, which is the opposite of nodding in agreement."
+                },
+                {
+                  "word": "acquiesced to",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "scoffed at",
+                  "isCorrect": false,
+                  "mismatchNote": "Means mocked, not quietly accepted."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p5-1",
+              "wordId": "frivolous",
+              "lemma": "frivolous",
+              "roiRank": 62,
+              "clusterId": "trivial-momentous",
+              "wordClass": "attitude_posture",
+              "startOffset": 318,
+              "endOffset": 326,
+              "rawPhrase": "carefree",
+              "escalatedPhrase": "frivolous",
+              "stressGuide": "FRIV·uh·lus",
+              "primeGloss": "not serious",
+              "whisperNudge": "Forgetting pain for a moment",
+              "promptText": "A 'frivolous' moment here is:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "light and not serious",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "mean and cruel",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "deep and heavy",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "grave",
+              "blurbHit": "Yes—frivolous means playful and not serious.",
+              "blurbMiss": "Not quite; frivolous means light and carefree, the opposite of grave.",
+              "warm2Pills": [
+                {
+                  "word": "weighty",
+                  "isCorrect": false,
+                  "mismatchNote": "Means heavy and important, not lighthearted."
+                },
+                {
+                  "word": "solemn",
+                  "isCorrect": false,
+                  "mismatchNote": "Means serious and formal, the opposite of carefree."
+                },
+                {
+                  "word": "frivolous",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 6,
+          "baseText": "\"No, laugh if you can,\" Maximilian urged, mistaking the count's warmth for a deliberate effort to give him courage. \"I came here like a gladiator entering the arena—ready to salute you before I die.\" Monte Cristo studied him closely. \"Then you have not been comforted?\" \"How could I be?\" Maximilian answered, a flash of bitterness crossing his face.",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p6-0",
+              "wordId": "console",
+              "lemma": "console",
+              "roiRank": 816,
+              "clusterId": "mitigation-soothing",
+              "wordClass": "logical_operator",
+              "startOffset": 258,
+              "endOffset": 267,
+              "rawPhrase": "comforted",
+              "escalatedPhrase": "consoled",
+              "stressGuide": "kun·SOHL",
+              "primeGloss": "ease grief",
+              "whisperNudge": "Comforting someone in pain",
+              "promptText": "To be 'consoled' means to be:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "comforted in sadness",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "made even more angry",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "left all alone",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "distressed",
+              "blurbHit": "Right—console means to comfort someone who is sad.",
+              "blurbMiss": "Careful; console means to soothe grief, the opposite of distressed.",
+              "warm2Pills": [
+                {
+                  "word": "undermined",
+                  "isCorrect": false,
+                  "mismatchNote": "Means weakened or hurt, not soothed."
+                },
+                {
+                  "word": "admonished",
+                  "isCorrect": false,
+                  "mismatchNote": "Means scolded or warned, not comforted."
+                },
+                {
+                  "word": "consoled",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p6-1",
+              "wordId": "rancor",
+              "lemma": "rancor",
+              "roiRank": 70,
+              "clusterId": "hostility-malice",
+              "wordClass": "attitude_posture",
+              "startOffset": 320,
+              "endOffset": 330,
+              "rawPhrase": "bitterness",
+              "escalatedPhrase": "rancor",
+              "stressGuide": "RANG·kur",
+              "primeGloss": "deep bitterness",
+              "whisperNudge": "A flash of bitter pain",
+              "promptText": "'Rancor' in his face shows:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "warm, kind forgiveness",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "mild, brief surprise",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "deep, lasting bitterness",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "goodwill",
+              "blurbHit": "Yes—rancor is deep, lasting bitterness or anger.",
+              "blurbMiss": "Not quite; rancor is bitter anger, the opposite of goodwill.",
+              "warm2Pills": [
+                {
+                  "word": "generosity",
+                  "isCorrect": false,
+                  "mismatchNote": "Means kindness and giving, the opposite of bitterness."
+                },
+                {
+                  "word": "rancor",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "artlessness",
+                  "isCorrect": false,
+                  "mismatchNote": "Means simple honesty, not bitter anger."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 7,
+          "baseText": "\"Listen to me,\" the count said, his voice dropping to a low, serious tone. \"Do you still feel that wild, burning thirst that can only be satisfied in the grave? Are you still driven by regret, or are you simply worn down by utter exhaustion and fragile hope? Do not limit yourself to polite answers—tell me the truth.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p7-0",
+              "wordId": "consequential",
+              "lemma": "consequential",
+              "roiRank": 99,
+              "clusterId": "trivial-momentous",
+              "wordClass": "scalar_degree",
+              "startOffset": 61,
+              "endOffset": 68,
+              "rawPhrase": "serious",
+              "escalatedPhrase": "consequential",
+              "stressGuide": "kon·suh·KWEN·shul",
+              "primeGloss": "high-stakes",
+              "whisperNudge": "A low, serious tone",
+              "promptText": "A 'consequential' tone here is:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "soft and shy",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "serious and important",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "light and joking",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "trivial",
+              "blurbHit": "Spot on—consequential means important and carrying weight.",
+              "blurbMiss": "Careful; consequential means important, the opposite of trivial.",
+              "warm2Pills": [
+                {
+                  "word": "insipid",
+                  "isCorrect": false,
+                  "mismatchNote": "Means dull and flat, not serious and weighty."
+                },
+                {
+                  "word": "fitful",
+                  "isCorrect": false,
+                  "mismatchNote": "Means starting and stopping, not steady and serious."
+                },
+                {
+                  "word": "consequential",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p7-1",
+              "wordId": "appease",
+              "lemma": "appease",
+              "roiRank": 258,
+              "clusterId": "mitigation-soothing",
+              "wordClass": "logical_operator",
+              "startOffset": 137,
+              "endOffset": 146,
+              "rawPhrase": "satisfied",
+              "escalatedPhrase": "appeased",
+              "stressGuide": "uh·PEEZ",
+              "primeGloss": "calm down",
+              "whisperNudge": "Quenching a burning thirst",
+              "promptText": "To be 'appeased' means to be:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "calmed and satisfied",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "ignored completely",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "stirred up more",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "provoked",
+              "blurbHit": "Yes—appease means to calm or satisfy a strong demand or feeling.",
+              "blurbMiss": "Not quite; appease means to calm down, the opposite of provoked.",
+              "warm2Pills": [
+                {
+                  "word": "appeased",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "sabotaged",
+                  "isCorrect": false,
+                  "mismatchNote": "Means ruined on purpose, not satisfied."
+                },
+                {
+                  "word": "abetted",
+                  "isCorrect": false,
+                  "mismatchNote": "Means helped in wrongdoing, not calmed."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p7-2",
+              "wordId": "actuate",
+              "lemma": "actuate",
+              "roiRank": 1300,
+              "clusterId": "cause-consequence",
+              "wordClass": "logical_operator",
+              "startOffset": 175,
+              "endOffset": 181,
+              "rawPhrase": "driven",
+              "escalatedPhrase": "actuated",
+              "stressGuide": "AK·choo·ayt",
+              "primeGloss": "cause action",
+              "whisperNudge": "Driven by regret",
+              "promptText": "To be 'actuated' by regret means:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "stopped cold by it",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "freed from it",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "pushed into action by it",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "deterred",
+              "blurbHit": "Right—actuate means to move someone to act.",
+              "blurbMiss": "Careful; actuate means to drive to action, the opposite of deterred.",
+              "warm2Pills": [
+                {
+                  "word": "circumscribed",
+                  "isCorrect": false,
+                  "mismatchNote": "Means limited or boxed in, not driven forward."
+                },
+                {
+                  "word": "confined",
+                  "isCorrect": false,
+                  "mismatchNote": "Means kept inside limits, not pushed to act."
+                },
+                {
+                  "word": "actuated",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p7-3",
+              "wordId": "prostration",
+              "lemma": "prostration",
+              "roiRank": 1300,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 224,
+              "endOffset": 240,
+              "rawPhrase": "utter exhaustion",
+              "escalatedPhrase": "prostration",
+              "stressGuide": "pros·TRAY·shun",
+              "primeGloss": "total tiredness",
+              "whisperNudge": "Worn down completely",
+              "promptText": "'Prostration' here means:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "sudden burst of energy",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "mild tiredness after work",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "total physical or mental tiredness",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "vitality",
+              "blurbHit": "Yes—prostration is extreme exhaustion that leaves you flat.",
+              "blurbMiss": "Not quite; prostration is total burnout, the opposite of vitality.",
+              "warm2Pills": [
+                {
+                  "word": "prostration",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "ardor",
+                  "isCorrect": false,
+                  "mismatchNote": "Means fiery energy, the opposite of exhaustion."
+                },
+                {
+                  "word": "zeal",
+                  "isCorrect": false,
+                  "mismatchNote": "Means eager drive, not being worn down."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p7-4",
+              "wordId": "unstable",
+              "lemma": "unstable",
+              "roiRank": 880,
+              "clusterId": "change-instability",
+              "wordClass": "logical_operator",
+              "startOffset": 245,
+              "endOffset": 252,
+              "rawPhrase": "fragile",
+              "escalatedPhrase": "unstable",
+              "stressGuide": "un·STAY·bul",
+              "primeGloss": "shaky",
+              "whisperNudge": "Hope that could break",
+              "promptText": "'Unstable' hope is:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "rock-solid and sure",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "shaky and likely to fail",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "already dead and gone",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "steadfast",
+              "blurbHit": "Spot on—unstable means shaky and likely to change or break.",
+              "blurbMiss": "Careful; unstable means shaky, the opposite of steadfast.",
+              "warm2Pills": [
+                {
+                  "word": "unwavering",
+                  "isCorrect": false,
+                  "mismatchNote": "Means steady and firm, not fragile."
+                },
+                {
+                  "word": "unstable",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "permanent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means lasting forever, the opposite of shaky."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p7-5",
+              "wordId": "confine",
+              "lemma": "confine",
+              "roiRank": 881,
+              "clusterId": "polysemy-restraint",
+              "wordClass": "polysemy_trap",
+              "startOffset": 266,
+              "endOffset": 271,
+              "rawPhrase": "limit",
+              "escalatedPhrase": "confine",
+              "stressGuide": "kun·FYN",
+              "primeGloss": "keep within",
+              "whisperNudge": "Sticking only to polite answers",
+              "promptText": "To 'confine' yourself to polite answers means:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "keep yourself within limits",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "speak freely and openly",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "lock someone in jail",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "broaden",
+              "blurbHit": "Yes—confine here means to keep your words within a narrow limit.",
+              "blurbMiss": "Watch the trap: 'lock in jail' is the physical sense, not broaden.",
+              "warm2Pills": [
+                {
+                  "word": "confine",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "forgo",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to give up, not keep within limits."
+                },
+                {
+                  "word": "squander",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to waste, which does not fit polite answers."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 8,
+          "baseText": "\"I am completely calm,\" Maximilian replied steadily, offering his hand so the count could feel his even pulse. \"I love my sister Julie and her husband Emmanuel, but I could not endure watching Julie weep, and Emmanuel would wrestle the weapon from my hand. You promised to wait until the fifth of October. Today is the fifth, and it is nine o'clock. I have three hours left.\" Monte Cristo heard the quiet truthfulness in his friend's voice, and a cold chill ran down his spine. \"Very well,\" the count murmured. \"Come with me.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p8-0",
+              "wordId": "bear",
+              "lemma": "bear",
+              "roiRank": 882,
+              "clusterId": "polysemy-restraint",
+              "wordClass": "polysemy_trap",
+              "startOffset": 177,
+              "endOffset": 183,
+              "rawPhrase": "endure",
+              "escalatedPhrase": "bear",
+              "stressGuide": "BAIR",
+              "primeGloss": "live with",
+              "whisperNudge": "Could not stand watching her cry",
+              "promptText": "'Bear' watching Julie weep means:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "put up with the pain",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "enjoy watching it",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "carry a heavy box",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "reject",
+              "blurbHit": "Right—bear here means to endure or put up with something painful.",
+              "blurbMiss": "Watch the trap: 'carry a box' is the literal sense, not endure.",
+              "warm2Pills": [
+                {
+                  "word": "bear",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "render",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to give or make, not endure."
+                },
+                {
+                  "word": "hedge",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to avoid a direct answer, not endure pain."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p8-1",
+              "wordId": "veracity",
+              "lemma": "veracity",
+              "roiRank": 64,
+              "clusterId": "candor-innocence",
+              "wordClass": "attitude_posture",
+              "startOffset": 405,
+              "endOffset": 417,
+              "rawPhrase": "truthfulness",
+              "escalatedPhrase": "veracity",
+              "stressGuide": "vuh·RAS·uh·tee",
+              "primeGloss": "honesty",
+              "whisperNudge": "Quiet truth in his voice",
+              "promptText": "'Veracity' in his voice means:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "loud anger",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "honesty and truth",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "clever lying",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "falsehood",
+              "blurbHit": "Yes—veracity means truthfulness and accuracy.",
+              "blurbMiss": "Not quite; veracity means truth, the opposite of falsehood.",
+              "warm2Pills": [
+                {
+                  "word": "paradox",
+                  "isCorrect": false,
+                  "mismatchNote": "Means a puzzling contradiction, not truthfulness."
+                },
+                {
+                  "word": "veracity",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "irony",
+                  "isCorrect": false,
+                  "mismatchNote": "Means saying the opposite of what you mean, not truth."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 9,
+          "baseText": "They stepped into the mountainside grotto, where plush carpets muffled their footsteps and warm, scented air drifted through a doorway blazing with light. Maximilian paused at the threshold, fearing the weakening luxury of the room, but Monte Cristo gently drew him inside to a table set with fruit and flowers. \"Why not spend our final hours like the ancient Romans,\" the count suggested, \"slipping quietly out of life amid light and fragrance, rather than in gloomy despair?\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p9-0",
+              "wordId": "enervate",
+              "lemma": "enervate",
+              "roiRank": 1300,
+              "clusterId": "worsening-provocation",
+              "wordClass": "logical_operator",
+              "startOffset": 203,
+              "endOffset": 212,
+              "rawPhrase": "weakening",
+              "escalatedPhrase": "enervating",
+              "stressGuide": "EN·ur·vayt",
+              "primeGloss": "drain strength",
+              "whisperNudge": "Luxury that makes you weak",
+              "promptText": "'Enervating' luxury is luxury that:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "fills you with energy",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "costs very little money",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "drains your strength away",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "invigorating",
+              "blurbHit": "Spot on—enervating means draining energy and making you weak.",
+              "blurbMiss": "Watch out: enervating sounds like 'energy,' but it means the opposite of invigorating!",
+              "warm2Pills": [
+                {
+                  "word": "fostering",
+                  "isCorrect": false,
+                  "mismatchNote": "Means encouraging growth, not draining strength."
+                },
+                {
+                  "word": "championing",
+                  "isCorrect": false,
+                  "mismatchNote": "Means supporting, not weakening."
+                },
+                {
+                  "word": "enervating",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p9-1",
+              "wordId": "sullen",
+              "lemma": "sullen",
+              "roiRank": 100,
+              "clusterId": "hostility-malice",
+              "wordClass": "attitude_posture",
+              "startOffset": 461,
+              "endOffset": 467,
+              "rawPhrase": "gloomy",
+              "escalatedPhrase": "sullen",
+              "stressGuide": "SUL·un",
+              "primeGloss": "bad mood",
+              "whisperNudge": "Gloomy, silent despair",
+              "promptText": "'Sullen' despair is:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "loud and always talking",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "bright and cheerful",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "dark, silent, and moody",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "cheerful",
+              "blurbHit": "Yes—sullen means gloomy, silent, and bad-tempered.",
+              "blurbMiss": "Not quite; sullen means dark and moody, the opposite of cheerful.",
+              "warm2Pills": [
+                {
+                  "word": "bountiful",
+                  "isCorrect": false,
+                  "mismatchNote": "Means generous and plentiful, not gloomy."
+                },
+                {
+                  "word": "outspoken",
+                  "isCorrect": false,
+                  "mismatchNote": "Means speaking freely, not silent and moody."
+                },
+                {
+                  "word": "sullen",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 10,
+          "baseText": "They sat across from each other, and Maximilian looked at the count as if he were the very model of all human wisdom. \"You once told me to live, and I obeyed,\" Maximilian said. \"You told me to hope, and I tried. Now tell me—you who seem to know every secret—is it painful to die?\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p10-0",
+              "wordId": "epitome",
+              "lemma": "epitome",
+              "roiRank": 1300,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 82,
+              "endOffset": 96,
+              "rawPhrase": "the very model",
+              "escalatedPhrase": "the epitome",
+              "stressGuide": "ih·PIT·uh·mee",
+              "primeGloss": "perfect example",
+              "whisperNudge": "The very model of wisdom",
+              "promptText": "'The epitome' of wisdom means:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "the total opposite of it",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "the perfect example of it",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "a weak copy of it",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "antithesis",
+              "blurbHit": "Right—epitome means the perfect example of a quality.",
+              "blurbMiss": "Careful; epitome is the perfect model, the opposite of antithesis.",
+              "warm2Pills": [
+                {
+                  "word": "the deficit",
+                  "isCorrect": false,
+                  "mismatchNote": "Means a shortage, not the perfect example."
+                },
+                {
+                  "word": "the harbinger",
+                  "isCorrect": false,
+                  "mismatchNote": "Means a sign of what is coming, not the model itself."
+                },
+                {
+                  "word": "the epitome",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 11,
+          "baseText": "\"Yes,\" Monte Cristo answered with sudden tenderness, \"if you stubbornly tear the body apart with steel or lead. Then nature fights back, and you feel every cruel pang.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p11-0",
+              "wordId": "obstinate",
+              "lemma": "obstinate",
+              "roiRank": 143,
+              "clusterId": "stubborn-unyielding",
+              "wordClass": "attitude_posture",
+              "startOffset": 61,
+              "endOffset": 71,
+              "rawPhrase": "stubbornly",
+              "escalatedPhrase": "obstinately",
+              "stressGuide": "OB·stuh·nit",
+              "primeGloss": "stubbornly",
+              "whisperNudge": "Refusing to yield",
+              "promptText": "'Obstinately' means:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "in a stubborn, unyielding way",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "in a gentle, easy way",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "in a quick, careless way",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "compliant",
+              "blurbHit": "Yes—obstinately means stubbornly refusing to change.",
+              "blurbMiss": "Not quite; obstinate means stubborn, the opposite of compliant.",
+              "warm2Pills": [
+                {
+                  "word": "obstinately",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "impulsively",
+                  "isCorrect": false,
+                  "mismatchNote": "Means acting without thinking, not stubbornly."
+                },
+                {
+                  "word": "tepidly",
+                  "isCorrect": false,
+                  "mismatchNote": "Means half-heartedly, not stubbornly."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p11-1",
+              "wordId": "malevolent",
+              "lemma": "malevolent",
+              "roiRank": 83,
+              "clusterId": "hostility-malice",
+              "wordClass": "attitude_posture",
+              "startOffset": 156,
+              "endOffset": 161,
+              "rawPhrase": "cruel",
+              "escalatedPhrase": "malevolent",
+              "stressGuide": "muh·LEV·uh·lunt",
+              "primeGloss": "wishing harm",
+              "whisperNudge": "Cruel, biting pain",
+              "promptText": "A 'malevolent' pang feels:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "kind and helpful",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "cruel and wanting to hurt",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "soft and harmless",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "benevolent",
+              "blurbHit": "Spot on—malevolent means wishing harm or acting cruelly.",
+              "blurbMiss": "Careful; malevolent means cruel, the opposite of benevolent.",
+              "warm2Pills": [
+                {
+                  "word": "beneficent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means doing good, the opposite of cruel."
+                },
+                {
+                  "word": "malevolent",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "impersonal",
+                  "isCorrect": false,
+                  "mismatchNote": "Means lacking personal feeling, not actively cruel."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 12,
+          "baseText": "\"Yet there is an art to dying gently,\" Monte Cristo continued. \"When humanity finally masters nature's hidden powers, death will no longer be a violent enemy, but a gentle nurse rocking a tired child to sleep—a slumber as blissfully sweet as resting in the arms of the one you love.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p12-0",
+              "wordId": "lenient",
+              "lemma": "lenient",
+              "roiRank": 95,
+              "clusterId": "severity-mildness",
+              "wordClass": "scalar_degree",
+              "startOffset": 165,
+              "endOffset": 171,
+              "rawPhrase": "gentle",
+              "escalatedPhrase": "lenient",
+              "stressGuide": "LEE·nee·unt",
+              "primeGloss": "not strict",
+              "whisperNudge": "A gentle nurse, not harsh",
+              "promptText": "A 'lenient' nurse is:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "loud and careless",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "gentle and not harsh",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "strict and unforgiving",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "severe",
+              "blurbHit": "Yes—lenient means gentle, mild, and not strict.",
+              "blurbMiss": "Not quite; lenient means gentle, the opposite of severe.",
+              "warm2Pills": [
+                {
+                  "word": "perverse",
+                  "isCorrect": false,
+                  "mismatchNote": "Means stubbornly wrong, not gentle."
+                },
+                {
+                  "word": "lenient",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "bitter",
+                  "isCorrect": false,
+                  "mismatchNote": "Means harsh and resentful, not gentle."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p12-1",
+              "wordId": "voluptuous",
+              "lemma": "voluptuous",
+              "roiRank": 1179,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 222,
+              "endOffset": 238,
+              "rawPhrase": "blissfully sweet",
+              "escalatedPhrase": "voluptuous",
+              "stressGuide": "vuh·LUP·choo·us",
+              "primeGloss": "richly sweet",
+              "whisperNudge": "Blissful, comforting sleep",
+              "promptText": "'Voluptuous' slumber here means:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "richly pleasant to the senses",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "short and restless",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "rough and painful",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "austere",
+              "blurbHit": "Right—voluptuous means full of rich, pleasant comfort.",
+              "blurbMiss": "Careful; voluptuous means richly pleasant, the opposite of austere.",
+              "warm2Pills": [
+                {
+                  "word": "indigent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means very poor, which does not fit slumber."
+                },
+                {
+                  "word": "pallid",
+                  "isCorrect": false,
+                  "mismatchNote": "Means pale and weak, not richly pleasant."
+                },
+                {
+                  "word": "voluptuous",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 13,
+          "baseText": "Maximilian's eyes lit up with quiet relief. \"Is that why you brought me to this bleak island and this underground palace? Because you cared enough to spare me agony, and let me fade away with Valentine's name on my lips?\" \"Yes, Maximilian,\" the count said softly. \"That was my intention.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p13-0",
+              "wordId": "desolate",
+              "lemma": "desolate",
+              "roiRank": 1132,
+              "clusterId": "abundance-scarcity",
+              "wordClass": "scalar_degree",
+              "startOffset": 80,
+              "endOffset": 85,
+              "rawPhrase": "bleak",
+              "escalatedPhrase": "desolate",
+              "stressGuide": "DES·uh·lit",
+              "primeGloss": "very empty",
+              "whisperNudge": "A bare, lonely island",
+              "promptText": "A 'desolate' island is:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "empty, bare, and lonely",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "crowded and lively",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "thick and green",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "teeming",
+              "blurbHit": "Yes—desolate means empty, bleak, and deserted.",
+              "blurbMiss": "Not quite; desolate means empty and bleak, the opposite of teeming.",
+              "warm2Pills": [
+                {
+                  "word": "affluent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means wealthy, not bare and empty."
+                },
+                {
+                  "word": "opulent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means rich and luxurious, not bleak."
+                },
+                {
+                  "word": "desolate",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p13-1",
+              "wordId": "subterranean",
+              "lemma": "subterranean",
+              "roiRank": 1172,
+              "clusterId": "polysemy-judgment",
+              "wordClass": "polysemy_trap",
+              "startOffset": 102,
+              "endOffset": 113,
+              "rawPhrase": "underground",
+              "escalatedPhrase": "subterranean",
+              "stressGuide": "sub·tuh·RAY·nee·un",
+              "primeGloss": "underground",
+              "whisperNudge": "A palace beneath the earth",
+              "promptText": "'Subterranean' here means:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "floating on the sea",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "built under the ground",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "hidden in plain sight",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "surface",
+              "blurbHit": "Spot on—subterranean literally means under the earth.",
+              "blurbMiss": "Watch out: subterranean means underground, not on the surface.",
+              "warm2Pills": [
+                {
+                  "word": "precarious",
+                  "isCorrect": false,
+                  "mismatchNote": "Means unsafe or shaky, not underground."
+                },
+                {
+                  "word": "intermittent",
+                  "isCorrect": false,
+                  "mismatchNote": "Means stopping and starting, not underground."
+                },
+                {
+                  "word": "subterranean",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 14,
+          "baseText": "\"Do you regret nothing at all?\" Monte Cristo asked, his voice tight with emotion. \"Not even leaving me?\" For a moment Maximilian's clear eyes clouded; then a single large tear rolled down his cheek, shining with sudden brightness. \"You still feel regret, and yet you choose to die?\" the count pressed. \"I beg you,\" Maximilian whispered, turning his face away in quiet distress. \"Do not prolong my punishment.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p14-0",
+              "wordId": "luster",
+              "lemma": "luster",
+              "roiRank": 1300,
+              "clusterId": "clarity-obscurity",
+              "wordClass": "scalar_degree",
+              "startOffset": 219,
+              "endOffset": 229,
+              "rawPhrase": "brightness",
+              "escalatedPhrase": "luster",
+              "stressGuide": "LUS·tur",
+              "primeGloss": "soft shine",
+              "whisperNudge": "A tear shining brightly",
+              "promptText": "'Luster' here means:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "a dark, dull shadow",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "a soft, bright shine",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "a loud, sharp sound",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "dullness",
+              "blurbHit": "Yes—luster is a gentle, bright shine.",
+              "blurbMiss": "Not quite; luster means shine, the opposite of dullness.",
+              "warm2Pills": [
+                {
+                  "word": "deficit",
+                  "isCorrect": false,
+                  "mismatchNote": "Means a shortage, not a shine."
+                },
+                {
+                  "word": "paradox",
+                  "isCorrect": false,
+                  "mismatchNote": "Means a contradiction, not brightness."
+                },
+                {
+                  "word": "luster",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p14-1",
+              "wordId": "entreat",
+              "lemma": "entreat",
+              "roiRank": 1300,
+              "clusterId": "flattery-servility",
+              "wordClass": "attitude_posture",
+              "startOffset": 305,
+              "endOffset": 308,
+              "rawPhrase": "beg",
+              "escalatedPhrase": "entreat",
+              "stressGuide": "en·TREET",
+              "primeGloss": "beg strongly",
+              "whisperNudge": "Pleading in quiet distress",
+              "promptText": "To 'entreat' someone means to:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "beg them strongly",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "ignore them coldly",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "order them angrily",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "demand",
+              "blurbHit": "Right—entreat means to ask or beg someone earnestly.",
+              "blurbMiss": "Careful; entreat means to beg, the opposite of demand.",
+              "warm2Pills": [
+                {
+                  "word": "entreat",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "reprove",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to criticize, not plead."
+                },
+                {
+                  "word": "admonish",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to scold or warn, not beg."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p14-2",
+              "wordId": "chagrin",
+              "lemma": "chagrin",
+              "roiRank": 106,
+              "clusterId": "fear-timidity",
+              "wordClass": "attitude_posture",
+              "startOffset": 368,
+              "endOffset": 376,
+              "rawPhrase": "distress",
+              "escalatedPhrase": "chagrin",
+              "stressGuide": "shuh·GRIN",
+              "primeGloss": "stung distress",
+              "whisperNudge": "Turning away in distress",
+              "promptText": "'Chagrin' here is:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "calm, peaceful rest",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "distress from feeling let down",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "pride from winning big",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "delight",
+              "blurbHit": "Yes—chagrin is distress or embarrassment from disappointment.",
+              "blurbMiss": "Not quite; chagrin is stung distress, the opposite of delight.",
+              "warm2Pills": [
+                {
+                  "word": "kudos",
+                  "isCorrect": false,
+                  "mismatchNote": "Means praise or credit, not distress."
+                },
+                {
+                  "word": "chagrin",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "solace",
+                  "isCorrect": false,
+                  "mismatchNote": "Means comfort in sorrow, not distress."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 15,
+          "baseText": "Seeing his friend waver, Monte Cristo felt an old, familiar dread return—the fear that he had misjudged his own right to offer this repayment, and that he could only make up for past wrongs by saving this young man's life.",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p15-0",
+              "wordId": "restitution",
+              "lemma": "restitution",
+              "roiRank": 1208,
+              "clusterId": "support-corroboration",
+              "wordClass": "logical_operator",
+              "startOffset": 132,
+              "endOffset": 141,
+              "rawPhrase": "repayment",
+              "escalatedPhrase": "restitution",
+              "stressGuide": "res·tuh·TOO·shun",
+              "primeGloss": "paying back",
+              "whisperNudge": "Making up for past wrongs",
+              "promptText": "'Restitution' means:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "forgetting what happened",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "taking even more away",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "paying back for a past wrong",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "theft",
+              "blurbHit": "Spot on—restitution is making up for a loss or wrong.",
+              "blurbMiss": "Careful; restitution means paying back, the opposite of theft.",
+              "warm2Pills": [
+                {
+                  "word": "irony",
+                  "isCorrect": false,
+                  "mismatchNote": "Means a twist of meaning, not paying back."
+                },
+                {
+                  "word": "sabotage",
+                  "isCorrect": false,
+                  "mismatchNote": "Means deliberate damage, not repayment."
+                },
+                {
+                  "word": "restitution",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p15-1",
+              "wordId": "atone",
+              "lemma": "atone",
+              "roiRank": 1300,
+              "clusterId": "mitigation-soothing",
+              "wordClass": "logical_operator",
+              "startOffset": 166,
+              "endOffset": 173,
+              "rawPhrase": "make up",
+              "escalatedPhrase": "atone",
+              "stressGuide": "uh·TOHN",
+              "primeGloss": "make up",
+              "whisperNudge": "Making up for past wrongs",
+              "promptText": "To 'atone' for past wrongs means to:",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "repeat them again",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "talk proudly about them",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "make up for them",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "offend",
+              "blurbHit": "Yes—atone means to make amends for a wrong.",
+              "blurbMiss": "Not quite; atone means to make up for a wrong, unlike offend.",
+              "warm2Pills": [
+                {
+                  "word": "magnify",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to make larger, not make up for."
+                },
+                {
+                  "word": "atone",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "abet",
+                  "isCorrect": false,
+                  "mismatchNote": "Means to help in wrongdoing, not make amends."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 16,
+          "baseText": "\"Listen to me, Maximilian,\" the count said aloud, leaning forward. \"I have no family left in the world. I have come to think of you as my son, and I will not stand by and watch you throw your soul away without reproach.\" \"What do you mean?\" Maximilian asked. \"I possess nearly a hundred million francs, and I am giving it all to you,\" Monte Cristo declared. \"Use it to follow widely different ambitions, reshape the world, live wildly if you must—only live!\"",
+          "slots": [
+            {
+              "slotId": "act-40-s01-p16-0",
+              "wordId": "censure",
+              "lemma": "censure",
+              "roiRank": 75,
+              "clusterId": "blame-rebuke",
+              "wordClass": "attitude_posture",
+              "startOffset": 210,
+              "endOffset": 218,
+              "rawPhrase": "reproach",
+              "escalatedPhrase": "censure",
+              "stressGuide": "SEN·shur",
+              "primeGloss": "strong blame",
+              "whisperNudge": "Not standing by without reproach",
+              "promptText": "Without 'censure' means without:",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "quiet, sad tears",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "strong blame or anger",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "warm praise and thanks",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "praise",
+              "blurbHit": "Right—censure is strong disapproval or blame.",
+              "blurbMiss": "Careful; censure means strong blame, the opposite of praise.",
+              "warm2Pills": [
+                {
+                  "word": "kudos",
+                  "isCorrect": false,
+                  "mismatchNote": "Means praise, the opposite of blame."
+                },
+                {
+                  "word": "censure",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "solace",
+                  "isCorrect": false,
+                  "mismatchNote": "Means comfort, not strong blame."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s01-p16-1",
+              "wordId": "divergent",
+              "lemma": "divergent",
+              "roiRank": 875,
+              "clusterId": "contradiction-masking",
+              "wordClass": "logical_operator",
+              "startOffset": 376,
+              "endOffset": 392,
+              "rawPhrase": "widely different",
+              "escalatedPhrase": "divergent",
+              "stressGuide": "dy·VUR·junt",
+              "primeGloss": "going apart",
+              "whisperNudge": "Widely different ambitions",
+              "promptText": "'Divergent' ambitions are:",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "going in different directions",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "small and easy to reach",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "all pointing the same way",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "convergent",
+              "blurbHit": "Yes—divergent means branching off in different directions.",
+              "blurbMiss": "Not quite; divergent means going apart, the opposite of convergent.",
+              "warm2Pills": [
+                {
+                  "word": "divergent",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "implicit",
+                  "isCorrect": false,
+                  "mismatchNote": "Means implied without words, not widely different."
+                },
+                {
+                  "word": "tacit",
+                  "isCorrect": false,
+                  "mismatchNote": "Means unspoken, not going in different directions."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "charactersInScene": [
+        "morrel",
+        "dantes",
+        "valentine"
+      ]
+    },
+    {
+      "sceneId": "act-40-s02",
+      "actId": "act-40",
+      "actNumber": 40,
+      "sceneNumber": 2,
+      "globalIndex": 157,
+      "title": "The Fifth of October (Part II)",
+      "chapterSource": "Chapter 117 — The Fifth of October (Part II)",
+      "wordCount": 886,
+      "recapBlurb": "At Monte Cristo's island grotto on the fifth of October, Maximilian Morrel demands the poison the count promised if his grief remained unendurable after one month. Determined to join his lost love, Morrel holds the count to his vow.",
+      "wellnessCue": "Look past your phone at the farthest wall for ten seconds. Your eyes did real work—stopping here is a clean exit.",
+      "nextSceneTitle": null,
+      "paragraphs": [
+        {
+          "paragraphIdx": 0,
+          "baseText": "\"Count, I have your word,\" Morrel said coldly, checking his watch. \"It is half-past eleven.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 1,
+          "baseText": "\"Would you do this in my house, before my eyes?\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 2,
+          "baseText": "\"Let me go,\" Maximilian said, rising, \"or I will think you loved me for yourself.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 3,
+          "baseText": "Monte Cristo brightened at his unyielding resolve. \"Very well,\" he said, choosing to give in. \"Only a miracle can cure you. Sit and wait.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p3-0",
+              "wordId": "inflexible",
+              "lemma": "inflexible",
+              "roiRank": 271,
+              "clusterId": "stubborn-unyielding",
+              "wordClass": "attitude_posture",
+              "startOffset": 31,
+              "endOffset": 41,
+              "rawPhrase": "unyielding",
+              "escalatedPhrase": "inflexible",
+              "stressGuide": "in·FLEK·suh·bul",
+              "primeGloss": "won't bend",
+              "whisperNudge": "He refuses to change his mind.",
+              "promptText": "What does 'inflexible' show about his resolve?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "changes plans every single hour",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "gives up way too easily",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "refuses to change his mind",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "fickle",
+              "blurbHit": "Spot on! Inflexible means firmly sticking to a decision without bending.",
+              "blurbMiss": "Not quite—unlike fickle, which means changing easily, inflexible means refusing to bend.",
+              "warm2Pills": [
+                {
+                  "word": "inflexible",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "lukewarm",
+                  "isCorrect": false,
+                  "mismatchNote": "Lukewarm means having little interest or warmth, not firm resolve."
+                },
+                {
+                  "word": "desultory",
+                  "isCorrect": false,
+                  "mismatchNote": "Desultory means jumping around without a clear plan."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p3-1",
+              "wordId": "accede",
+              "lemma": "accede",
+              "roiRank": 117,
+              "clusterId": "stubborn-unyielding",
+              "wordClass": "attitude_posture",
+              "startOffset": 85,
+              "endOffset": 92,
+              "rawPhrase": "give in",
+              "escalatedPhrase": "accede",
+              "stressGuide": "ak·SEED",
+              "primeGloss": "agree to",
+              "whisperNudge": "He finally says yes to the request.",
+              "promptText": "What does 'accede' mean here?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "walk away without saying anything",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "agree to someone's request",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "fight back with angry words",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "resist",
+              "blurbHit": "Nice! Accede means to agree or give in to a request.",
+              "blurbMiss": "Careful—instead of choosing to resist, he decides to agree and give in.",
+              "warm2Pills": [
+                {
+                  "word": "cavil",
+                  "isCorrect": false,
+                  "mismatchNote": "Cavil means raising petty complaints rather than agreeing."
+                },
+                {
+                  "word": "accede",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "abstain",
+                  "isCorrect": false,
+                  "mismatchNote": "Abstain means holding back from doing something, not agreeing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 4,
+          "baseText": "Morrel obeyed. Monte Cristo unlocked a cabinet, withdrew a carved silver casket, and pressed a hidden spring on a golden box inside. The lid flew open, revealing a thick, oily paste masked by the gleam of jewels. Lifting a portion on a gilt spoon, he held Morrel in a steady gaze. In the lamplight, the paste looked faintly green.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p4-0",
+              "wordId": "unctuous",
+              "lemma": "unctuous",
+              "roiRank": 266,
+              "clusterId": "polysemy-judgment",
+              "wordClass": "polysemy_trap",
+              "startOffset": 171,
+              "endOffset": 175,
+              "rawPhrase": "oily",
+              "escalatedPhrase": "unctuous",
+              "stressGuide": "UNGK·choo·us",
+              "primeGloss": "oily",
+              "whisperNudge": "Here it describes the physical texture of a paste.",
+              "promptText": "How is 'unctuous' used to describe the paste?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "fake-nice to get favors",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "thick, oily, and smooth",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "dry, rough, and hard",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "fake-nice",
+              "blurbHit": "Great catch! Unctuous often means fake-nice, but here it literally means oily.",
+              "blurbMiss": "Watch the trap—unctuous can mean fake-nice, but for a paste it literally means oily.",
+              "warm2Pills": [
+                {
+                  "word": "insipid",
+                  "isCorrect": false,
+                  "mismatchNote": "Insipid means tasteless or dull, not oily in texture."
+                },
+                {
+                  "word": "pallid",
+                  "isCorrect": false,
+                  "mismatchNote": "Pallid means pale or lacking color, not greasy."
+                },
+                {
+                  "word": "unctuous",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p4-1",
+              "wordId": "steadfast",
+              "lemma": "steadfast",
+              "roiRank": 239,
+              "clusterId": "stubborn-unyielding",
+              "wordClass": "attitude_posture",
+              "startOffset": 268,
+              "endOffset": 274,
+              "rawPhrase": "steady",
+              "escalatedPhrase": "steadfast",
+              "stressGuide": "STED·fast",
+              "primeGloss": "firm, steady",
+              "whisperNudge": "His gaze does not waver or look away.",
+              "promptText": "What does a 'steadfast' gaze show?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "firm, steady, and strong",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "nervous and looking away fast",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "sleepy and losing focus",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "wavering",
+              "blurbHit": "Exactly! Steadfast means firm, steady, and completely unwavering.",
+              "blurbMiss": "Not quite—unlike a wavering gaze, a steadfast gaze stays firm and steady.",
+              "warm2Pills": [
+                {
+                  "word": "steadfast",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "skittish",
+                  "isCorrect": false,
+                  "mismatchNote": "Skittish means nervous and jumpy, the opposite of steady."
+                },
+                {
+                  "word": "fitful",
+                  "isCorrect": false,
+                  "mismatchNote": "Fitful means starting and stopping unevenly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 5,
+          "baseText": "\"Here is what you asked for,\" the count said.",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 6,
+          "baseText": "\"I thank you,\" Morrel replied, taking the spoon. When Monte Cristo dipped another, Morrel caught his wrist. \"What are you doing?\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 7,
+          "baseText": "\"In frank truth, I am weary of life too,\" he said.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p7-0",
+              "wordId": "candid",
+              "lemma": "candid",
+              "roiRank": 140,
+              "clusterId": "candor-innocence",
+              "wordClass": "attitude_posture",
+              "startOffset": 4,
+              "endOffset": 9,
+              "rawPhrase": "frank",
+              "escalatedPhrase": "candid",
+              "stressGuide": "KAN·did",
+              "primeGloss": "open, honest",
+              "whisperNudge": "He is speaking the plain truth without hiding.",
+              "promptText": "What does 'candid' mean in this line?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "telling a sweet little lie",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "hiding the real truth",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "open, direct, and honest",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "deceptive",
+              "blurbHit": "Right on! Candid means open, direct, and completely honest.",
+              "blurbMiss": "Missed it—unlike deceptive, candid means speaking the plain, honest truth.",
+              "warm2Pills": [
+                {
+                  "word": "candid",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "cagey",
+                  "isCorrect": false,
+                  "mismatchNote": "Cagey means guarded and reluctant to share the truth."
+                },
+                {
+                  "word": "contrived",
+                  "isCorrect": false,
+                  "mismatchNote": "Contrived means artificial or forced, not naturally honest."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 8,
+          "baseText": "\"Stop!\" Morrel cried. \"You have faith and hope—for you it would be a crime. Goodbye, my selfless friend.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p8-0",
+              "wordId": "altruistic",
+              "lemma": "altruistic",
+              "roiRank": 151,
+              "clusterId": "generosity-mercy",
+              "wordClass": "attitude_posture",
+              "startOffset": 88,
+              "endOffset": 96,
+              "rawPhrase": "selfless",
+              "escalatedPhrase": "altruistic",
+              "stressGuide": "al·troo·IS·tik",
+              "primeGloss": "caring, kind",
+              "whisperNudge": "He puts his friend's needs before his own.",
+              "promptText": "What kind of friend is 'altruistic'?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "wanting praise for every favor",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "caring about others before himself",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "only looking out for himself",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "selfish",
+              "blurbHit": "Yes! Altruistic means unselfishly caring about the well-being of others.",
+              "blurbMiss": "Not quite—unlike a selfish person, an altruistic friend puts others first.",
+              "warm2Pills": [
+                {
+                  "word": "vain",
+                  "isCorrect": false,
+                  "mismatchNote": "Vain means overly proud of oneself, not selfless."
+                },
+                {
+                  "word": "altruistic",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "resentful",
+                  "isCorrect": false,
+                  "mismatchNote": "Resentful means holding onto bitter anger, not caring."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 9,
+          "baseText": "With passionate gratitude, Morrel pressed his hand and swallowed the paste. Silence fell. Ali, mute and attentively caring, brought coffee and pipes, then vanished. The lamps dimmed, the perfumes faded, and a crushing sadness swept over Morrel as the walls seemed to part.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p9-0",
+              "wordId": "fervent",
+              "lemma": "fervent",
+              "roiRank": 92,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 5,
+              "endOffset": 15,
+              "rawPhrase": "passionate",
+              "escalatedPhrase": "fervent",
+              "stressGuide": "FUR·vunt",
+              "primeGloss": "deeply felt",
+              "whisperNudge": "His gratitude is warm, strong, and intense.",
+              "promptText": "How strong is 'fervent' gratitude?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "warm, deep, and very strong",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "cold and barely felt",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "mild and polite only",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "lukewarm",
+              "blurbHit": "Spot on! Fervent means having or showing very warm, intense feelings.",
+              "blurbMiss": "Careful—unlike lukewarm gratitude, fervent gratitude is deep and intense.",
+              "warm2Pills": [
+                {
+                  "word": "fervent",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "lackadaisical",
+                  "isCorrect": false,
+                  "mismatchNote": "Lackadaisical means lazy and lacking energy."
+                },
+                {
+                  "word": "tepid",
+                  "isCorrect": false,
+                  "mismatchNote": "Tepid means lukewarm or lacking enthusiasm."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p9-1",
+              "wordId": "solicitous",
+              "lemma": "solicitous",
+              "roiRank": 128,
+              "clusterId": "generosity-mercy",
+              "wordClass": "attitude_posture",
+              "startOffset": 104,
+              "endOffset": 122,
+              "rawPhrase": "attentively caring",
+              "escalatedPhrase": "solicitous",
+              "stressGuide": "suh·LIS·uh·tus",
+              "primeGloss": "very caring",
+              "whisperNudge": "Ali quietly watches to make sure everything is cared for.",
+              "promptText": "What does 'solicitous' show about Ali?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "cold and ignoring everyone",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "caring and eager to help",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "bossy and giving orders",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "indifferent",
+              "blurbHit": "Nice! Solicitous means showing thoughtful care and attention to someone.",
+              "blurbMiss": "Not quite—unlike being indifferent, solicitous means being attentively caring.",
+              "warm2Pills": [
+                {
+                  "word": "impersonal",
+                  "isCorrect": false,
+                  "mismatchNote": "Impersonal means cold and detached, not caring."
+                },
+                {
+                  "word": "solicitous",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "smug",
+                  "isCorrect": false,
+                  "mismatchNote": "Smug means overly pleased with oneself, not helpful."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 10,
+          "baseText": "\"Friend,\" Morrel whispered, \"I am dying. Thank you.\" His hand fell limp. To his clouded eyes, the count smiled with a father's grace, looming like an avenging angel. A sweet numbness filled his veins. Drained of strength, he sank into the dreamlike confusion before death, his weak and heavy eyes fluttering shut.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p10-0",
+              "wordId": "torpor",
+              "lemma": "torpor",
+              "roiRank": 1136,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 174,
+              "endOffset": 182,
+              "rawPhrase": "numbness",
+              "escalatedPhrase": "torpor",
+              "stressGuide": "TOR·pur",
+              "primeGloss": "heavy numbness",
+              "whisperNudge": "His body feels heavy, slow, and numb.",
+              "promptText": "What state does 'torpor' describe?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "deep physical and mental numbness",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "sudden burst of wild energy",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "sharp pain in the chest",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "vigor",
+              "blurbHit": "Exactly! Torpor is a state of heavy sluggishness or numbness.",
+              "blurbMiss": "Missed it—unlike vigor, torpor means heavy numbness and lack of energy.",
+              "warm2Pills": [
+                {
+                  "word": "torpor",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "ardor",
+                  "isCorrect": false,
+                  "mismatchNote": "Ardor means intense passion and energy, not numbness."
+                },
+                {
+                  "word": "zeal",
+                  "isCorrect": false,
+                  "mismatchNote": "Zeal means eager enthusiasm, the opposite of torpor."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p10-1",
+              "wordId": "enervate",
+              "lemma": "enervate",
+              "roiRank": 1300,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 201,
+              "endOffset": 220,
+              "rawPhrase": "Drained of strength",
+              "escalatedPhrase": "Enervated",
+              "stressGuide": "EN·ur·vay·tid",
+              "primeGloss": "drain power",
+              "whisperNudge": "He has no strength left at all.",
+              "promptText": "What does 'Enervated' mean here?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "filled with fresh new energy",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "completely drained of all strength",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "a little bit tired only",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "energized",
+              "blurbHit": "Great job! Enervated means drained of strength and energy—not energized!",
+              "blurbMiss": "Watch the trap—enervated sounds like energized, but it actually means drained of strength.",
+              "warm2Pills": [
+                {
+                  "word": "magnified",
+                  "isCorrect": false,
+                  "mismatchNote": "Magnified means made larger, not weakened."
+                },
+                {
+                  "word": "Enervated",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "bolstered",
+                  "isCorrect": false,
+                  "mismatchNote": "Bolstered means supported or strengthened, not drained."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p10-2",
+              "wordId": "delirium",
+              "lemma": "delirium",
+              "roiRank": 1300,
+              "clusterId": "clarity-obscurity",
+              "wordClass": "scalar_degree",
+              "startOffset": 239,
+              "endOffset": 258,
+              "rawPhrase": "dreamlike confusion",
+              "escalatedPhrase": "delirium",
+              "stressGuide": "duh·LEER·ee·um",
+              "primeGloss": "wild confusion",
+              "whisperNudge": "His mind is drifting into a dreamlike haze.",
+              "promptText": "What is 'delirium' in this scene?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "a confused, strange mental state",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "clear, sharp, focused thinking",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "calm and peaceful sleep",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "clarity",
+              "blurbHit": "Spot on! Delirium is a disturbed state of mind full of dreamlike confusion.",
+              "blurbMiss": "Not quite—unlike mental clarity, delirium is a confused, dreamlike haze.",
+              "warm2Pills": [
+                {
+                  "word": "irony",
+                  "isCorrect": false,
+                  "mismatchNote": "Irony is a twist between expectation and reality, not confusion."
+                },
+                {
+                  "word": "paradox",
+                  "isCorrect": false,
+                  "mismatchNote": "A paradox is a puzzling contradiction, not a mental haze."
+                },
+                {
+                  "word": "delirium",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p10-3",
+              "wordId": "languid",
+              "lemma": "languid",
+              "roiRank": 406,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 277,
+              "endOffset": 291,
+              "rawPhrase": "weak and heavy",
+              "escalatedPhrase": "languid",
+              "stressGuide": "LANG·gwid",
+              "primeGloss": "slow, weak",
+              "whisperNudge": "His eyes feel heavy and slow to move.",
+              "promptText": "What do 'languid' eyes look like?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "wide open and very alert",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "moving around in panic",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "slow, heavy, and lacking energy",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "alert",
+              "blurbHit": "Right! Languid means slow, relaxed, and weak from lack of energy.",
+              "blurbMiss": "Careful—unlike alert eyes, languid eyes are slow, heavy, and weak.",
+              "warm2Pills": [
+                {
+                  "word": "hasty",
+                  "isCorrect": false,
+                  "mismatchNote": "Hasty means rushed and quick, not slow and heavy."
+                },
+                {
+                  "word": "chaotic",
+                  "isCorrect": false,
+                  "mismatchNote": "Chaotic means wild and disordered, not slow."
+                },
+                {
+                  "word": "languid",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 11,
+          "baseText": "A door opened, flooding the darkness with brilliant light. On the threshold stood a woman of radiant beauty, pale and smiling like an angel of mercy.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p11-0",
+              "wordId": "obscurity",
+              "lemma": "obscurity",
+              "roiRank": 1209,
+              "clusterId": "clarity-obscurity",
+              "wordClass": "scalar_degree",
+              "startOffset": 28,
+              "endOffset": 36,
+              "rawPhrase": "darkness",
+              "escalatedPhrase": "obscurity",
+              "stressGuide": "ub·SKYOOR·uh·tee",
+              "primeGloss": "deep darkness",
+              "whisperNudge": "Light floods into the dark room.",
+              "promptText": "What does 'obscurity' mean here?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "bright light that shows everything",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "darkness where nothing is clear",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "a loud noise in the hall",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "brightness",
+              "blurbHit": "Yes! Obscurity means darkness or a state of being hidden from view.",
+              "blurbMiss": "Not quite—unlike brightness, obscurity means darkness or being hard to see.",
+              "warm2Pills": [
+                {
+                  "word": "generosity",
+                  "isCorrect": false,
+                  "mismatchNote": "Generosity means giving freely, not darkness."
+                },
+                {
+                  "word": "artlessness",
+                  "isCorrect": false,
+                  "mismatchNote": "Artlessness means natural honesty, not darkness."
+                },
+                {
+                  "word": "obscurity",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p11-1",
+              "wordId": "resplendent",
+              "lemma": "resplendent",
+              "roiRank": 1069,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 93,
+              "endOffset": 100,
+              "rawPhrase": "radiant",
+              "escalatedPhrase": "resplendent",
+              "stressGuide": "ri·SPLEN·dunt",
+              "primeGloss": "shining bright",
+              "whisperNudge": "She looks dazzling, like an angel of mercy.",
+              "promptText": "What does 'resplendent' beauty mean?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "shining, bright, and impressive",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "plain and easy to miss",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "dirty and worn out",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "drab",
+              "blurbHit": "Spot on! Resplendent means shining brightly and looking dazzling.",
+              "blurbMiss": "Missed it—unlike drab, resplendent means shining with dazzling beauty.",
+              "warm2Pills": [
+                {
+                  "word": "resplendent",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "indigent",
+                  "isCorrect": false,
+                  "mismatchNote": "Indigent means needy or poor, not dazzling."
+                },
+                {
+                  "word": "impoverished",
+                  "isCorrect": false,
+                  "mismatchNote": "Impoverished means very poor or lacking, not shining."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 12,
+          "baseText": "\"Is heaven opening?\" Morrel thought. \"She looks like the one I lost.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 13,
+          "baseText": "Monte Cristo pointed toward him, and she hurried forward. \"Valentine,\" Morrel breathed silently, sighing as his eyes closed.",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 14,
+          "baseText": "\"He is calling you,\" the count told Valentine. \"I conquered death. Never again will you be parted, since he rushed into the grave to find you. May God accept my charitable atonement.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p14-0",
+              "wordId": "philanthropic",
+              "lemma": "philanthropic",
+              "roiRank": 183,
+              "clusterId": "generosity-mercy",
+              "wordClass": "attitude_posture",
+              "startOffset": 161,
+              "endOffset": 171,
+              "rawPhrase": "charitable",
+              "escalatedPhrase": "philanthropic",
+              "stressGuide": "fil·un·THROP·ik",
+              "primeGloss": "helping others",
+              "whisperNudge": "He wants to make up for his past by doing good for others.",
+              "promptText": "What does 'philanthropic' mean here?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "kindly helping people in need",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "punishing people for mistakes",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "saving money only for himself",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "greedy",
+              "blurbHit": "Nice! Philanthropic means seeking to help others through generous acts.",
+              "blurbMiss": "Not quite—unlike greedy, philanthropic means kindly helping people in need.",
+              "warm2Pills": [
+                {
+                  "word": "bitter",
+                  "isCorrect": false,
+                  "mismatchNote": "Bitter means angry and resentful, not charitable."
+                },
+                {
+                  "word": "craven",
+                  "isCorrect": false,
+                  "mismatchNote": "Craven means cowardly, not charitable."
+                },
+                {
+                  "word": "philanthropic",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 15,
+          "baseText": "Valentine kissed his hand in joy.",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 16,
+          "baseText": "\"Thank me again,\" he murmured. \"I need it to soften my past.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p16-0",
+              "wordId": "mitigate",
+              "lemma": "mitigate",
+              "roiRank": 162,
+              "clusterId": "mitigation-soothing",
+              "wordClass": "logical_operator",
+              "startOffset": 45,
+              "endOffset": 51,
+              "rawPhrase": "soften",
+              "escalatedPhrase": "mitigate",
+              "stressGuide": "MIT·uh·gayt",
+              "primeGloss": "make softer",
+              "whisperNudge": "He wants to soften the harm of his past actions.",
+              "promptText": "What does 'mitigate' do to his past?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "makes it less harsh or painful",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "removes it from history forever",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "makes it much worse than before",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "worsen",
+              "blurbHit": "Exactly! Mitigate means to make something less severe, harsh, or painful.",
+              "blurbMiss": "Careful—mitigate doesn't worsen the past; it softens it and makes it less harsh.",
+              "warm2Pills": [
+                {
+                  "word": "mitigate",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "foster",
+                  "isCorrect": false,
+                  "mismatchNote": "Foster means to encourage or help grow, not soften."
+                },
+                {
+                  "word": "sabotage",
+                  "isCorrect": false,
+                  "mismatchNote": "Sabotage means to deliberately ruin, not soften."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 17,
+          "baseText": "\"Ask Haydée how grateful I am,\" Valentine said. \"She kept my hope alive speaking of you.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 18,
+          "baseText": "\"You love her?\" Monte Cristo asked, struggling to hide his tremor.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p18-0",
+              "wordId": "dissimulate",
+              "lemma": "dissimulate",
+              "roiRank": 1266,
+              "clusterId": "contradiction-masking",
+              "wordClass": "logical_operator",
+              "startOffset": 50,
+              "endOffset": 54,
+              "rawPhrase": "hide",
+              "escalatedPhrase": "dissimulate",
+              "stressGuide": "di·SIM·yoo·layt",
+              "primeGloss": "hide feelings",
+              "whisperNudge": "He tries not to let his trembling show.",
+              "promptText": "What does 'dissimulate' mean here?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "share every secret openly",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "shout feelings out loud",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "hide true feelings behind a mask",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "reveal",
+              "blurbHit": "Right on! Dissimulate means to hide or disguise your true feelings.",
+              "blurbMiss": "Not quite—instead of trying to reveal his tremor, he tries to hide it.",
+              "warm2Pills": [
+                {
+                  "word": "dissimulate",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "reconcile",
+                  "isCorrect": false,
+                  "mismatchNote": "Reconcile means to bring together or settle, not hide."
+                },
+                {
+                  "word": "champion",
+                  "isCorrect": false,
+                  "mismatchNote": "Champion means to publicly support, not hide."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 19,
+          "baseText": "\"With all my soul.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 20,
+          "baseText": "\"Then be a true sister to her. Protect her, for tomorrow, by my strict choice, she will be alone in the world.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p20-0",
+              "wordId": "stringent",
+              "lemma": "stringent",
+              "roiRank": 158,
+              "clusterId": "severity-mildness",
+              "wordClass": "scalar_degree",
+              "startOffset": 64,
+              "endOffset": 70,
+              "rawPhrase": "strict",
+              "escalatedPhrase": "stringent",
+              "stressGuide": "STRIN·junt",
+              "primeGloss": "very strict",
+              "whisperNudge": "His choice is firm and leaves no wiggle room.",
+              "promptText": "What does a 'stringent' choice mean?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "random and made by chance",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "very strict with no exceptions",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "loose and easy to bend",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "lax",
+              "blurbHit": "Yes! Stringent means strict, firm, and exact.",
+              "blurbMiss": "Careful—unlike a lax choice, a stringent choice is very strict.",
+              "warm2Pills": [
+                {
+                  "word": "unstable",
+                  "isCorrect": false,
+                  "mismatchNote": "Unstable means likely to change or fall, not strict."
+                },
+                {
+                  "word": "stringent",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "fragile",
+                  "isCorrect": false,
+                  "mismatchNote": "Fragile means easily broken, not strict."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 21,
+          "baseText": "\"Alone?\" Haydée echoed behind him, pale and stunned.",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 22,
+          "baseText": "\"Tomorrow you are free,\" the count said gently. \"Daughter of a prince, I restore your father's wealth and name. Forget even my name, and be happy.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 23,
+          "baseText": "\"Then you are leaving me?\" she asked, stepping back without bitter blame. \"Your harsh command shall be obeyed.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p23-0",
+              "wordId": "reproach",
+              "lemma": "reproach",
+              "roiRank": 147,
+              "clusterId": "blame-rebuke",
+              "wordClass": "attitude_posture",
+              "startOffset": 60,
+              "endOffset": 72,
+              "rawPhrase": "bitter blame",
+              "escalatedPhrase": "reproach",
+              "stressGuide": "ri·PROHCH",
+              "primeGloss": "sharp blame",
+              "whisperNudge": "She steps back without blaming him.",
+              "promptText": "What is 'reproach' here?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "expressing blame or disappointment",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "making a funny little joke",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "giving warm praise and thanks",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "praise",
+              "blurbHit": "Spot on! Reproach means expressing blame or disappointment at someone.",
+              "blurbMiss": "Not quite—unlike praise, reproach means expressing blame.",
+              "warm2Pills": [
+                {
+                  "word": "reproach",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "kudos",
+                  "isCorrect": false,
+                  "mismatchNote": "Kudos means praise and credit for an achievement."
+                },
+                {
+                  "word": "solace",
+                  "isCorrect": false,
+                  "mismatchNote": "Solace means comfort in a time of sadness, not blame."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p23-1",
+              "wordId": "draconian",
+              "lemma": "draconian",
+              "roiRank": 118,
+              "clusterId": "severity-mildness",
+              "wordClass": "scalar_degree",
+              "startOffset": 80,
+              "endOffset": 85,
+              "rawPhrase": "harsh",
+              "escalatedPhrase": "draconian",
+              "stressGuide": "druh·KOH·nee·un",
+              "primeGloss": "cruelly harsh",
+              "whisperNudge": "The command is extremely severe and unforgiving.",
+              "promptText": "How harsh is a 'draconian' command?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "a little bit strict only",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "extremely harsh and unforgiving",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "gentle and full of mercy",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "mild",
+              "blurbHit": "Exactly! Draconian means excessively harsh and severe.",
+              "blurbMiss": "Missed it—unlike a mild rule, a draconian command is extremely harsh.",
+              "warm2Pills": [
+                {
+                  "word": "beneficent",
+                  "isCorrect": false,
+                  "mismatchNote": "Beneficent means kind and doing good, not harsh."
+                },
+                {
+                  "word": "draconian",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "bountiful",
+                  "isCorrect": false,
+                  "mismatchNote": "Bountiful means generous and plentiful, not harsh."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 24,
+          "baseText": "\"Do you not see how she suffers?\" Valentine cried.",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 25,
+          "baseText": "\"Why should he notice?\" Haydée answered, free of deep hatred yet full of frankness. \"He is my master.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p25-0",
+              "wordId": "animosity",
+              "lemma": "animosity",
+              "roiRank": 142,
+              "clusterId": "hostility-malice",
+              "wordClass": "attitude_posture",
+              "startOffset": 49,
+              "endOffset": 60,
+              "rawPhrase": "deep hatred",
+              "escalatedPhrase": "animosity",
+              "stressGuide": "an·uh·MOS·uh·tee",
+              "primeGloss": "bitter hatred",
+              "whisperNudge": "She has no bitter hatred in her heart.",
+              "promptText": "What does 'animosity' mean?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "mild lack of interest",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "warm friendship and trust",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "strong hatred or bitter anger",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "affection",
+              "blurbHit": "Right! Animosity means strong hostility or bitter hatred.",
+              "blurbMiss": "Not quite—unlike affection, animosity means strong, bitter hatred.",
+              "warm2Pills": [
+                {
+                  "word": "animosity",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "precursor",
+                  "isCorrect": false,
+                  "mismatchNote": "Precursor means something that comes before, not hatred."
+                },
+                {
+                  "word": "balm",
+                  "isCorrect": false,
+                  "mismatchNote": "Balm means something that soothes pain, not hatred."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p25-1",
+              "wordId": "candor",
+              "lemma": "candor",
+              "roiRank": 21,
+              "clusterId": "candor-innocence",
+              "wordClass": "attitude_posture",
+              "startOffset": 73,
+              "endOffset": 82,
+              "rawPhrase": "frankness",
+              "escalatedPhrase": "candor",
+              "stressGuide": "KAN·dur",
+              "primeGloss": "plain honesty",
+              "whisperNudge": "She speaks openly and honestly.",
+              "promptText": "What does 'candor' mean?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "sneaky lies and tricks",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "staying completely silent",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "open, plain, and honest speech",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "dishonesty",
+              "blurbHit": "Yes! Candor is the quality of being open and honest.",
+              "blurbMiss": "Careful—unlike dishonesty, candor means open, plain honesty.",
+              "warm2Pills": [
+                {
+                  "word": "foreboding",
+                  "isCorrect": false,
+                  "mismatchNote": "Foreboding means a feeling that something bad will happen."
+                },
+                {
+                  "word": "candor",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "harbinger",
+                  "isCorrect": false,
+                  "mismatchNote": "Harbinger means a sign of something to come, not honesty."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 26,
+          "baseText": "Monte Cristo shuddered. \"Would it please you not to leave me?\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 27,
+          "baseText": "\"If you leave me, I would die,\" she whispered. \"Oh, Valentine, he asks if I love him!\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 28,
+          "baseText": "Feeling his heart swell, he opened his arms, and she sprang into them.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p28-0",
+              "wordId": "dilate",
+              "lemma": "dilate",
+              "roiRank": 1300,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 18,
+              "endOffset": 23,
+              "rawPhrase": "swell",
+              "escalatedPhrase": "dilate",
+              "stressGuide": "DY·layt",
+              "primeGloss": "swell wide",
+              "whisperNudge": "His heart swells with emotion.",
+              "promptText": "What does 'dilate' mean here?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "shrink down and grow tight",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "swell up and grow wider",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "stop beating all at once",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "shrink",
+              "blurbHit": "Nice! Dilate means to make or become wider, larger, or more open.",
+              "blurbMiss": "Not quite—unlike shrink, dilate means to swell or grow wider.",
+              "warm2Pills": [
+                {
+                  "word": "squander",
+                  "isCorrect": false,
+                  "mismatchNote": "Squander means to waste foolishly, not swell."
+                },
+                {
+                  "word": "dilate",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "forgo",
+                  "isCorrect": false,
+                  "mismatchNote": "Forgo means to give up or do without, not swell."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 29,
+          "baseText": "\"Yes, I love you!\" she cried. \"As my very life!\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 30,
+          "baseText": "\"God has pardoned me,\" he murmured. \"Through you I take hold of life again. Whether reward or punishment, I accept my fate.\" Pressing Valentine's hand, he vanished with Haydée.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p30-0",
+              "wordId": "recompense",
+              "lemma": "recompense",
+              "roiRank": 1300,
+              "clusterId": "generosity-mercy",
+              "wordClass": "attitude_posture",
+              "startOffset": 84,
+              "endOffset": 90,
+              "rawPhrase": "reward",
+              "escalatedPhrase": "recompense",
+              "stressGuide": "REK·um·pens",
+              "primeGloss": "fair reward",
+              "whisperNudge": "He accepts whatever comes, whether reward or punishment.",
+              "promptText": "What is 'recompense' here?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "a reward or fair return",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "a secret kept for years",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "a cruel and unfair trick",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "punishment",
+              "blurbHit": "Spot on! Recompense means a reward or payment given in return.",
+              "blurbMiss": "Missed it—here recompense is paired as the opposite of punishment, meaning reward.",
+              "warm2Pills": [
+                {
+                  "word": "scoff",
+                  "isCorrect": false,
+                  "mismatchNote": "Scoff means to mock or jeer, not a reward."
+                },
+                {
+                  "word": "deficit",
+                  "isCorrect": false,
+                  "mismatchNote": "Deficit means a shortage or lack, not a reward."
+                },
+                {
+                  "word": "recompense",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 31,
+          "baseText": "An hour passed as Valentine kept watchful guard. At last Morrel breathed, then opened his eyes in sudden grief.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p31-0",
+              "wordId": "vigilant",
+              "lemma": "vigilant",
+              "roiRank": 244,
+              "clusterId": "caution-prudence",
+              "wordClass": "attitude_posture",
+              "startOffset": 33,
+              "endOffset": 41,
+              "rawPhrase": "watchful",
+              "escalatedPhrase": "vigilant",
+              "stressGuide": "VIJ·uh·lunt",
+              "primeGloss": "wide awake",
+              "whisperNudge": "She stays alert and watches carefully for danger.",
+              "promptText": "What does 'vigilant' guard mean?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "sleepy and not paying attention",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "watchful and alert for danger",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "careless and leaving the door open",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "careless",
+              "blurbHit": "Exactly! Vigilant means keeping careful watch for possible danger.",
+              "blurbMiss": "Not quite—unlike a careless guard, a vigilant guard is alert and watchful.",
+              "warm2Pills": [
+                {
+                  "word": "discursive",
+                  "isCorrect": false,
+                  "mismatchNote": "Discursive means rambling from topic to topic, not watchful."
+                },
+                {
+                  "word": "vigilant",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "perverse",
+                  "isCorrect": false,
+                  "mismatchNote": "Perverse means stubbornly doing the wrong thing, not watchful."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 32,
+          "baseText": "\"The count deceived me!\" he cried, seizing a knife. \"I am still alive!\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 33,
+          "baseText": "\"Dearest, look at me,\" Valentine smiled.",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 34,
+          "baseText": "Stunned and dazzled as if by a vision, Morrel fell to his knees.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p34-0",
+              "wordId": "stupefy",
+              "lemma": "stupefy",
+              "roiRank": 1253,
+              "clusterId": "intensity-extremes",
+              "wordClass": "scalar_degree",
+              "startOffset": 0,
+              "endOffset": 7,
+              "rawPhrase": "Stunned",
+              "escalatedPhrase": "Stupefied",
+              "stressGuide": "STOO·puh·fyde",
+              "primeGloss": "shocked numb",
+              "whisperNudge": "He is so stunned he can barely think.",
+              "promptText": "What does 'Stupefied' mean here?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "so shocked he cannot think",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "a little bit surprised only",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "calm and ready to chat",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "unfazed",
+              "blurbHit": "Right on! Stupefied means stunned and unable to think clearly.",
+              "blurbMiss": "Careful—unlike being unfazed, stupefied means completely shocked and stunned.",
+              "warm2Pills": [
+                {
+                  "word": "circumscribed",
+                  "isCorrect": false,
+                  "mismatchNote": "Circumscribed means limited within bounds, not shocked."
+                },
+                {
+                  "word": "constrained",
+                  "isCorrect": false,
+                  "mismatchNote": "Constrained means held back or forced, not stunned."
+                },
+                {
+                  "word": "Stupefied",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 35,
+          "baseText": "At dawn, they walked the shore as Valentine explained how Monte Cristo had exposed the wicked crime and helped her feign death. Ahead, Jacopo waited among the rocks with a warm and welcoming nod and handed Morrel a letter from the count.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p35-0",
+              "wordId": "nefarious",
+              "lemma": "nefarious",
+              "roiRank": 1097,
+              "clusterId": "hostility-malice",
+              "wordClass": "attitude_posture",
+              "startOffset": 87,
+              "endOffset": 93,
+              "rawPhrase": "wicked",
+              "escalatedPhrase": "nefarious",
+              "stressGuide": "nuh·FAIR·ee·us",
+              "primeGloss": "truly wicked",
+              "whisperNudge": "The crime is evil and villainous.",
+              "promptText": "What kind of crime is 'nefarious'?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "kind and meant to help",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "wicked, evil, and criminal",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "harmless and done by mistake",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "noble",
+              "blurbHit": "Yes! Nefarious means wicked, villainous, or deeply criminal.",
+              "blurbMiss": "Not quite—unlike a noble act, a nefarious crime is wicked and evil.",
+              "warm2Pills": [
+                {
+                  "word": "veracious",
+                  "isCorrect": false,
+                  "mismatchNote": "Veracious means truthful, not wicked."
+                },
+                {
+                  "word": "opulent",
+                  "isCorrect": false,
+                  "mismatchNote": "Opulent means very rich and luxurious, not wicked."
+                },
+                {
+                  "word": "nefarious",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p35-1",
+              "wordId": "congenial",
+              "lemma": "congenial",
+              "roiRank": 112,
+              "clusterId": "generosity-mercy",
+              "wordClass": "attitude_posture",
+              "startOffset": 172,
+              "endOffset": 190,
+              "rawPhrase": "warm and welcoming",
+              "escalatedPhrase": "congenial",
+              "stressGuide": "kun·JEE·nee·ul",
+              "primeGloss": "warm, nice",
+              "whisperNudge": "Jacopo gives a friendly, welcoming nod.",
+              "promptText": "What does a 'congenial' nod show?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "friendly, warm, and welcoming",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "angry and ready to fight",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "cold, rude, and unwelcoming",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "hostile",
+              "blurbHit": "Nice! Congenial means pleasant, friendly, and welcoming.",
+              "blurbMiss": "Careful—unlike a hostile nod, a congenial nod is warm and friendly.",
+              "warm2Pills": [
+                {
+                  "word": "divergent",
+                  "isCorrect": false,
+                  "mismatchNote": "Divergent means moving apart, not welcoming."
+                },
+                {
+                  "word": "discrepant",
+                  "isCorrect": false,
+                  "mismatchNote": "Discrepant means not matching or differing, not friendly."
+                },
+                {
+                  "word": "congenial",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 36,
+          "baseText": "Morrel read aloud: \"A vessel awaits to carry you to Leghorn, where Monsieur Noirtier will bless your marriage. This grotto, my Paris house, and my estate at Tréport are my generous wedding gift. Share them, and give to the poor the fortune coming from Valentine's mad father and her late brother.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p36-0",
+              "wordId": "munificent",
+              "lemma": "munificent",
+              "roiRank": 215,
+              "clusterId": "abundance-scarcity",
+              "wordClass": "scalar_degree",
+              "startOffset": 172,
+              "endOffset": 180,
+              "rawPhrase": "generous",
+              "escalatedPhrase": "munificent",
+              "stressGuide": "myoo·NIF·uh·sunt",
+              "primeGloss": "super generous",
+              "whisperNudge": "Giving a grotto, a Paris house, and an estate is huge!",
+              "promptText": "How generous is a 'munificent' gift?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "just enough to be polite",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "cheap and small-minded",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "generous beyond what anyone expects",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "stingy",
+              "blurbHit": "Spot on! Munificent means larger or more generous than usual.",
+              "blurbMiss": "Missed it—unlike a stingy gift, a munificent gift is extraordinarily generous.",
+              "warm2Pills": [
+                {
+                  "word": "munificent",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "sporadic",
+                  "isCorrect": false,
+                  "mismatchNote": "Sporadic means happening only occasionally, not generous."
+                },
+                {
+                  "word": "precarious",
+                  "isCorrect": false,
+                  "mismatchNote": "Precarious means risky or unstable, not generous."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 37,
+          "baseText": "\"Pray for a man who confesses with direct and honest humility that God alone is supreme. I have laid aside all harsh abuse and strong hostility. Remember, there is neither happiness nor misery, only comparison; we must know death to value life. All human wisdom lies in two words: Wait and hope. Your friend, Edmond Dantès.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p37-0",
+              "wordId": "forthright",
+              "lemma": "forthright",
+              "roiRank": 172,
+              "clusterId": "candor-innocence",
+              "wordClass": "attitude_posture",
+              "startOffset": 35,
+              "endOffset": 52,
+              "rawPhrase": "direct and honest",
+              "escalatedPhrase": "forthright",
+              "stressGuide": "FORTH·ryt",
+              "primeGloss": "direct, honest",
+              "whisperNudge": "He confesses plainly without beating around the bush.",
+              "promptText": "What does 'forthright' mean here?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "sneaky and full of excuses",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "direct, honest, and straightforward",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "shy and hard to hear",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "evasive",
+              "blurbHit": "Exactly! Forthright means direct, outspoken, and honest.",
+              "blurbMiss": "Not quite—unlike being evasive, being forthright means speaking directly and honestly.",
+              "warm2Pills": [
+                {
+                  "word": "disingenuous",
+                  "isCorrect": false,
+                  "mismatchNote": "Disingenuous means pretending to be sincere, not honest."
+                },
+                {
+                  "word": "forthright",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "crafty",
+                  "isCorrect": false,
+                  "mismatchNote": "Crafty means clever at tricking people, not honest."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p37-1",
+              "wordId": "invective",
+              "lemma": "invective",
+              "roiRank": 121,
+              "clusterId": "blame-rebuke",
+              "wordClass": "attitude_posture",
+              "startOffset": 111,
+              "endOffset": 122,
+              "rawPhrase": "harsh abuse",
+              "escalatedPhrase": "invective",
+              "stressGuide": "in·VEK·tiv",
+              "primeGloss": "harsh insults",
+              "whisperNudge": "He has put aside all angry, insulting language.",
+              "promptText": "What is 'invective' here?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "insulting, angry, cruel language",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "kind and gentle words",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "quiet, polite small talk",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "praise",
+              "blurbHit": "Right! Invective means insulting, abusive, or highly critical language.",
+              "blurbMiss": "Careful—unlike praise, invective is harsh, insulting language.",
+              "warm2Pills": [
+                {
+                  "word": "invective",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "chatter",
+                  "isCorrect": false,
+                  "mismatchNote": "Chatter means light, unimportant talk, not harsh abuse."
+                },
+                {
+                  "word": "acclaim",
+                  "isCorrect": false,
+                  "mismatchNote": "Acclaim means enthusiastic praise, not abuse."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p37-2",
+              "wordId": "antipathy",
+              "lemma": "antipathy",
+              "roiRank": 174,
+              "clusterId": "hostility-malice",
+              "wordClass": "attitude_posture",
+              "startOffset": 127,
+              "endOffset": 143,
+              "rawPhrase": "strong hostility",
+              "escalatedPhrase": "antipathy",
+              "stressGuide": "an·TIP·uh·thee",
+              "primeGloss": "strong dislike",
+              "whisperNudge": "He has let go of all deep hostility.",
+              "promptText": "What does 'antipathy' mean?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "a warm feeling of love",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "not caring one way or other",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "a deep feeling of dislike",
+                  "isCorrect": true
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "sympathy",
+              "blurbHit": "Yes! Antipathy is a deep-seated feeling of dislike or hostility.",
+              "blurbMiss": "Not quite—unlike sympathy, antipathy means strong dislike or hostility.",
+              "warm2Pills": [
+                {
+                  "word": "abet",
+                  "isCorrect": false,
+                  "mismatchNote": "Abet means to help someone do wrong, not a feeling of dislike."
+                },
+                {
+                  "word": "antipathy",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "console",
+                  "isCorrect": false,
+                  "mismatchNote": "Console means to comfort someone, not hostility."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 38,
+          "baseText": "During the careful reading of the letter, silent tears fell down Valentine's pale cheeks.",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p38-0",
+              "wordId": "perusal",
+              "lemma": "perusal",
+              "roiRank": 1300,
+              "clusterId": "polysemy-judgment",
+              "wordClass": "polysemy_trap",
+              "startOffset": 11,
+              "endOffset": 26,
+              "rawPhrase": "careful reading",
+              "escalatedPhrase": "perusal",
+              "stressGuide": "puh·ROO·zul",
+              "primeGloss": "careful reading",
+              "whisperNudge": "She reads the letter closely, taking in every word.",
+              "promptText": "What does 'perusal' mean here?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "reading carefully from start to end",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "tearing up a letter unread",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "looking quickly in two seconds",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "skimming",
+              "blurbHit": "Great catch! Perusal means careful, thorough reading—not quick skimming.",
+              "blurbMiss": "Watch the trap—many think perusal means skimming, but it actually means careful reading.",
+              "warm2Pills": [
+                {
+                  "word": "perusal",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "forbidding",
+                  "isCorrect": false,
+                  "mismatchNote": "Forbidding means banning or looking grim, not reading."
+                },
+                {
+                  "word": "paradox",
+                  "isCorrect": false,
+                  "mismatchNote": "A paradox is a contradiction, not an act of reading."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 39,
+          "baseText": "Morrel looked around uneasily. \"His generosity is too much; Valentine would be content with my small and unimportant fortune, however minor beside his. Where is he?\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p39-0",
+              "wordId": "trifling",
+              "lemma": "trifling",
+              "roiRank": 110,
+              "clusterId": "trivial-momentous",
+              "wordClass": "scalar_degree",
+              "startOffset": 95,
+              "endOffset": 116,
+              "rawPhrase": "small and unimportant",
+              "escalatedPhrase": "trifling",
+              "stressGuide": "TRY·fling",
+              "primeGloss": "small, minor",
+              "whisperNudge": "His own fortune seems tiny compared to the count's.",
+              "promptText": "What does a 'trifling' fortune mean?",
+              "chips": [
+                {
+                  "id": "c2",
+                  "text": "huge and worth a kingdom",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "small and of little importance",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "stolen from someone else",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "major",
+              "blurbHit": "Spot on! Trifling means unimportant or small in value.",
+              "blurbMiss": "Not quite—unlike something major, trifling means small and unimportant.",
+              "warm2Pills": [
+                {
+                  "word": "weighty",
+                  "isCorrect": false,
+                  "mismatchNote": "Weighty means serious and important, the opposite of trifling."
+                },
+                {
+                  "word": "trifling",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "profound",
+                  "isCorrect": false,
+                  "mismatchNote": "Profound means deep and meaningful, not small."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p39-1",
+              "wordId": "trivial",
+              "lemma": "trivial",
+              "roiRank": 159,
+              "clusterId": "trivial-momentous",
+              "wordClass": "scalar_degree",
+              "startOffset": 134,
+              "endOffset": 139,
+              "rawPhrase": "minor",
+              "escalatedPhrase": "trivial",
+              "stressGuide": "TRIV·ee·ul",
+              "primeGloss": "not important",
+              "whisperNudge": "Compared to the count's wealth, his feels minor.",
+              "promptText": "What does 'trivial' mean here?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "of very little value or importance",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "the most important thing of all",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c3",
+                  "text": "dangerous and hard to handle",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "crucial",
+              "blurbHit": "Exactly! Trivial means of little value or importance.",
+              "blurbMiss": "Careful—unlike something crucial, trivial means minor and unimportant.",
+              "warm2Pills": [
+                {
+                  "word": "trivial",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "grave",
+                  "isCorrect": false,
+                  "mismatchNote": "Grave means serious and solemn, not minor."
+                },
+                {
+                  "word": "solemn",
+                  "isCorrect": false,
+                  "mismatchNote": "Solemn means serious and formal, not minor."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 40,
+          "baseText": "Jacopo pointed to a white sail gleaming on the horizon.",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 41,
+          "baseText": "\"Gone,\" Morrel whispered, free of bitter accusation or sharp scolding. \"Goodbye, my friend—goodbye, my father.\"",
+          "slots": [
+            {
+              "slotId": "act-40-s02-p41-0",
+              "wordId": "recrimination",
+              "lemma": "recrimination",
+              "roiRank": 114,
+              "clusterId": "blame-rebuke",
+              "wordClass": "attitude_posture",
+              "startOffset": 34,
+              "endOffset": 51,
+              "rawPhrase": "bitter accusation",
+              "escalatedPhrase": "recrimination",
+              "stressGuide": "ri·krim·uh·NAY·shun",
+              "primeGloss": "blaming back",
+              "whisperNudge": "He feels no bitter blame or finger-pointing.",
+              "promptText": "What is 'recrimination'?",
+              "chips": [
+                {
+                  "id": "c1",
+                  "text": "bitter blame thrown back at someone",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c3",
+                  "text": "quietly thanking a good friend",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c2",
+                  "text": "forgiving someone with a smile",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "forgiveness",
+              "blurbHit": "Right! Recrimination means bitter accusation or blaming someone back.",
+              "blurbMiss": "Not quite—unlike forgiveness, recrimination means bitter blame.",
+              "warm2Pills": [
+                {
+                  "word": "recrimination",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "generosity",
+                  "isCorrect": false,
+                  "mismatchNote": "Generosity means giving freely, not accusing."
+                },
+                {
+                  "word": "applause",
+                  "isCorrect": false,
+                  "mismatchNote": "Applause means clapping in praise, not bitter blame."
+                }
+              ]
+            },
+            {
+              "slotId": "act-40-s02-p41-1",
+              "wordId": "rebuke",
+              "lemma": "rebuke",
+              "roiRank": 179,
+              "clusterId": "blame-rebuke",
+              "wordClass": "attitude_posture",
+              "startOffset": 55,
+              "endOffset": 69,
+              "rawPhrase": "sharp scolding",
+              "escalatedPhrase": "rebuke",
+              "stressGuide": "ri·BYOOK",
+              "primeGloss": "sharp warning",
+              "whisperNudge": "There is no sharp scolding in his voice.",
+              "promptText": "What does 'rebuke' mean here?",
+              "chips": [
+                {
+                  "id": "c3",
+                  "text": "a quiet whisper of comfort",
+                  "isCorrect": false
+                },
+                {
+                  "id": "c1",
+                  "text": "sharp warning for doing something wrong",
+                  "isCorrect": true
+                },
+                {
+                  "id": "c2",
+                  "text": "warm praise for good work",
+                  "isCorrect": false
+                }
+              ],
+              "correctChipId": "c1",
+              "contrastWord": "praise",
+              "blurbHit": "Yes! Rebuke means expressing sharp disapproval or scolding.",
+              "blurbMiss": "Careful—unlike praise, a rebuke is a sharp scolding.",
+              "warm2Pills": [
+                {
+                  "word": "solace",
+                  "isCorrect": false,
+                  "mismatchNote": "Solace means comfort in sadness, not scolding."
+                },
+                {
+                  "word": "rebuke",
+                  "isCorrect": true,
+                  "mismatchNote": ""
+                },
+                {
+                  "word": "balm",
+                  "isCorrect": false,
+                  "mismatchNote": "Balm means soothing comfort, not a sharp scolding."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "paragraphIdx": 42,
+          "baseText": "\"Gone,\" Valentine echoed. \"Goodbye, my sister.\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 43,
+          "baseText": "\"Will we ever see them again?\"",
+          "slots": []
+        },
+        {
+          "paragraphIdx": 44,
+          "baseText": "\"Darling,\" she said gently, \"all human wisdom lies in two words: Wait and hope.\"",
+          "slots": []
+        }
+      ],
+      "charactersInScene": [
+        "morrel",
+        "valentine",
+        "haydee",
+        "dantes",
+        "villefort",
+        "noirtier"
+      ]
+    }
+  ]
+}

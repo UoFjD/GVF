@@ -4890,6 +4890,26 @@
     "contrastWord": "salient"
   },
   {
+    "wordId": "blandishment",
+    "lemma": "blandishment",
+    "roiRank": 490,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BLAN·dish·munt",
+    "primeGloss": "sweet talk",
+    "contrastWord": "rebuke"
+  },
+  {
+    "wordId": "charlatan",
+    "lemma": "charlatan",
+    "roiRank": 491,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SHAR·luh·tun",
+    "primeGloss": "fake expert",
+    "contrastWord": "genuine"
+  },
+  {
     "wordId": "unfeigned",
     "lemma": "unfeigned",
     "roiRank": 492,
@@ -4910,6 +4930,26 @@
     "contrastWord": "pompous"
   },
   {
+    "wordId": "contentious",
+    "lemma": "contentious",
+    "roiRank": 494,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kun·TEN·shus",
+    "primeGloss": "likes arguing",
+    "contrastWord": "agreeable"
+  },
+  {
+    "wordId": "refractory",
+    "lemma": "refractory",
+    "roiRank": 495,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·FRAK·tuh·ree",
+    "primeGloss": "stubborn",
+    "contrastWord": "tame"
+  },
+  {
     "wordId": "muted",
     "lemma": "muted",
     "roiRank": 496,
@@ -4918,6 +4958,16 @@
     "stressGuide": "MYOO·tid",
     "primeGloss": "toned down",
     "contrastWord": "vivid"
+  },
+  {
+    "wordId": "turgid",
+    "lemma": "turgid",
+    "roiRank": 497,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "TUR·jid",
+    "primeGloss": "overblown",
+    "contrastWord": "simple"
   },
   {
     "wordId": "glorify",
@@ -4930,6 +4980,36 @@
     "contrastWord": "exalt"
   },
   {
+    "wordId": "denigrate",
+    "lemma": "denigrate",
+    "roiRank": 499,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "DEN·uh·grayt",
+    "primeGloss": "put down",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "methodical",
+    "lemma": "methodical",
+    "roiRank": 500,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "me·THOD·i·kul",
+    "primeGloss": "step-by-step",
+    "contrastWord": "timid"
+  },
+  {
+    "wordId": "undaunted",
+    "lemma": "undaunted",
+    "roiRank": 501,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·DAWN·tid",
+    "primeGloss": "unafraid",
+    "contrastWord": "intimidated"
+  },
+  {
     "wordId": "sluggish",
     "lemma": "sluggish",
     "roiRank": 502,
@@ -4940,6 +5020,86 @@
     "contrastWord": "lethargic"
   },
   {
+    "wordId": "humane",
+    "lemma": "humane",
+    "roiRank": 503,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "hyoo·MAYN",
+    "primeGloss": "kind, caring",
+    "contrastWord": "cruel"
+  },
+  {
+    "wordId": "voracious",
+    "lemma": "voracious",
+    "roiRank": 504,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "vo·RAY·shus",
+    "primeGloss": "very greedy",
+    "contrastWord": "indifferent"
+  },
+  {
+    "wordId": "flinch",
+    "lemma": "flinch",
+    "roiRank": 505,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "FLINCH",
+    "primeGloss": "pull back",
+    "contrastWord": "stand firm"
+  },
+  {
+    "wordId": "incisive",
+    "lemma": "incisive",
+    "roiRank": 506,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·SY·siv",
+    "primeGloss": "sharp, clear",
+    "contrastWord": "vague"
+  },
+  {
+    "wordId": "incessant",
+    "lemma": "incessant",
+    "roiRank": 507,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·SES·unt",
+    "primeGloss": "nonstop",
+    "contrastWord": "occasional"
+  },
+  {
+    "wordId": "superfluous",
+    "lemma": "superfluous",
+    "roiRank": 508,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "soo·PER·floo·us",
+    "primeGloss": "not needed",
+    "contrastWord": "essential"
+  },
+  {
+    "wordId": "conspicuous",
+    "lemma": "conspicuous",
+    "roiRank": 509,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "kun·SPIK·yoo·us",
+    "primeGloss": "obvious",
+    "contrastWord": "hidden"
+  },
+  {
+    "wordId": "ascetic",
+    "lemma": "ascetic",
+    "roiRank": 510,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "uh·SET·ik",
+    "primeGloss": "plain",
+    "contrastWord": "lavish"
+  },
+  {
     "wordId": "nominal",
     "lemma": "nominal",
     "roiRank": 511,
@@ -4948,6 +5108,76 @@
     "stressGuide": "NOM·uh·nul",
     "primeGloss": "name only",
     "contrastWord": "substantial"
+  },
+  {
+    "wordId": "retract",
+    "lemma": "retract",
+    "roiRank": 512,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·TRAKT",
+    "primeGloss": "take back",
+    "contrastWord": "stand by"
+  },
+  {
+    "wordId": "buttress",
+    "lemma": "buttress",
+    "roiRank": 513,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "BUH·tris",
+    "primeGloss": "hold up",
+    "contrastWord": "undermine"
+  },
+  {
+    "wordId": "attenuate",
+    "lemma": "attenuate",
+    "roiRank": 514,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "uh·TEN·yoo·ayt",
+    "primeGloss": "weaken",
+    "contrastWord": "strengthen"
+  },
+  {
+    "wordId": "vex",
+    "lemma": "vex",
+    "roiRank": 515,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "VEKST",
+    "primeGloss": "annoyed",
+    "contrastWord": "soothed"
+  },
+  {
+    "wordId": "shackle",
+    "lemma": "shackle",
+    "roiRank": 516,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "SHACK·uld",
+    "primeGloss": "held back",
+    "contrastWord": "freed"
+  },
+  {
+    "wordId": "constrain",
+    "lemma": "constrain",
+    "roiRank": 517,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "kun·STRAYND",
+    "primeGloss": "held inside",
+    "contrastWord": "released"
+  },
+  {
+    "wordId": "veer",
+    "lemma": "veer",
+    "roiRank": 518,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "VEERD",
+    "primeGloss": "turn aside",
+    "contrastWord": "confront"
   },
   {
     "wordId": "adjourn",
@@ -4970,6 +5200,46 @@
     "contrastWord": "scatter"
   },
   {
+    "wordId": "pointed",
+    "lemma": "pointed",
+    "roiRank": 521,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "POIN·ted",
+    "primeGloss": "sharp, direct",
+    "contrastWord": "aimless"
+  },
+  {
+    "wordId": "flattery",
+    "lemma": "flattery",
+    "roiRank": 522,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "FLAT·uh·ree",
+    "primeGloss": "fake praise",
+    "contrastWord": "blame"
+  },
+  {
+    "wordId": "impostor",
+    "lemma": "impostor",
+    "roiRank": 523,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·POS·ter",
+    "primeGloss": "a fake",
+    "contrastWord": "ally"
+  },
+  {
+    "wordId": "straightforward",
+    "lemma": "straightforward",
+    "roiRank": 524,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "strayt·FOR·werd",
+    "primeGloss": "simple, direct",
+    "contrastWord": "confusing"
+  },
+  {
     "wordId": "presumptuous",
     "lemma": "presumptuous",
     "roiRank": 525,
@@ -4978,6 +5248,26 @@
     "stressGuide": "pri·ZUMP·choo·us",
     "primeGloss": "too bold",
     "contrastWord": "circumspect"
+  },
+  {
+    "wordId": "antagonistic",
+    "lemma": "antagonistic",
+    "roiRank": 526,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "an·tag·uh·NIS·tik",
+    "primeGloss": "bitterly against",
+    "contrastWord": "friendly"
+  },
+  {
+    "wordId": "unruly",
+    "lemma": "unruly",
+    "roiRank": 527,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·ROO·lee",
+    "primeGloss": "wild, noisy",
+    "contrastWord": "obedient"
   },
   {
     "wordId": "subdued",
@@ -4990,6 +5280,56 @@
     "contrastWord": "muted"
   },
   {
+    "wordId": "pomposity",
+    "lemma": "pomposity",
+    "roiRank": 529,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "pom·POS·uh·tee",
+    "primeGloss": "self-important",
+    "contrastWord": "humility"
+  },
+  {
+    "wordId": "commend",
+    "lemma": "commend",
+    "roiRank": 530,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kuh·MEND",
+    "primeGloss": "praise warmly",
+    "contrastWord": "condemn"
+  },
+  {
+    "wordId": "vilify",
+    "lemma": "vilify",
+    "roiRank": 531,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "VIL·uh·fy",
+    "primeGloss": "trash-talk",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "deliberate",
+    "lemma": "deliberate",
+    "roiRank": 532,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "di·LIB·uh·rit",
+    "primeGloss": "slow, careful",
+    "contrastWord": "impulsive"
+  },
+  {
+    "wordId": "daring",
+    "lemma": "daring",
+    "roiRank": 533,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "DAIR·ing",
+    "primeGloss": "fearless",
+    "contrastWord": "timid"
+  },
+  {
     "wordId": "inert",
     "lemma": "inert",
     "roiRank": 534,
@@ -4998,6 +5338,26 @@
     "stressGuide": "in·ERT",
     "primeGloss": "not moving",
     "contrastWord": "unmoved"
+  },
+  {
+    "wordId": "sympathetic",
+    "lemma": "sympathetic",
+    "roiRank": 535,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "sim·puh·THET·ik",
+    "primeGloss": "caring about",
+    "contrastWord": "antagonistic"
+  },
+  {
+    "wordId": "insatiable",
+    "lemma": "insatiable",
+    "roiRank": 536,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·SAY·shuh·bul",
+    "primeGloss": "never satisfied",
+    "contrastWord": "satisfied"
   },
   {
     "wordId": "recoil",
@@ -5010,6 +5370,116 @@
     "contrastWord": "advancing"
   },
   {
+    "wordId": "emphatic",
+    "lemma": "emphatic",
+    "roiRank": 538,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "em·FAT·ik",
+    "primeGloss": "very forceful",
+    "contrastWord": "mild"
+  },
+  {
+    "wordId": "unremitting",
+    "lemma": "unremitting",
+    "roiRank": 539,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "un·ri·MIT·ing",
+    "primeGloss": "never stopping",
+    "contrastWord": "fleeting"
+  },
+  {
+    "wordId": "redundant",
+    "lemma": "redundant",
+    "roiRank": 540,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ri·DUN·dunt",
+    "primeGloss": "not needed",
+    "contrastWord": "needed"
+  },
+  {
+    "wordId": "obscure",
+    "lemma": "obscure",
+    "roiRank": 541,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ob·SKYUR",
+    "primeGloss": "little known",
+    "contrastWord": "conspicuous"
+  },
+  {
+    "wordId": "punitive",
+    "lemma": "punitive",
+    "roiRank": 542,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PYOO·nih·tiv",
+    "primeGloss": "for punishing",
+    "contrastWord": "humane"
+  },
+  {
+    "wordId": "token",
+    "lemma": "token",
+    "roiRank": 543,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "TOH·kun",
+    "primeGloss": "for show",
+    "contrastWord": "generous"
+  },
+  {
+    "wordId": "recant",
+    "lemma": "recant",
+    "roiRank": 544,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·KANT",
+    "primeGloss": "take back",
+    "contrastWord": "insist"
+  },
+  {
+    "wordId": "fortify",
+    "lemma": "fortify",
+    "roiRank": 545,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "FOR·ti·fy",
+    "primeGloss": "make stronger",
+    "contrastWord": "weaken"
+  },
+  {
+    "wordId": "moderate",
+    "lemma": "moderate",
+    "roiRank": 546,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "MOD·uh·rayt",
+    "primeGloss": "tone down",
+    "contrastWord": "intensify"
+  },
+  {
+    "wordId": "exasperate",
+    "lemma": "exasperate",
+    "roiRank": 547,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "eg·ZAS·puh·rayt",
+    "primeGloss": "deeply annoy",
+    "contrastWord": "soothe"
+  },
+  {
+    "wordId": "curtail",
+    "lemma": "curtail",
+    "roiRank": 548,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "kur·TAYL",
+    "primeGloss": "cut short",
+    "contrastWord": "extend"
+  },
+  {
     "wordId": "entail",
     "lemma": "entail",
     "roiRank": 549,
@@ -5018,6 +5488,76 @@
     "stressGuide": "en·TAYL",
     "primeGloss": "involve, require",
     "contrastWord": "avoid"
+  },
+  {
+    "wordId": "shift",
+    "lemma": "shift",
+    "roiRank": 550,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "SHIFT",
+    "primeGloss": "small change",
+    "contrastWord": "stagnation"
+  },
+  {
+    "wordId": "remit",
+    "lemma": "remit",
+    "roiRank": 551,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "ri·MIT",
+    "primeGloss": "send money",
+    "contrastWord": "pardon"
+  },
+  {
+    "wordId": "deploy",
+    "lemma": "deploy",
+    "roiRank": 552,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "di·PLOY",
+    "primeGloss": "use well",
+    "contrastWord": "troop movement"
+  },
+  {
+    "wordId": "measured",
+    "lemma": "measured",
+    "roiRank": 553,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "MEZH·urd",
+    "primeGloss": "calm, careful",
+    "contrastWord": "measured (with a ruler)"
+  },
+  {
+    "wordId": "slavish",
+    "lemma": "slavish",
+    "roiRank": 554,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SLAY·vish",
+    "primeGloss": "blindly loyal",
+    "contrastWord": "independent"
+  },
+  {
+    "wordId": "conspire",
+    "lemma": "conspire",
+    "roiRank": 555,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kun·SPYR",
+    "primeGloss": "secretly plot",
+    "contrastWord": "cooperate openly"
+  },
+  {
+    "wordId": "forthcoming",
+    "lemma": "forthcoming",
+    "roiRank": 556,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "forth·KUM·ing",
+    "primeGloss": "open, honest",
+    "contrastWord": "secretive"
   },
   {
     "wordId": "brazen",
@@ -5030,6 +5570,86 @@
     "contrastWord": "wary"
   },
   {
+    "wordId": "hostile",
+    "lemma": "hostile",
+    "roiRank": 558,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HOS·tul",
+    "primeGloss": "unfriendly",
+    "contrastWord": "friendly"
+  },
+  {
+    "wordId": "defiant",
+    "lemma": "defiant",
+    "roiRank": 559,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "di·FY·unt",
+    "primeGloss": "boldly stubborn",
+    "contrastWord": "obedient"
+  },
+  {
+    "wordId": "hushed",
+    "lemma": "hushed",
+    "roiRank": 560,
+    "clusterId": "speech-reticence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HUSHED",
+    "primeGloss": "very quiet",
+    "contrastWord": "loud"
+  },
+  {
+    "wordId": "bluster",
+    "lemma": "bluster",
+    "roiRank": 561,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BLUS·tur",
+    "primeGloss": "empty boasting",
+    "contrastWord": "quiet confidence"
+  },
+  {
+    "wordId": "applaud",
+    "lemma": "applaud",
+    "roiRank": 562,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "uh·PLAWD",
+    "primeGloss": "praise warmly",
+    "contrastWord": "condemn"
+  },
+  {
+    "wordId": "malign",
+    "lemma": "malign",
+    "roiRank": 563,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "muh·LYN",
+    "primeGloss": "evil, harmful",
+    "contrastWord": "punitive"
+  },
+  {
+    "wordId": "calculated",
+    "lemma": "calculated",
+    "roiRank": 564,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KAL·kyoo·lay·tid",
+    "primeGloss": "coldly planned",
+    "contrastWord": "methodical"
+  },
+  {
+    "wordId": "venturesome",
+    "lemma": "venturesome",
+    "roiRank": 565,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "VEN·cher·sum",
+    "primeGloss": "bold, risk-taking",
+    "contrastWord": "dauntless"
+  },
+  {
     "wordId": "complacency",
     "lemma": "complacency",
     "roiRank": 566,
@@ -5038,6 +5658,66 @@
     "stressGuide": "kum·PLAY·sun·see",
     "primeGloss": "too relaxed",
     "contrastWord": "arrogance"
+  },
+  {
+    "wordId": "gracious",
+    "lemma": "gracious",
+    "roiRank": 567,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "GRAY·shus",
+    "primeGloss": "warm, polite",
+    "contrastWord": "humane"
+  },
+  {
+    "wordId": "acquisitive",
+    "lemma": "acquisitive",
+    "roiRank": 568,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "uh·KWIZ·uh·tiv",
+    "primeGloss": "greedy",
+    "contrastWord": "generous"
+  },
+  {
+    "wordId": "shrink",
+    "lemma": "shrink",
+    "roiRank": 569,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SHRINK",
+    "primeGloss": "pull back",
+    "contrastWord": "flinch"
+  },
+  {
+    "wordId": "strident",
+    "lemma": "strident",
+    "roiRank": 570,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "STRY·dent",
+    "primeGloss": "loud, sharp",
+    "contrastWord": "assertive"
+  },
+  {
+    "wordId": "relentless",
+    "lemma": "relentless",
+    "roiRank": 571,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ri·LENT·lus",
+    "primeGloss": "never stopping",
+    "contrastWord": "fleeting"
+  },
+  {
+    "wordId": "lavish",
+    "lemma": "lavish",
+    "roiRank": 572,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "LAV·ish",
+    "primeGloss": "super-rich",
+    "contrastWord": "meager"
   },
   {
     "wordId": "murky",
@@ -5050,6 +5730,16 @@
     "contrastWord": "clear"
   },
   {
+    "wordId": "ruthless",
+    "lemma": "ruthless",
+    "roiRank": 574,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ROOTH·lis",
+    "primeGloss": "no mercy",
+    "contrastWord": "humane"
+  },
+  {
     "wordId": "momentous",
     "lemma": "momentous",
     "roiRank": 575,
@@ -5058,6 +5748,226 @@
     "stressGuide": "moh·MEN·tus",
     "primeGloss": "life-changing",
     "contrastWord": "ephemeral"
+  },
+  {
+    "wordId": "renounce",
+    "lemma": "renounce",
+    "roiRank": 576,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·NOWNST",
+    "primeGloss": "given up",
+    "contrastWord": "claimed"
+  },
+  {
+    "wordId": "reinforce",
+    "lemma": "reinforce",
+    "roiRank": 577,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "ree·in·FOR·sing",
+    "primeGloss": "making stronger",
+    "contrastWord": "attenuating"
+  },
+  {
+    "wordId": "relieve",
+    "lemma": "relieve",
+    "roiRank": 578,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·LEEVD",
+    "primeGloss": "freed from",
+    "contrastWord": "burdened"
+  },
+  {
+    "wordId": "infuriate",
+    "lemma": "infuriate",
+    "roiRank": 579,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "in·FYOOR·ee·ay·tid",
+    "primeGloss": "made furious",
+    "contrastWord": "soothed"
+  },
+  {
+    "wordId": "stem",
+    "lemma": "stem",
+    "roiRank": 580,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "STEM",
+    "primeGloss": "stop early",
+    "contrastWord": "fuel"
+  },
+  {
+    "wordId": "ensue",
+    "lemma": "ensue",
+    "roiRank": 581,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "en·SOO",
+    "primeGloss": "happen next",
+    "contrastWord": "precede"
+  },
+  {
+    "wordId": "metamorphose",
+    "lemma": "metamorphose",
+    "roiRank": 582,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "met·uh·MOR·fohz",
+    "primeGloss": "change form",
+    "contrastWord": "remain"
+  },
+  {
+    "wordId": "waive",
+    "lemma": "waive",
+    "roiRank": 583,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "WAYV",
+    "primeGloss": "give up",
+    "contrastWord": "wave"
+  },
+  {
+    "wordId": "wield",
+    "lemma": "wield",
+    "roiRank": 584,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "WEELD",
+    "primeGloss": "hold, swing",
+    "contrastWord": "borrow"
+  },
+  {
+    "wordId": "sound",
+    "lemma": "sound",
+    "roiRank": 585,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "SOWND",
+    "primeGloss": "wise, solid",
+    "contrastWord": "noise"
+  },
+  {
+    "wordId": "supplicant",
+    "lemma": "supplicant",
+    "roiRank": 586,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SUP·li·kunt",
+    "primeGloss": "begging",
+    "contrastWord": "imperious"
+  },
+  {
+    "wordId": "collude",
+    "lemma": "collude",
+    "roiRank": 587,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kuh·LOOD",
+    "primeGloss": "secretly plot",
+    "contrastWord": "straightforward"
+  },
+  {
+    "wordId": "probity",
+    "lemma": "probity",
+    "roiRank": 588,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PRO·bih·tee",
+    "primeGloss": "strict honesty",
+    "contrastWord": "corruption"
+  },
+  {
+    "wordId": "impudent",
+    "lemma": "impudent",
+    "roiRank": 589,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "IM·pyuh·dent",
+    "primeGloss": "boldly rude",
+    "contrastWord": "slavish"
+  },
+  {
+    "wordId": "virulent",
+    "lemma": "virulent",
+    "roiRank": 590,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "VEER·yuh·lunt",
+    "primeGloss": "bitterly mean",
+    "contrastWord": "harmless"
+  },
+  {
+    "wordId": "dogmatic",
+    "lemma": "dogmatic",
+    "roiRank": 591,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dog·MAT·ik",
+    "primeGloss": "bossy, fixed",
+    "contrastWord": "open-minded"
+  },
+  {
+    "wordId": "brevity",
+    "lemma": "brevity",
+    "roiRank": 592,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "BREV·ih·tee",
+    "primeGloss": "short time",
+    "contrastWord": "length"
+  },
+  {
+    "wordId": "harangue",
+    "lemma": "harangue",
+    "roiRank": 593,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "huh·RANG",
+    "primeGloss": "angrily lecture",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "approbation",
+    "lemma": "approbation",
+    "roiRank": 594,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ap·ruh·BAY·shun",
+    "primeGloss": "warm approval",
+    "contrastWord": "disapproval"
+  },
+  {
+    "wordId": "calumny",
+    "lemma": "calumny",
+    "roiRank": 595,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KAL·um·nee",
+    "primeGloss": "mean lies",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "valiant",
+    "lemma": "valiant",
+    "roiRank": 596,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "VAL·yunt",
+    "primeGloss": "very brave",
+    "contrastWord": "cowardly"
+  },
+  {
+    "wordId": "insouciant",
+    "lemma": "insouciant",
+    "roiRank": 597,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·SOO·see·unt",
+    "primeGloss": "no worry",
+    "contrastWord": "anxious"
   },
   {
     "wordId": "cordial",
@@ -5070,6 +5980,286 @@
     "contrastWord": "coldly"
   },
   {
+    "wordId": "grasping",
+    "lemma": "grasping",
+    "roiRank": 599,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "GRAS·ping",
+    "primeGloss": "very greedy",
+    "contrastWord": "generous"
+  },
+  {
+    "wordId": "shrill",
+    "lemma": "shrill",
+    "roiRank": 600,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SHRIL",
+    "primeGloss": "high, sharp",
+    "contrastWord": "hushed"
+  },
+  {
+    "wordId": "chronic",
+    "lemma": "chronic",
+    "roiRank": 601,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "KRON·ik",
+    "primeGloss": "long-lasting",
+    "contrastWord": "fleeting"
+  },
+  {
+    "wordId": "meager",
+    "lemma": "meager",
+    "roiRank": 602,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "MEE·ger",
+    "primeGloss": "very little",
+    "contrastWord": "lavish"
+  },
+  {
+    "wordId": "nebulous",
+    "lemma": "nebulous",
+    "roiRank": 603,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "NEB·yuh·lus",
+    "primeGloss": "cloudy, unclear",
+    "contrastWord": "conspicuous"
+  },
+  {
+    "wordId": "merciless",
+    "lemma": "merciless",
+    "roiRank": 604,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "MUR·si·lus",
+    "primeGloss": "no pity",
+    "contrastWord": "humane"
+  },
+  {
+    "wordId": "pivotal",
+    "lemma": "pivotal",
+    "roiRank": 605,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PIV·uh·tul",
+    "primeGloss": "super important",
+    "contrastWord": "token"
+  },
+  {
+    "wordId": "disavow",
+    "lemma": "disavow",
+    "roiRank": 606,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "dis·uh·VOW",
+    "primeGloss": "deny link",
+    "contrastWord": "acknowledge"
+  },
+  {
+    "wordId": "shore",
+    "lemma": "shore",
+    "roiRank": 607,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "SHOR up",
+    "primeGloss": "hold up",
+    "contrastWord": "undermine"
+  },
+  {
+    "wordId": "ease",
+    "lemma": "ease",
+    "roiRank": 608,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "EEZ",
+    "primeGloss": "calm down",
+    "contrastWord": "vex"
+  },
+  {
+    "wordId": "rankle",
+    "lemma": "rankle",
+    "roiRank": 609,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "RANG·kul",
+    "primeGloss": "keep hurting",
+    "contrastWord": "ease"
+  },
+  {
+    "wordId": "result",
+    "lemma": "result",
+    "roiRank": 610,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·ZUL·tid",
+    "primeGloss": "came from",
+    "contrastWord": "caused"
+  },
+  {
+    "wordId": "transmute",
+    "lemma": "transmute",
+    "roiRank": 611,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "trans·MYOOT",
+    "primeGloss": "change form",
+    "contrastWord": "preserve"
+  },
+  {
+    "wordId": "temperate",
+    "lemma": "temperate",
+    "roiRank": 612,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "TEM·per·it",
+    "primeGloss": "calm-even",
+    "contrastWord": "extreme"
+  },
+  {
+    "wordId": "ply",
+    "lemma": "ply",
+    "roiRank": 613,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "PLYD",
+    "primeGloss": "work steadily",
+    "contrastWord": "neglect"
+  },
+  {
+    "wordId": "menial",
+    "lemma": "menial",
+    "roiRank": 614,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MEE·nee·ul",
+    "primeGloss": "low-level, basic",
+    "contrastWord": "slavish"
+  },
+  {
+    "wordId": "connive",
+    "lemma": "connive",
+    "roiRank": 615,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kuh·NYVE",
+    "primeGloss": "secretly plot",
+    "contrastWord": "oppose"
+  },
+  {
+    "wordId": "rectitude",
+    "lemma": "rectitude",
+    "roiRank": 616,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "REK·ti·tood",
+    "primeGloss": "moral honesty",
+    "contrastWord": "corruption"
+  },
+  {
+    "wordId": "impertinent",
+    "lemma": "impertinent",
+    "roiRank": 617,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·PUR·ti·nunt",
+    "primeGloss": "rude",
+    "contrastWord": "deferential"
+  },
+  {
+    "wordId": "malignant",
+    "lemma": "malignant",
+    "roiRank": 618,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ma·LIG·nunt",
+    "primeGloss": "deadly-evil",
+    "contrastWord": "benign"
+  },
+  {
+    "wordId": "hidebound",
+    "lemma": "hidebound",
+    "roiRank": 619,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HYD·bownd",
+    "primeGloss": "very rigid",
+    "contrastWord": "open-minded"
+  },
+  {
+    "wordId": "compactly",
+    "lemma": "compactly",
+    "roiRank": 620,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "kom·PAKT·lee",
+    "primeGloss": "packed tight",
+    "contrastWord": "loosely"
+  },
+  {
+    "wordId": "tirade",
+    "lemma": "tirade",
+    "roiRank": 621,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "TY·rayd",
+    "primeGloss": "angry speech",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "plaudit",
+    "lemma": "plaudit",
+    "roiRank": 622,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PLAW·dits",
+    "primeGloss": "loud praise",
+    "contrastWord": "criticism"
+  },
+  {
+    "wordId": "slander",
+    "lemma": "slander",
+    "roiRank": 623,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SLAN·der",
+    "primeGloss": "false rumors",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "gallant",
+    "lemma": "gallant",
+    "roiRank": 624,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "GAL·unt",
+    "primeGloss": "brave-noble",
+    "contrastWord": "cowardly"
+  },
+  {
+    "wordId": "blase",
+    "lemma": "blase",
+    "roiRank": 625,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "blah·ZAY",
+    "primeGloss": "not impressed",
+    "contrastWord": "amazed"
+  },
+  {
+    "wordId": "affable",
+    "lemma": "affable",
+    "roiRank": 626,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "AF·uh·bul",
+    "primeGloss": "friendly",
+    "contrastWord": "aloof"
+  },
+  {
     "wordId": "cupidity",
     "lemma": "cupidity",
     "roiRank": 627,
@@ -5080,6 +6270,26 @@
     "contrastWord": "miserly"
   },
   {
+    "wordId": "hesitant",
+    "lemma": "hesitant",
+    "roiRank": 628,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HEZ·i·tunt",
+    "primeGloss": "holding back",
+    "contrastWord": "eager"
+  },
+  {
+    "wordId": "rabid",
+    "lemma": "rabid",
+    "roiRank": 629,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "RAB·id",
+    "primeGloss": "wildly intense",
+    "contrastWord": "moderate"
+  },
+  {
     "wordId": "inveterate",
     "lemma": "inveterate",
     "roiRank": 630,
@@ -5088,6 +6298,76 @@
     "stressGuide": "in·VET·uh·rit",
     "primeGloss": "deeply rooted",
     "contrastWord": "fickle"
+  },
+  {
+    "wordId": "sparse",
+    "lemma": "sparse",
+    "roiRank": 631,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SPARSS",
+    "primeGloss": "thinly spread",
+    "contrastWord": "abundant"
+  },
+  {
+    "wordId": "vague",
+    "lemma": "vague",
+    "roiRank": 632,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "VAYG",
+    "primeGloss": "not clear",
+    "contrastWord": "clear"
+  },
+  {
+    "wordId": "pitiless",
+    "lemma": "pitiless",
+    "roiRank": 633,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PIT·ee·lis",
+    "primeGloss": "zero mercy",
+    "contrastWord": "merciful"
+  },
+  {
+    "wordId": "paramount",
+    "lemma": "paramount",
+    "roiRank": 634,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PAIR·uh·mownt",
+    "primeGloss": "top-level",
+    "contrastWord": "trivial"
+  },
+  {
+    "wordId": "spurn",
+    "lemma": "spurn",
+    "roiRank": 635,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "SPURN",
+    "primeGloss": "coldly reject",
+    "contrastWord": "accept"
+  },
+  {
+    "wordId": "underpin",
+    "lemma": "underpin",
+    "roiRank": 636,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "un·der·PIN",
+    "primeGloss": "back up",
+    "contrastWord": "undermine"
+  },
+  {
+    "wordId": "remedy",
+    "lemma": "remedy",
+    "roiRank": 637,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "REM·uh·dee",
+    "primeGloss": "fix",
+    "contrastWord": "aggravate"
   },
   {
     "wordId": "fester",
@@ -5110,6 +6390,316 @@
     "contrastWord": "engender"
   },
   {
+    "wordId": "culminate",
+    "lemma": "culminate",
+    "roiRank": 640,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "KUL·mi·nayt",
+    "primeGloss": "reach peak",
+    "contrastWord": "begin"
+  },
+  {
+    "wordId": "flux",
+    "lemma": "flux",
+    "roiRank": 641,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "FLUKS",
+    "primeGloss": "constant change",
+    "contrastWord": "stability"
+  },
+  {
+    "wordId": "channel",
+    "lemma": "channel",
+    "roiRank": 642,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "CHAN·ul",
+    "primeGloss": "direct toward",
+    "contrastWord": "waterway"
+  },
+  {
+    "wordId": "singular",
+    "lemma": "singular",
+    "roiRank": 643,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "SING·gyuh·lur",
+    "primeGloss": "unusual",
+    "contrastWord": "ordinary"
+  },
+  {
+    "wordId": "artifice",
+    "lemma": "artifice",
+    "roiRank": 644,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "AR·tih·fis",
+    "primeGloss": "clever trick",
+    "contrastWord": "sincerity"
+  },
+  {
+    "wordId": "integrity",
+    "lemma": "integrity",
+    "roiRank": 645,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·TEG·ri·tee",
+    "primeGloss": "honest character",
+    "contrastWord": "dishonesty"
+  },
+  {
+    "wordId": "bumptious",
+    "lemma": "bumptious",
+    "roiRank": 646,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BUMP·shus",
+    "primeGloss": "loudly proud",
+    "contrastWord": "humble"
+  },
+  {
+    "wordId": "baleful",
+    "lemma": "baleful",
+    "roiRank": 647,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BAYL·ful",
+    "primeGloss": "darkly evil",
+    "contrastWord": "friendly"
+  },
+  {
+    "wordId": "rigid",
+    "lemma": "rigid",
+    "roiRank": 648,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "RIJ·id",
+    "primeGloss": "strict, unbending",
+    "contrastWord": "flexible"
+  },
+  {
+    "wordId": "spare",
+    "lemma": "spare",
+    "roiRank": 649,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "SPAIR",
+    "primeGloss": "plain, bare",
+    "contrastWord": "extra"
+  },
+  {
+    "wordId": "diatribe",
+    "lemma": "diatribe",
+    "roiRank": 650,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "DY·uh·tryb",
+    "primeGloss": "angry attack",
+    "contrastWord": "approbation"
+  },
+  {
+    "wordId": "esteem",
+    "lemma": "esteem",
+    "roiRank": 651,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "uh·STEEM",
+    "primeGloss": "high respect",
+    "contrastWord": "scorn"
+  },
+  {
+    "wordId": "defame",
+    "lemma": "defame",
+    "roiRank": 652,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dih·FAYM",
+    "primeGloss": "ruin name",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "foresight",
+    "lemma": "foresight",
+    "roiRank": 653,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "FOR·syt",
+    "primeGloss": "planning ahead",
+    "contrastWord": "rashness"
+  },
+  {
+    "wordId": "spirited",
+    "lemma": "spirited",
+    "roiRank": 654,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SPEER·i·tid",
+    "primeGloss": "lively, bold",
+    "contrastWord": "timid"
+  },
+  {
+    "wordId": "jaded",
+    "lemma": "jaded",
+    "roiRank": 655,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "JAY·did",
+    "primeGloss": "worn out",
+    "contrastWord": "eager"
+  },
+  {
+    "wordId": "amiable",
+    "lemma": "amiable",
+    "roiRank": 656,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "AY·mee·uh·bul",
+    "primeGloss": "warmly friendly",
+    "contrastWord": "hostile"
+  },
+  {
+    "wordId": "greed",
+    "lemma": "greed",
+    "roiRank": 657,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "GREED",
+    "primeGloss": "selfish hunger",
+    "contrastWord": "generosity"
+  },
+  {
+    "wordId": "tentative",
+    "lemma": "tentative",
+    "roiRank": 658,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "TEN·tuh·tiv",
+    "primeGloss": "unsure, cautious",
+    "contrastWord": "confident"
+  },
+  {
+    "wordId": "fanatical",
+    "lemma": "fanatical",
+    "roiRank": 659,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "fuh·NAT·i·kul",
+    "primeGloss": "wildly devoted",
+    "contrastWord": "moderate"
+  },
+  {
+    "wordId": "entrenched",
+    "lemma": "entrenched",
+    "roiRank": 660,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "en·TRENCHT",
+    "primeGloss": "deeply fixed",
+    "contrastWord": "fleeting"
+  },
+  {
+    "wordId": "scanty",
+    "lemma": "scanty",
+    "roiRank": 661,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SKAN·tee",
+    "primeGloss": "very little",
+    "contrastWord": "meager"
+  },
+  {
+    "wordId": "ambiguous",
+    "lemma": "ambiguous",
+    "roiRank": 662,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "am·BIG·yoo·us",
+    "primeGloss": "unclear",
+    "contrastWord": "nebulous"
+  },
+  {
+    "wordId": "unsparing",
+    "lemma": "unsparing",
+    "roiRank": 663,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "un·SPAIR·ing",
+    "primeGloss": "no mercy",
+    "contrastWord": "pitiless"
+  },
+  {
+    "wordId": "cardinal",
+    "lemma": "cardinal",
+    "roiRank": 664,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "KAR·duh·nul",
+    "primeGloss": "most important",
+    "contrastWord": "paramount"
+  },
+  {
+    "wordId": "repel",
+    "lemma": "repel",
+    "roiRank": 665,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·PEL",
+    "primeGloss": "push away",
+    "contrastWord": "attract"
+  },
+  {
+    "wordId": "undergird",
+    "lemma": "undergird",
+    "roiRank": 666,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "un·der·GERD",
+    "primeGloss": "support",
+    "contrastWord": "repel"
+  },
+  {
+    "wordId": "redress",
+    "lemma": "redress",
+    "roiRank": 667,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·DRES",
+    "primeGloss": "set right",
+    "contrastWord": "infuriate"
+  },
+  {
+    "wordId": "escalate",
+    "lemma": "escalate",
+    "roiRank": 668,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "ES·kuh·layt",
+    "primeGloss": "grow worse",
+    "contrastWord": "relieve"
+  },
+  {
+    "wordId": "suppress",
+    "lemma": "suppress",
+    "roiRank": 669,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "suh·PRES",
+    "primeGloss": "hold back",
+    "contrastWord": "escalate"
+  },
+  {
+    "wordId": "repercussion",
+    "lemma": "repercussion",
+    "roiRank": 670,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "ree·per·KUSH·un",
+    "primeGloss": "bad result",
+    "contrastWord": "foresight"
+  },
+  {
     "wordId": "turbulent",
     "lemma": "turbulent",
     "roiRank": 671,
@@ -5118,6 +6708,266 @@
     "stressGuide": "TUR·byoo·lunt",
     "primeGloss": "wild, noisy",
     "contrastWord": "orderly"
+  },
+  {
+    "wordId": "stanch",
+    "lemma": "stanch",
+    "roiRank": 672,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "STANCH",
+    "primeGloss": "stop flow",
+    "contrastWord": "loyal"
+  },
+  {
+    "wordId": "vest",
+    "lemma": "vest",
+    "roiRank": 673,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "VEST",
+    "primeGloss": "place power",
+    "contrastWord": "jacket"
+  },
+  {
+    "wordId": "marked",
+    "lemma": "marked",
+    "roiRank": 674,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "MARKT",
+    "primeGloss": "very clear",
+    "contrastWord": "drawn"
+  },
+  {
+    "wordId": "obedient",
+    "lemma": "obedient",
+    "roiRank": 675,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "oh·BEE·dee·unt",
+    "primeGloss": "follows rules",
+    "contrastWord": "defiant"
+  },
+  {
+    "wordId": "stratagem",
+    "lemma": "stratagem",
+    "roiRank": 676,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "STRAT·uh·jem",
+    "primeGloss": "clever trick",
+    "contrastWord": "honesty"
+  },
+  {
+    "wordId": "wholesome",
+    "lemma": "wholesome",
+    "roiRank": 677,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HOLE·sum",
+    "primeGloss": "good, healthy",
+    "contrastWord": "harmful"
+  },
+  {
+    "wordId": "overbearing",
+    "lemma": "overbearing",
+    "roiRank": 678,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "oh·ver·BAIR·ing",
+    "primeGloss": "bossy, pushy",
+    "contrastWord": "meek"
+  },
+  {
+    "wordId": "pernicious",
+    "lemma": "pernicious",
+    "roiRank": 679,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "pur·NISH·us",
+    "primeGloss": "deadly, harmful",
+    "contrastWord": "harmless"
+  },
+  {
+    "wordId": "uncompromising",
+    "lemma": "uncompromising",
+    "roiRank": 680,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·KOM·pruh·my·zing",
+    "primeGloss": "firm, strict",
+    "contrastWord": "flexible"
+  },
+  {
+    "wordId": "rant",
+    "lemma": "rant",
+    "roiRank": 681,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "RANT",
+    "primeGloss": "wild outburst",
+    "contrastWord": "brevity"
+  },
+  {
+    "wordId": "adulate",
+    "lemma": "adulate",
+    "roiRank": 682,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "AJ·uh·layt",
+    "primeGloss": "over-praise",
+    "contrastWord": "respect"
+  },
+  {
+    "wordId": "impugn",
+    "lemma": "impugn",
+    "roiRank": 683,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·PYOON",
+    "primeGloss": "attack truth",
+    "contrastWord": "defend"
+  },
+  {
+    "wordId": "sagacious",
+    "lemma": "sagacious",
+    "roiRank": 684,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "suh·GAY·shus",
+    "primeGloss": "sharp, wise",
+    "contrastWord": "foolish"
+  },
+  {
+    "wordId": "mettle",
+    "lemma": "mettle",
+    "roiRank": 685,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MET·ul",
+    "primeGloss": "inner strength",
+    "contrastWord": "fear"
+  },
+  {
+    "wordId": "cynical",
+    "lemma": "cynical",
+    "roiRank": 686,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SIN·uh·kul",
+    "primeGloss": "expecting worst",
+    "contrastWord": "trusting"
+  },
+  {
+    "wordId": "genial",
+    "lemma": "genial",
+    "roiRank": 687,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "JEE·nee·ul",
+    "primeGloss": "warm, kind",
+    "contrastWord": "cold"
+  },
+  {
+    "wordId": "extravagant",
+    "lemma": "extravagant",
+    "roiRank": 688,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ek·STRAV·a·gant",
+    "primeGloss": "overly costly",
+    "contrastWord": "modest"
+  },
+  {
+    "wordId": "meek",
+    "lemma": "meek",
+    "roiRank": 689,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MEEK",
+    "primeGloss": "quiet, soft",
+    "contrastWord": "bossy"
+  },
+  {
+    "wordId": "zealotry",
+    "lemma": "zealotry",
+    "roiRank": 690,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ZEL·uh·tree",
+    "primeGloss": "extreme passion",
+    "contrastWord": "apathy"
+  },
+  {
+    "wordId": "ingrained",
+    "lemma": "ingrained",
+    "roiRank": 691,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·GRAYND",
+    "primeGloss": "deep-rooted",
+    "contrastWord": "brief"
+  },
+  {
+    "wordId": "scarce",
+    "lemma": "scarce",
+    "roiRank": 692,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SKAYRS",
+    "primeGloss": "very rare",
+    "contrastWord": "common"
+  },
+  {
+    "wordId": "abstruse",
+    "lemma": "abstruse",
+    "roiRank": 693,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ab·STROOS",
+    "primeGloss": "very complex",
+    "contrastWord": "simple"
+  },
+  {
+    "wordId": "brutal",
+    "lemma": "brutal",
+    "roiRank": 694,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "BROO·tul",
+    "primeGloss": "cruel, rough",
+    "contrastWord": "gentle"
+  },
+  {
+    "wordId": "crucial",
+    "lemma": "crucial",
+    "roiRank": 695,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "KROO·shul",
+    "primeGloss": "make-or-break",
+    "contrastWord": "trivial"
+  },
+  {
+    "wordId": "counter",
+    "lemma": "counter",
+    "roiRank": 696,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "KOWN·ter",
+    "primeGloss": "push back",
+    "contrastWord": "assist"
+  },
+  {
+    "wordId": "advocate",
+    "lemma": "advocate",
+    "roiRank": 697,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "AD·vuh·kayt",
+    "primeGloss": "pushed for",
+    "contrastWord": "oppose"
   },
   {
     "wordId": "rectify",
@@ -5130,6 +6980,36 @@
     "contrastWord": "exacerbate"
   },
   {
+    "wordId": "intensify",
+    "lemma": "intensify",
+    "roiRank": 699,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "in·TEN·suh·fy",
+    "primeGloss": "grow stronger",
+    "contrastWord": "calm"
+  },
+  {
+    "wordId": "quash",
+    "lemma": "quash",
+    "roiRank": 700,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "KWOSH",
+    "primeGloss": "crush fast",
+    "contrastWord": "encouraged"
+  },
+  {
+    "wordId": "ramification",
+    "lemma": "ramification",
+    "roiRank": 701,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "ram·uh·fi·KAY·shun",
+    "primeGloss": "after-effect",
+    "contrastWord": "warning"
+  },
+  {
     "wordId": "tumultuous",
     "lemma": "tumultuous",
     "roiRank": 702,
@@ -5138,6 +7018,56 @@
     "stressGuide": "too·MUL·choo·us",
     "primeGloss": "wildly loud",
     "contrastWord": "tepid"
+  },
+  {
+    "wordId": "damper",
+    "lemma": "damper",
+    "roiRank": 703,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "DAM·per",
+    "primeGloss": "mood killer",
+    "contrastWord": "wetness"
+  },
+  {
+    "wordId": "endow",
+    "lemma": "endow",
+    "roiRank": 704,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "en·DOWD",
+    "primeGloss": "gifted with",
+    "contrastWord": "deprive"
+  },
+  {
+    "wordId": "pronounced",
+    "lemma": "pronounced",
+    "roiRank": 705,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "pruh·NOWNST",
+    "primeGloss": "very clear",
+    "contrastWord": "spoken aloud"
+  },
+  {
+    "wordId": "ruse",
+    "lemma": "ruse",
+    "roiRank": 706,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ROOZ",
+    "primeGloss": "clever trick",
+    "contrastWord": "artifice"
+  },
+  {
+    "wordId": "unsophisticated",
+    "lemma": "unsophisticated",
+    "roiRank": 707,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·suh·FIS·ti·kay·ted",
+    "primeGloss": "very simple",
+    "contrastWord": "worldly"
   },
   {
     "wordId": "venomous",
@@ -5150,6 +7080,46 @@
     "contrastWord": "benevolent"
   },
   {
+    "wordId": "cryptically",
+    "lemma": "cryptically",
+    "roiRank": 709,
+    "clusterId": "speech-reticence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KRIP·ti·klee",
+    "primeGloss": "in riddles",
+    "contrastWord": "openly"
+  },
+  {
+    "wordId": "prattle",
+    "lemma": "prattle",
+    "roiRank": 710,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PRAT·ul",
+    "primeGloss": "silly talk",
+    "contrastWord": "brevity"
+  },
+  {
+    "wordId": "idolize",
+    "lemma": "idolize",
+    "roiRank": 711,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "EYE·duh·lyz",
+    "primeGloss": "worship blindly",
+    "contrastWord": "despise"
+  },
+  {
+    "wordId": "indict",
+    "lemma": "indict",
+    "roiRank": 712,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·DYT",
+    "primeGloss": "formally blame",
+    "contrastWord": "praise"
+  },
+  {
     "wordId": "astute",
     "lemma": "astute",
     "roiRank": 713,
@@ -5160,6 +7130,56 @@
     "contrastWord": "foolish"
   },
   {
+    "wordId": "pluck",
+    "lemma": "pluck",
+    "roiRank": 714,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PLUK",
+    "primeGloss": "gutsy courage",
+    "contrastWord": "timidity"
+  },
+  {
+    "wordId": "dispassionate",
+    "lemma": "dispassionate",
+    "roiRank": 715,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dis·PASH·uh·nit",
+    "primeGloss": "calm, fair",
+    "contrastWord": "apathetic"
+  },
+  {
+    "wordId": "amicable",
+    "lemma": "amicable",
+    "roiRank": 716,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "AM·ih·kuh·bul",
+    "primeGloss": "friendly",
+    "contrastWord": "cordial"
+  },
+  {
+    "wordId": "prodigal",
+    "lemma": "prodigal",
+    "roiRank": 717,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PROD·ih·gul",
+    "primeGloss": "wildly generous",
+    "contrastWord": "stingy"
+  },
+  {
+    "wordId": "submissive",
+    "lemma": "submissive",
+    "roiRank": 718,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "sub·MIS·iv",
+    "primeGloss": "quietly obeying",
+    "contrastWord": "defiant"
+  },
+  {
     "wordId": "indelible",
     "lemma": "indelible",
     "roiRank": 719,
@@ -5168,6 +7188,186 @@
     "stressGuide": "in·DEL·uh·bul",
     "primeGloss": "cannot remove",
     "contrastWord": "fugitive"
+  },
+  {
+    "wordId": "paucity",
+    "lemma": "paucity",
+    "roiRank": 720,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PAW·sih·tee",
+    "primeGloss": "shortage",
+    "contrastWord": "abundance"
+  },
+  {
+    "wordId": "recondite",
+    "lemma": "recondite",
+    "roiRank": 721,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "REK·un·dyt",
+    "primeGloss": "little known",
+    "contrastWord": "obvious"
+  },
+  {
+    "wordId": "gentle",
+    "lemma": "gentle",
+    "roiRank": 722,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "JEN·tul",
+    "primeGloss": "soft, mild",
+    "contrastWord": "harsh"
+  },
+  {
+    "wordId": "vital",
+    "lemma": "vital",
+    "roiRank": 723,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "VY·tul",
+    "primeGloss": "must-have",
+    "contrastWord": "minor"
+  },
+  {
+    "wordId": "antithesis",
+    "lemma": "antithesis",
+    "roiRank": 724,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "an·TITH·uh·sis",
+    "primeGloss": "exact opposite",
+    "contrastWord": "mirror"
+  },
+  {
+    "wordId": "espouse",
+    "lemma": "espouse",
+    "roiRank": 725,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "ih·SPOWZ",
+    "primeGloss": "back up",
+    "contrastWord": "oppose"
+  },
+  {
+    "wordId": "salve",
+    "lemma": "salve",
+    "roiRank": 726,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "SAV",
+    "primeGloss": "calm down",
+    "contrastWord": "worsen"
+  },
+  {
+    "wordId": "compound",
+    "lemma": "compound",
+    "roiRank": 727,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "kum·POWND",
+    "primeGloss": "make worse",
+    "contrastWord": "cut"
+  },
+  {
+    "wordId": "elude",
+    "lemma": "elude",
+    "roiRank": 728,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ih·LOOD",
+    "primeGloss": "slip past",
+    "contrastWord": "answered"
+  },
+  {
+    "wordId": "aftermath",
+    "lemma": "aftermath",
+    "roiRank": 729,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "AF·tur·math",
+    "primeGloss": "late results",
+    "contrastWord": "plans"
+  },
+  {
+    "wordId": "tempestuous",
+    "lemma": "tempestuous",
+    "roiRank": 730,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "tem·PES·choo·us",
+    "primeGloss": "stormy",
+    "contrastWord": "calm"
+  },
+  {
+    "wordId": "modulate",
+    "lemma": "modulate",
+    "roiRank": 731,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "MOJ·uh·layt",
+    "primeGloss": "tone down",
+    "contrastWord": "stifle"
+  },
+  {
+    "wordId": "entrust",
+    "lemma": "entrust",
+    "roiRank": 732,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "en·TRUST",
+    "primeGloss": "give care",
+    "contrastWord": "strip"
+  },
+  {
+    "wordId": "decided",
+    "lemma": "decided",
+    "roiRank": 733,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "di·SY·did",
+    "primeGloss": "clear, firm",
+    "contrastWord": "chosen"
+  },
+  {
+    "wordId": "wheedle",
+    "lemma": "wheedle",
+    "roiRank": 734,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "WEE·dul",
+    "primeGloss": "sweet-talk into",
+    "contrastWord": "command"
+  },
+  {
+    "wordId": "feigned",
+    "lemma": "feigned",
+    "roiRank": 735,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "FAYND",
+    "primeGloss": "faked",
+    "contrastWord": "honest"
+  },
+  {
+    "wordId": "blunt",
+    "lemma": "blunt",
+    "roiRank": 736,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BLUNT",
+    "primeGloss": "very direct",
+    "contrastWord": "meek"
+  },
+  {
+    "wordId": "lofty",
+    "lemma": "lofty",
+    "roiRank": 737,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "LOF·tee",
+    "primeGloss": "high, noble",
+    "contrastWord": "meek"
   },
   {
     "wordId": "caustic",
@@ -5190,6 +7390,146 @@
     "contrastWord": "mercurial"
   },
   {
+    "wordId": "understated",
+    "lemma": "understated",
+    "roiRank": 740,
+    "clusterId": "speech-reticence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·der·STAY·tid",
+    "primeGloss": "quietly calm",
+    "contrastWord": "clinical"
+  },
+  {
+    "wordId": "babble",
+    "lemma": "babble",
+    "roiRank": 741,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BAB·ul",
+    "primeGloss": "empty talk",
+    "contrastWord": "rant"
+  },
+  {
+    "wordId": "deify",
+    "lemma": "deify",
+    "roiRank": 742,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "DEE·uh·fy",
+    "primeGloss": "worship",
+    "contrastWord": "esteem"
+  },
+  {
+    "wordId": "arraign",
+    "lemma": "arraign",
+    "roiRank": 743,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "uh·RAYN",
+    "primeGloss": "charge formally",
+    "contrastWord": "acquit"
+  },
+  {
+    "wordId": "shrewd",
+    "lemma": "shrewd",
+    "roiRank": 744,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SHROOD",
+    "primeGloss": "street-smart",
+    "contrastWord": "astute"
+  },
+  {
+    "wordId": "resolve",
+    "lemma": "resolve",
+    "roiRank": 745,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·ZOLV",
+    "primeGloss": "firm will",
+    "contrastWord": "mettle"
+  },
+  {
+    "wordId": "clinical",
+    "lemma": "clinical",
+    "roiRank": 746,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KLI·ni·kul",
+    "primeGloss": "cold, calm",
+    "contrastWord": "dispassionate"
+  },
+  {
+    "wordId": "hospitable",
+    "lemma": "hospitable",
+    "roiRank": 747,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "hos·PI·tuh·bul",
+    "primeGloss": "warmly welcoming",
+    "contrastWord": "amiable"
+  },
+  {
+    "wordId": "profligate",
+    "lemma": "profligate",
+    "roiRank": 748,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PROF·li·git",
+    "primeGloss": "wildly wasteful",
+    "contrastWord": "careful"
+  },
+  {
+    "wordId": "cowardly",
+    "lemma": "cowardly",
+    "roiRank": 749,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KOW·urd·lee",
+    "primeGloss": "easily scared",
+    "contrastWord": "bold"
+  },
+  {
+    "wordId": "immutable",
+    "lemma": "immutable",
+    "roiRank": 750,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "im·YOO·tuh·bul",
+    "primeGloss": "never changing",
+    "contrastWord": "changeable"
+  },
+  {
+    "wordId": "shortage",
+    "lemma": "shortage",
+    "roiRank": 751,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SHOR·tij",
+    "primeGloss": "not enough",
+    "contrastWord": "surplus"
+  },
+  {
+    "wordId": "esoteric",
+    "lemma": "esoteric",
+    "roiRank": 752,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "es·uh·TER·ik",
+    "primeGloss": "very secret",
+    "contrastWord": "common"
+  },
+  {
+    "wordId": "substantive",
+    "lemma": "substantive",
+    "roiRank": 753,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SUB·stan·tiv",
+    "primeGloss": "real, solid",
+    "contrastWord": "trivial"
+  },
+  {
     "wordId": "paradox",
     "lemma": "paradox",
     "roiRank": 754,
@@ -5198,6 +7538,206 @@
     "stressGuide": "PAIR·uh·doks",
     "primeGloss": "smart opposite",
     "contrastWord": "lie"
+  },
+  {
+    "wordId": "back",
+    "lemma": "back",
+    "roiRank": 755,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "BAK",
+    "primeGloss": "stand behind",
+    "contrastWord": "oppose"
+  },
+  {
+    "wordId": "balm",
+    "lemma": "balm",
+    "roiRank": 756,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "BAHM",
+    "primeGloss": "gentle relief",
+    "contrastWord": "irritant"
+  },
+  {
+    "wordId": "heighten",
+    "lemma": "heighten",
+    "roiRank": 757,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "HY·ten",
+    "primeGloss": "make stronger",
+    "contrastWord": "weakened"
+  },
+  {
+    "wordId": "evade",
+    "lemma": "evade",
+    "roiRank": 758,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "i·VAYD",
+    "primeGloss": "slip away",
+    "contrastWord": "confront"
+  },
+  {
+    "wordId": "corollary",
+    "lemma": "corollary",
+    "roiRank": 759,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "KOR·uh·lair·ee",
+    "primeGloss": "natural result",
+    "contrastWord": "accident"
+  },
+  {
+    "wordId": "chaotic",
+    "lemma": "chaotic",
+    "roiRank": 760,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "kay·OT·ik",
+    "primeGloss": "wildly messy",
+    "contrastWord": "orderly"
+  },
+  {
+    "wordId": "regulate",
+    "lemma": "regulate",
+    "roiRank": 761,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "REG·yoo·layt",
+    "primeGloss": "control, guide",
+    "contrastWord": "neglect"
+  },
+  {
+    "wordId": "bequeath",
+    "lemma": "bequeath",
+    "roiRank": 762,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "bih·KWEETH",
+    "primeGloss": "leave behind",
+    "contrastWord": "entrust"
+  },
+  {
+    "wordId": "studied",
+    "lemma": "studied",
+    "roiRank": 763,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "STUD·eed",
+    "primeGloss": "carefully planned",
+    "contrastWord": "TOEFL trap: read books"
+  },
+  {
+    "wordId": "fawn",
+    "lemma": "fawn",
+    "roiRank": 764,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "FAWN",
+    "primeGloss": "suck up",
+    "contrastWord": "wheedle"
+  },
+  {
+    "wordId": "disingenuous",
+    "lemma": "disingenuous",
+    "roiRank": 765,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dis·in·JEN·yoo·us",
+    "primeGloss": "fake-nice",
+    "contrastWord": "feigned"
+  },
+  {
+    "wordId": "direct",
+    "lemma": "direct",
+    "roiRank": 766,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dih·REKT",
+    "primeGloss": "straightforward",
+    "contrastWord": "blunt"
+  },
+  {
+    "wordId": "conceited",
+    "lemma": "conceited",
+    "roiRank": 767,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kun·SEE·tid",
+    "primeGloss": "too proud",
+    "contrastWord": "humble"
+  },
+  {
+    "wordId": "mordant",
+    "lemma": "mordant",
+    "roiRank": 768,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MOR·dunt",
+    "primeGloss": "biting sharp",
+    "contrastWord": "playful"
+  },
+  {
+    "wordId": "pertinacious",
+    "lemma": "pertinacious",
+    "roiRank": 769,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "per·ti·NAY·shus",
+    "primeGloss": "stubborn",
+    "contrastWord": "yielding"
+  },
+  {
+    "wordId": "restrained",
+    "lemma": "restrained",
+    "roiRank": 770,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "ri·STRAYND",
+    "primeGloss": "held back",
+    "contrastWord": "unbridled"
+  },
+  {
+    "wordId": "chatter",
+    "lemma": "chatter",
+    "roiRank": 771,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "CHAT·er",
+    "primeGloss": "click fast",
+    "contrastWord": "gossip"
+  },
+  {
+    "wordId": "hail",
+    "lemma": "hail",
+    "roiRank": 772,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HAYL",
+    "primeGloss": "warmly greet",
+    "contrastWord": "shun"
+  },
+  {
+    "wordId": "chastise",
+    "lemma": "chastise",
+    "roiRank": 773,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "chas·TYZ",
+    "primeGloss": "punish sharply",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "perspicacious",
+    "lemma": "perspicacious",
+    "roiRank": 774,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "per·spi·KAY·shus",
+    "primeGloss": "sharp-minded",
+    "contrastWord": "oblivious"
   },
   {
     "wordId": "zeal",
@@ -5210,6 +7750,146 @@
     "contrastWord": "apathy"
   },
   {
+    "wordId": "impersonal",
+    "lemma": "impersonal",
+    "roiRank": 776,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·PER·suh·nul",
+    "primeGloss": "cold, distant",
+    "contrastWord": "emotional"
+  },
+  {
+    "wordId": "spendthrift",
+    "lemma": "spendthrift",
+    "roiRank": 777,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SPEND·thrift",
+    "primeGloss": "wastes money",
+    "contrastWord": "frugal"
+  },
+  {
+    "wordId": "fainthearted",
+    "lemma": "fainthearted",
+    "roiRank": 778,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "faynt·HAR·tid",
+    "primeGloss": "very scared",
+    "contrastWord": "uncompromising"
+  },
+  {
+    "wordId": "mild",
+    "lemma": "mild",
+    "roiRank": 779,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "MYLD",
+    "primeGloss": "soft, gentle",
+    "contrastWord": "brutal"
+  },
+  {
+    "wordId": "permanent",
+    "lemma": "permanent",
+    "roiRank": 780,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PUR·muh·nunt",
+    "primeGloss": "lasting forever",
+    "contrastWord": "fleeting"
+  },
+  {
+    "wordId": "deficit",
+    "lemma": "deficit",
+    "roiRank": 781,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "DEF·uh·sit",
+    "primeGloss": "not enough",
+    "contrastWord": "abundance"
+  },
+  {
+    "wordId": "arcane",
+    "lemma": "arcane",
+    "roiRank": 782,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ar·KAYN",
+    "primeGloss": "hidden, rare",
+    "contrastWord": "ambiguous"
+  },
+  {
+    "wordId": "weighty",
+    "lemma": "weighty",
+    "roiRank": 783,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "WAY·tee",
+    "primeGloss": "very serious",
+    "contrastWord": "trivial"
+  },
+  {
+    "wordId": "irony",
+    "lemma": "irony",
+    "roiRank": 784,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "EYE·ruh·nee",
+    "primeGloss": "bitter twist",
+    "contrastWord": "corollary"
+  },
+  {
+    "wordId": "second",
+    "lemma": "second",
+    "roiRank": 785,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "SEK·und",
+    "primeGloss": "back up",
+    "contrastWord": "quash"
+  },
+  {
+    "wordId": "solace",
+    "lemma": "solace",
+    "roiRank": 786,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "SOL·is",
+    "primeGloss": "calm comfort",
+    "contrastWord": "aftermath"
+  },
+  {
+    "wordId": "amplify",
+    "lemma": "amplify",
+    "roiRank": 787,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "AM·pluh·fy",
+    "primeGloss": "make bigger",
+    "contrastWord": "compound"
+  },
+  {
+    "wordId": "shun",
+    "lemma": "shun",
+    "roiRank": 788,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "SHUN",
+    "primeGloss": "stay away",
+    "contrastWord": "evade"
+  },
+  {
+    "wordId": "sequel",
+    "lemma": "sequel",
+    "roiRank": 789,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "SEE·kwul",
+    "primeGloss": "next chapter",
+    "contrastWord": "aftermath"
+  },
+  {
     "wordId": "precarious",
     "lemma": "precarious",
     "roiRank": 790,
@@ -5218,6 +7898,86 @@
     "stressGuide": "pre·KAIR·ee·us",
     "primeGloss": "shaky, unsafe",
     "contrastWord": "secure"
+  },
+  {
+    "wordId": "hedge",
+    "lemma": "hedge",
+    "roiRank": 791,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "HEJ",
+    "primeGloss": "avoid answering",
+    "contrastWord": "bush"
+  },
+  {
+    "wordId": "tender",
+    "lemma": "tender",
+    "roiRank": 792,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "TEN·der",
+    "primeGloss": "formally offer",
+    "contrastWord": "TOEFL trap"
+  },
+  {
+    "wordId": "craven",
+    "lemma": "craven",
+    "roiRank": 793,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KRAY·vun",
+    "primeGloss": "total coward",
+    "contrastWord": "pluck"
+  },
+  {
+    "wordId": "deceptive",
+    "lemma": "deceptive",
+    "roiRank": 794,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "di·SEP·tiv",
+    "primeGloss": "tricking others",
+    "contrastWord": "direct"
+  },
+  {
+    "wordId": "outspoken",
+    "lemma": "outspoken",
+    "roiRank": 795,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "owt·SPOH·kun",
+    "primeGloss": "very direct",
+    "contrastWord": "tacit"
+  },
+  {
+    "wordId": "vain",
+    "lemma": "vain",
+    "roiRank": 796,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "VAYN",
+    "primeGloss": "too proud",
+    "contrastWord": "meek"
+  },
+  {
+    "wordId": "scathing",
+    "lemma": "scathing",
+    "roiRank": 797,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SKAY·thing",
+    "primeGloss": "very harsh",
+    "contrastWord": "kind"
+  },
+  {
+    "wordId": "stiff",
+    "lemma": "stiff",
+    "roiRank": 798,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "STIF",
+    "primeGloss": "coldly formal",
+    "contrastWord": "genial"
   },
   {
     "wordId": "tacit",
@@ -5230,6 +7990,46 @@
     "contrastWord": "lucid"
   },
   {
+    "wordId": "diffuse",
+    "lemma": "diffuse",
+    "roiRank": 800,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dih·FYOOS",
+    "primeGloss": "spread out",
+    "contrastWord": "direct"
+  },
+  {
+    "wordId": "champion",
+    "lemma": "champion",
+    "roiRank": 801,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "CHAM·pee·un",
+    "primeGloss": "back up",
+    "contrastWord": "indict"
+  },
+  {
+    "wordId": "admonish",
+    "lemma": "admonish",
+    "roiRank": 802,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ad·MON·ish",
+    "primeGloss": "firmly warn",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "discerning",
+    "lemma": "discerning",
+    "roiRank": 803,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "di·SUR·ning",
+    "primeGloss": "sharp-eyed",
+    "contrastWord": "lackadaisical"
+  },
+  {
     "wordId": "ardor",
     "lemma": "ardor",
     "roiRank": 804,
@@ -5238,6 +8038,76 @@
     "stressGuide": "AR·der",
     "primeGloss": "strong fire",
     "contrastWord": "eagerness"
+  },
+  {
+    "wordId": "desultory",
+    "lemma": "desultory",
+    "roiRank": 805,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "DES·ul·tor·ee",
+    "primeGloss": "aimless",
+    "contrastWord": "methodical"
+  },
+  {
+    "wordId": "bountiful",
+    "lemma": "bountiful",
+    "roiRank": 806,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BOWN·tuh·ful",
+    "primeGloss": "rich supply",
+    "contrastWord": "impoverished"
+  },
+  {
+    "wordId": "squander",
+    "lemma": "squander",
+    "roiRank": 807,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SKWON·der",
+    "primeGloss": "waste",
+    "contrastWord": "hoard"
+  },
+  {
+    "wordId": "skittish",
+    "lemma": "skittish",
+    "roiRank": 808,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SKIT·ish",
+    "primeGloss": "jumpy",
+    "contrastWord": "belligerent"
+  },
+  {
+    "wordId": "lukewarm",
+    "lemma": "lukewarm",
+    "roiRank": 809,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "LOOK·worm",
+    "primeGloss": "weak interest",
+    "contrastWord": "mild"
+  },
+  {
+    "wordId": "sporadic",
+    "lemma": "sporadic",
+    "roiRank": 810,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "spuh·RAD·ik",
+    "primeGloss": "not regular",
+    "contrastWord": "incessant"
+  },
+  {
+    "wordId": "impoverished",
+    "lemma": "impoverished",
+    "roiRank": 811,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "im·POV·er·isht",
+    "primeGloss": "very poor",
+    "contrastWord": "affluent"
   },
   {
     "wordId": "enigmatic",
@@ -5260,6 +8130,26 @@
     "contrastWord": "TOEFL trap"
   },
   {
+    "wordId": "incongruous",
+    "lemma": "incongruous",
+    "roiRank": 814,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "in·KONG·groo·us",
+    "primeGloss": "not fitting",
+    "contrastWord": "fitting"
+  },
+  {
+    "wordId": "abet",
+    "lemma": "abet",
+    "roiRank": 815,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "uh·BET",
+    "primeGloss": "help crime",
+    "contrastWord": "thwart"
+  },
+  {
     "wordId": "console",
     "lemma": "console",
     "roiRank": 816,
@@ -5268,6 +8158,176 @@
     "stressGuide": "kun·SOHL",
     "primeGloss": "comfort",
     "contrastWord": "castigate"
+  },
+  {
+    "wordId": "magnify",
+    "lemma": "magnify",
+    "roiRank": 817,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "MAG·ni·fy",
+    "primeGloss": "make bigger",
+    "contrastWord": "minimize"
+  },
+  {
+    "wordId": "abstain",
+    "lemma": "abstain",
+    "roiRank": 818,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ab·STAYN",
+    "primeGloss": "hold back",
+    "contrastWord": "indulge"
+  },
+  {
+    "wordId": "foreshadow",
+    "lemma": "foreshadow",
+    "roiRank": 819,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "for·SHAD·oh",
+    "primeGloss": "point ahead",
+    "contrastWord": "aftermath"
+  },
+  {
+    "wordId": "bound",
+    "lemma": "bound",
+    "roiRank": 820,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "BOWND",
+    "primeGloss": "sure to",
+    "contrastWord": "shackled"
+  },
+  {
+    "wordId": "render",
+    "lemma": "render",
+    "roiRank": 821,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "REN·der",
+    "primeGloss": "made",
+    "contrastWord": "depict"
+  },
+  {
+    "wordId": "affectedly",
+    "lemma": "affectedly",
+    "roiRank": 822,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "uh·FEK·tid·lee",
+    "primeGloss": "fake-fancy",
+    "contrastWord": "genuinely"
+  },
+  {
+    "wordId": "grovel",
+    "lemma": "grovel",
+    "roiRank": 823,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "GROV·ul",
+    "primeGloss": "beg low",
+    "contrastWord": "defy"
+  },
+  {
+    "wordId": "hoodwink",
+    "lemma": "hoodwink",
+    "roiRank": 824,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HOOD·wink",
+    "primeGloss": "trick",
+    "contrastWord": "enlighten"
+  },
+  {
+    "wordId": "artlessness",
+    "lemma": "artlessness",
+    "roiRank": 825,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ART·lis·nis",
+    "primeGloss": "pure honesty",
+    "contrastWord": "cunning"
+  },
+  {
+    "wordId": "smug",
+    "lemma": "smug",
+    "roiRank": 826,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SMUG",
+    "primeGloss": "self-pleased",
+    "contrastWord": "humble"
+  },
+  {
+    "wordId": "resentful",
+    "lemma": "resentful",
+    "roiRank": 827,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·ZENT·ful",
+    "primeGloss": "bitter inside",
+    "contrastWord": "amicable"
+  },
+  {
+    "wordId": "unwavering",
+    "lemma": "unwavering",
+    "roiRank": 828,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·WAY·ver·ing",
+    "primeGloss": "rock-steady",
+    "contrastWord": "skittish"
+  },
+  {
+    "wordId": "implicit",
+    "lemma": "implicit",
+    "roiRank": 829,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·PLIS·it",
+    "primeGloss": "unquestioning",
+    "contrastWord": "skittish"
+  },
+  {
+    "wordId": "digressive",
+    "lemma": "digressive",
+    "roiRank": 830,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "di·GRES·iv",
+    "primeGloss": "off-track",
+    "contrastWord": "direct"
+  },
+  {
+    "wordId": "celebrate",
+    "lemma": "celebrate",
+    "roiRank": 831,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SEL·uh·brayt",
+    "primeGloss": "honor",
+    "contrastWord": "reprove"
+  },
+  {
+    "wordId": "reprove",
+    "lemma": "reprove",
+    "roiRank": 832,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·PROOV",
+    "primeGloss": "blame firmly",
+    "contrastWord": "adulate"
+  },
+  {
+    "wordId": "canny",
+    "lemma": "canny",
+    "roiRank": 833,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KAN·ee",
+    "primeGloss": "smart, careful",
+    "contrastWord": "lackadaisical"
   },
   {
     "wordId": "impulsively",
@@ -5280,6 +8340,26 @@
     "contrastWord": "carefully"
   },
   {
+    "wordId": "lackadaisical",
+    "lemma": "lackadaisical",
+    "roiRank": 835,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "lak·uh·DAY·zi·kul",
+    "primeGloss": "lazy, careless",
+    "contrastWord": "canny"
+  },
+  {
+    "wordId": "generosity",
+    "lemma": "generosity",
+    "roiRank": 836,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "jen·uh·ROS·i·tee",
+    "primeGloss": "kind giving",
+    "contrastWord": "zeal"
+  },
+  {
     "wordId": "opulent",
     "lemma": "opulent",
     "roiRank": 837,
@@ -5288,6 +8368,16 @@
     "stressGuide": "OP·yuh·lunt",
     "primeGloss": "very rich",
     "contrastWord": "plain"
+  },
+  {
+    "wordId": "uneasy",
+    "lemma": "uneasy",
+    "roiRank": 838,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·EE·zee",
+    "primeGloss": "nervous inside",
+    "contrastWord": "smug"
   },
   {
     "wordId": "pallid",
@@ -5300,6 +8390,26 @@
     "contrastWord": "flushed"
   },
   {
+    "wordId": "intermittent",
+    "lemma": "intermittent",
+    "roiRank": 840,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·ter·MIT·tent",
+    "primeGloss": "not steady",
+    "contrastWord": "permanent"
+  },
+  {
+    "wordId": "indigent",
+    "lemma": "indigent",
+    "roiRank": 841,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "IN·di·jent",
+    "primeGloss": "very poor",
+    "contrastWord": "opulent"
+  },
+  {
     "wordId": "inscrutable",
     "lemma": "inscrutable",
     "roiRank": 842,
@@ -5310,6 +8420,316 @@
     "contrastWord": "perspicuous"
   },
   {
+    "wordId": "solemn",
+    "lemma": "solemn",
+    "roiRank": 843,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SOL·um",
+    "primeGloss": "deeply serious",
+    "contrastWord": "lukewarm"
+  },
+  {
+    "wordId": "discrepant",
+    "lemma": "discrepant",
+    "roiRank": 844,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "di·SKREP·unt",
+    "primeGloss": "not matching",
+    "contrastWord": "implicit"
+  },
+  {
+    "wordId": "foster",
+    "lemma": "foster",
+    "roiRank": 845,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "FOS·ter",
+    "primeGloss": "help grow",
+    "contrastWord": "stifle"
+  },
+  {
+    "wordId": "reconcile",
+    "lemma": "reconcile",
+    "roiRank": 846,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "REK·un·syle",
+    "primeGloss": "make peace",
+    "contrastWord": "alienate"
+  },
+  {
+    "wordId": "undermine",
+    "lemma": "undermine",
+    "roiRank": 847,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "un·dur·MYN",
+    "primeGloss": "quietly weaken",
+    "contrastWord": "back"
+  },
+  {
+    "wordId": "forgo",
+    "lemma": "forgo",
+    "roiRank": 848,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "for·GOH",
+    "primeGloss": "give up",
+    "contrastWord": "champion"
+  },
+  {
+    "wordId": "harbinger",
+    "lemma": "harbinger",
+    "roiRank": 849,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "HAR·bin·jer",
+    "primeGloss": "early sign",
+    "contrastWord": "sequel"
+  },
+  {
+    "wordId": "fragile",
+    "lemma": "fragile",
+    "roiRank": 850,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "FRAJ·ul",
+    "primeGloss": "easily broken",
+    "contrastWord": "resilient"
+  },
+  {
+    "wordId": "circumscribe",
+    "lemma": "circumscribe",
+    "roiRank": 851,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "SER·kum·skryb",
+    "primeGloss": "tightly limit",
+    "contrastWord": "expand"
+  },
+  {
+    "wordId": "yield",
+    "lemma": "yield",
+    "roiRank": 852,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "YEELD",
+    "primeGloss": "give up",
+    "contrastWord": "withhold"
+  },
+  {
+    "wordId": "contrived",
+    "lemma": "contrived",
+    "roiRank": 853,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "kun·TRYVD",
+    "primeGloss": "fake, forced",
+    "contrastWord": "spontaneous"
+  },
+  {
+    "wordId": "bootlick",
+    "lemma": "bootlick",
+    "roiRank": 854,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BOOT·lik",
+    "primeGloss": "fake-nice",
+    "contrastWord": "defy"
+  },
+  {
+    "wordId": "beguile",
+    "lemma": "beguile",
+    "roiRank": 855,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "bi·GYL",
+    "primeGloss": "charm, fool",
+    "contrastWord": "veracious"
+  },
+  {
+    "wordId": "veracious",
+    "lemma": "veracious",
+    "roiRank": 856,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "vuh·RAY·shus",
+    "primeGloss": "truthful",
+    "contrastWord": "deceptive"
+  },
+  {
+    "wordId": "scoff",
+    "lemma": "scoff",
+    "roiRank": 857,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SKOF",
+    "primeGloss": "laugh at",
+    "contrastWord": "hail"
+  },
+  {
+    "wordId": "bitter",
+    "lemma": "bitter",
+    "roiRank": 858,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BIT·er",
+    "primeGloss": "harsh",
+    "contrastWord": "cordial"
+  },
+  {
+    "wordId": "perverse",
+    "lemma": "perverse",
+    "roiRank": 859,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "per·VERS",
+    "primeGloss": "twisted, cruel",
+    "contrastWord": "beneficent"
+  },
+  {
+    "wordId": "unspoken",
+    "lemma": "unspoken",
+    "roiRank": 860,
+    "clusterId": "speech-reticence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·SPOH·ken",
+    "primeGloss": "not spoken",
+    "contrastWord": "outspoken"
+  },
+  {
+    "wordId": "discursive",
+    "lemma": "discursive",
+    "roiRank": 861,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dis·KER·siv",
+    "primeGloss": "off topic",
+    "contrastWord": "tacit"
+  },
+  {
+    "wordId": "kudos",
+    "lemma": "kudos",
+    "roiRank": 862,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KOO·dos",
+    "primeGloss": "praise, credit",
+    "contrastWord": "cavil"
+  },
+  {
+    "wordId": "cavil",
+    "lemma": "cavil",
+    "roiRank": 863,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KAV·ul",
+    "primeGloss": "small complaint",
+    "contrastWord": "endorse"
+  },
+  {
+    "wordId": "cagey",
+    "lemma": "cagey",
+    "roiRank": 864,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KAY·jee",
+    "primeGloss": "very guarded",
+    "contrastWord": "outspoken"
+  },
+  {
+    "wordId": "hasty",
+    "lemma": "hasty",
+    "roiRank": 865,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HAY·stee",
+    "primeGloss": "too rushed",
+    "contrastWord": "canny"
+  },
+  {
+    "wordId": "tepidly",
+    "lemma": "tepidly",
+    "roiRank": 866,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "TEP·id·lee",
+    "primeGloss": "without passion",
+    "contrastWord": "ardor"
+  },
+  {
+    "wordId": "beneficent",
+    "lemma": "beneficent",
+    "roiRank": 867,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "buh·NEF·uh·sunt",
+    "primeGloss": "kind, giving",
+    "contrastWord": "malicious"
+  },
+  {
+    "wordId": "affluent",
+    "lemma": "affluent",
+    "roiRank": 868,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "AF·loo·ent",
+    "primeGloss": "very wealthy",
+    "contrastWord": "indigent"
+  },
+  {
+    "wordId": "foreboding",
+    "lemma": "foreboding",
+    "roiRank": 869,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "for·BOH·ding",
+    "primeGloss": "bad feeling",
+    "contrastWord": "solace"
+  },
+  {
+    "wordId": "insipid",
+    "lemma": "insipid",
+    "roiRank": 870,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·SIP·id",
+    "primeGloss": "tasteless",
+    "contrastWord": "flavorful"
+  },
+  {
+    "wordId": "fitful",
+    "lemma": "fitful",
+    "roiRank": 871,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "FIT·ful",
+    "primeGloss": "uneven, broken",
+    "contrastWord": "permanent"
+  },
+  {
+    "wordId": "unfathomable",
+    "lemma": "unfathomable",
+    "roiRank": 872,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "un·FATH·um·uh·bul",
+    "primeGloss": "too deep",
+    "contrastWord": "enigmatic"
+  },
+  {
+    "wordId": "lax",
+    "lemma": "lax",
+    "roiRank": 873,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "LAKS",
+    "primeGloss": "too loose",
+    "contrastWord": "stringent"
+  },
+  {
     "wordId": "profound",
     "lemma": "profound",
     "roiRank": 874,
@@ -5318,6 +8738,106 @@
     "stressGuide": "pruh·FOWND",
     "primeGloss": "very deep",
     "contrastWord": "shallow"
+  },
+  {
+    "wordId": "divergent",
+    "lemma": "divergent",
+    "roiRank": 875,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "dy·VUR·junt",
+    "primeGloss": "splitting apart",
+    "contrastWord": "converging"
+  },
+  {
+    "wordId": "defuse",
+    "lemma": "defuse",
+    "roiRank": 876,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "dee·FYOOZ",
+    "primeGloss": "calm down",
+    "contrastWord": "aggravate"
+  },
+  {
+    "wordId": "sabotage",
+    "lemma": "sabotage",
+    "roiRank": 877,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "SAB·uh·tahzh",
+    "primeGloss": "deliberate ruin",
+    "contrastWord": "back"
+  },
+  {
+    "wordId": "refrain",
+    "lemma": "refrain",
+    "roiRank": 878,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·FRAYN",
+    "primeGloss": "hold back",
+    "contrastWord": "abet"
+  },
+  {
+    "wordId": "precursor",
+    "lemma": "precursor",
+    "roiRank": 879,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "pri·KUR·ser",
+    "primeGloss": "early sign",
+    "contrastWord": "sequel"
+  },
+  {
+    "wordId": "unstable",
+    "lemma": "unstable",
+    "roiRank": 880,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "un·STAY·bul",
+    "primeGloss": "shaky",
+    "contrastWord": "secure"
+  },
+  {
+    "wordId": "confine",
+    "lemma": "confine",
+    "roiRank": 881,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "kun·FYNE",
+    "primeGloss": "keep within",
+    "contrastWord": "expand"
+  },
+  {
+    "wordId": "bear",
+    "lemma": "bear",
+    "roiRank": 882,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "BAIR",
+    "primeGloss": "stand",
+    "contrastWord": "escape"
+  },
+  {
+    "wordId": "forced",
+    "lemma": "forced",
+    "roiRank": 883,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "FORST",
+    "primeGloss": "fake",
+    "contrastWord": "genuine"
+  },
+  {
+    "wordId": "crafty",
+    "lemma": "crafty",
+    "roiRank": 884,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KRAF·tee",
+    "primeGloss": "tricky-smart",
+    "contrastWord": "naive"
   },
   {
     "wordId": "deride",
@@ -5348,6 +8868,16 @@
     "stressGuide": "EL·uh·kwent",
     "primeGloss": "smooth, clear",
     "contrastWord": "laconic"
+  },
+  {
+    "wordId": "provident",
+    "lemma": "provident",
+    "roiRank": 921,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PRAH·vi·dunt",
+    "primeGloss": "planning ahead",
+    "contrastWord": "rash"
   },
   {
     "wordId": "unbridled",
@@ -8018,5 +11548,2255 @@
     "stressGuide": "in·JEEN·yus",
     "primeGloss": "very clever",
     "contrastWord": "ingenuous"
+  },
+  {
+    "wordId": "patrician",
+    "lemma": "patrician",
+    "roiRank": 1255,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "puh·TRISH·un",
+    "primeGloss": "high-born",
+    "contrastWord": "commoner"
+  },
+  {
+    "wordId": "devoutly",
+    "lemma": "devoutly",
+    "roiRank": 1256,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "di·VOWT·lee",
+    "primeGloss": "deeply",
+    "contrastWord": "carelessly"
+  },
+  {
+    "wordId": "relinquish",
+    "lemma": "relinquish",
+    "roiRank": 1257,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·LING·kwish",
+    "primeGloss": "give up",
+    "contrastWord": "retain"
+  },
+  {
+    "wordId": "effrontery",
+    "lemma": "effrontery",
+    "roiRank": 1258,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "i·FRUN·ter·ee",
+    "primeGloss": "nerve",
+    "contrastWord": "modesty"
+  },
+  {
+    "wordId": "palpable",
+    "lemma": "palpable",
+    "roiRank": 1259,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PAL·puh·bul",
+    "primeGloss": "clear",
+    "contrastWord": "invisible"
+  },
+  {
+    "wordId": "miscreant",
+    "lemma": "miscreant",
+    "roiRank": 1260,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MIS·kree·unts",
+    "primeGloss": "bad people",
+    "contrastWord": "saints"
+  },
+  {
+    "wordId": "preamble",
+    "lemma": "preamble",
+    "roiRank": 1261,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "PREE·am·bul",
+    "primeGloss": "opening words",
+    "contrastWord": "conclusion"
+  },
+  {
+    "wordId": "vexed",
+    "lemma": "vexed",
+    "roiRank": 1262,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "VEKST",
+    "primeGloss": "very annoyed",
+    "contrastWord": "pleased"
+  },
+  {
+    "wordId": "indefinable",
+    "lemma": "indefinable",
+    "roiRank": 1263,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·di·FY·nuh·bul",
+    "primeGloss": "very unclear",
+    "contrastWord": "clear"
+  },
+  {
+    "wordId": "inexplicable",
+    "lemma": "inexplicable",
+    "roiRank": 1264,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·ik·SPLIK·uh·bul",
+    "primeGloss": "not clear",
+    "contrastWord": "obvious"
+  },
+  {
+    "wordId": "outwit",
+    "lemma": "outwit",
+    "roiRank": 1265,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "owt·WIT",
+    "primeGloss": "trick smartly",
+    "contrastWord": "be fooled by"
+  },
+  {
+    "wordId": "dissimulate",
+    "lemma": "dissimulate",
+    "roiRank": 1266,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "di·SIM·yoo·layt",
+    "primeGloss": "hide feelings",
+    "contrastWord": "reveal"
+  },
+  {
+    "wordId": "strikingly",
+    "lemma": "strikingly",
+    "roiRank": 1267,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "STRY·king·lee",
+    "primeGloss": "very noticeably",
+    "contrastWord": "physically"
+  },
+  {
+    "wordId": "remorse",
+    "lemma": "remorse",
+    "roiRank": 1268,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·MORS",
+    "primeGloss": "deep guilt",
+    "contrastWord": "pride"
+  },
+  {
+    "wordId": "vigilance",
+    "lemma": "vigilance",
+    "roiRank": 1269,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "VIJ·uh·luns",
+    "primeGloss": "careful watch",
+    "contrastWord": "carelessness"
+  },
+  {
+    "wordId": "recoiled",
+    "lemma": "recoiled",
+    "roiRank": 1270,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·KOYLD",
+    "primeGloss": "pulled back",
+    "contrastWord": "advanced"
+  },
+  {
+    "wordId": "shackled",
+    "lemma": "shackled",
+    "roiRank": 1271,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "SHAK·uld",
+    "primeGloss": "tied down",
+    "contrastWord": "liberated"
+  },
+  {
+    "wordId": "shrank",
+    "lemma": "shrank",
+    "roiRank": 1272,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SHRANGK",
+    "primeGloss": "pulled back",
+    "contrastWord": "embraced"
+  },
+  {
+    "wordId": "exasperated",
+    "lemma": "exasperated",
+    "roiRank": 1273,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "eg·ZAS·puh·ray·tid",
+    "primeGloss": "fed up",
+    "contrastWord": "soothed"
+  },
+  {
+    "wordId": "abstinence",
+    "lemma": "abstinence",
+    "roiRank": 1274,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "AB·stih·nuns",
+    "primeGloss": "holding back",
+    "contrastWord": "indulgence"
+  },
+  {
+    "wordId": "inordinate",
+    "lemma": "inordinate",
+    "roiRank": 1275,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·OR·di·nate",
+    "primeGloss": "too much",
+    "contrastWord": "moderate"
+  },
+  {
+    "wordId": "shoreup",
+    "lemma": "shoreup",
+    "roiRank": 1276,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "SHOR up",
+    "primeGloss": "hold up",
+    "contrastWord": "curtail"
+  },
+  {
+    "wordId": "paroxysm",
+    "lemma": "paroxysm",
+    "roiRank": 1277,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PAR·uk·siz·um",
+    "primeGloss": "sudden burst",
+    "contrastWord": "brevity"
+  },
+  {
+    "wordId": "plebeian",
+    "lemma": "plebeian",
+    "roiRank": 1278,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "pluh·BEE·un",
+    "primeGloss": "ordinary person",
+    "contrastWord": "aristocratic"
+  },
+  {
+    "wordId": "resultin",
+    "lemma": "resultin",
+    "roiRank": 1279,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "ri·ZULT in",
+    "primeGloss": "lead to",
+    "contrastWord": "stem from"
+  },
+  {
+    "wordId": "reproof",
+    "lemma": "reproof",
+    "roiRank": 1280,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·PROOF",
+    "primeGloss": "gentle blame",
+    "contrastWord": "praise"
+  },
+  {
+    "wordId": "ascertain",
+    "lemma": "ascertain",
+    "roiRank": 1281,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "as·er·TAYN",
+    "primeGloss": "find out",
+    "contrastWord": "surmise"
+  },
+  {
+    "wordId": "blas",
+    "lemma": "blas",
+    "roiRank": 1282,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "blah·ZAY",
+    "primeGloss": "not impressed",
+    "contrastWord": "earnest"
+  },
+  {
+    "wordId": "imperceptible",
+    "lemma": "imperceptible",
+    "roiRank": 1283,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "im·per·SEP·tuh·bul",
+    "primeGloss": "barely seen",
+    "contrastWord": "obvious"
+  },
+  {
+    "wordId": "deployed",
+    "lemma": "deployed",
+    "roiRank": 1284,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "dih·PLOYD",
+    "primeGloss": "sent out",
+    "contrastWord": "withdrew"
+  },
+  {
+    "wordId": "inauspicious",
+    "lemma": "inauspicious",
+    "roiRank": 1285,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·aw·SPISH·us",
+    "primeGloss": "unlucky, bad",
+    "contrastWord": "promising"
+  },
+  {
+    "wordId": "attenuated",
+    "lemma": "attenuated",
+    "roiRank": 1286,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "uh·TEN·yoo·ay·tid",
+    "primeGloss": "made weaker",
+    "contrastWord": "amplified"
+  },
+  {
+    "wordId": "infringement",
+    "lemma": "infringement",
+    "roiRank": 1287,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·FRINJ·munt",
+    "primeGloss": "rule-breaking",
+    "contrastWord": "observance"
+  },
+  {
+    "wordId": "supplicating",
+    "lemma": "supplicating",
+    "roiRank": 1288,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SUP·lih·kay·ting",
+    "primeGloss": "begging",
+    "contrastWord": "arrogant"
+  },
+  {
+    "wordId": "tumult",
+    "lemma": "tumult",
+    "roiRank": 1289,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "TOO·mult",
+    "primeGloss": "wild chaos",
+    "contrastWord": "strident"
+  },
+  {
+    "wordId": "vexing",
+    "lemma": "vexing",
+    "roiRank": 1290,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "VEK·sing",
+    "primeGloss": "annoying",
+    "contrastWord": "exasperate"
+  },
+  {
+    "wordId": "consolation",
+    "lemma": "consolation",
+    "roiRank": 1291,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "kon·suh·LAY·shun",
+    "primeGloss": "comfort",
+    "contrastWord": "ease"
+  },
+  {
+    "wordId": "rankled",
+    "lemma": "rankled",
+    "roiRank": 1292,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "RANG·kuld",
+    "primeGloss": "kept hurting",
+    "contrastWord": "fester"
+  },
+  {
+    "wordId": "perceptible",
+    "lemma": "perceptible",
+    "roiRank": 1293,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "pur·SEP·tuh·bul",
+    "primeGloss": "clearly seen",
+    "contrastWord": "hidden"
+  },
+  {
+    "wordId": "irrefutable",
+    "lemma": "irrefutable",
+    "roiRank": 1294,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ih·rih·FYOO·tuh·bul",
+    "primeGloss": "100% proven",
+    "contrastWord": "doubtful"
+  },
+  {
+    "wordId": "prostrate",
+    "lemma": "prostrate",
+    "roiRank": 1295,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PROS·trayt",
+    "primeGloss": "crushed, flat",
+    "contrastWord": "upright"
+  },
+  {
+    "wordId": "irrefragable",
+    "lemma": "irrefragable",
+    "roiRank": 1296,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ih·REF·ruh·guh·bul",
+    "primeGloss": "cannot break",
+    "contrastWord": "tentative"
+  },
+  {
+    "wordId": "benevolently",
+    "lemma": "benevolently",
+    "roiRank": 1297,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "buh·NEV·uh·lunt·lee",
+    "primeGloss": "kindly",
+    "contrastWord": "malignly"
+  },
+  {
+    "wordId": "discomfiture",
+    "lemma": "discomfiture",
+    "roiRank": 1298,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dis·KUM·fih·chur",
+    "primeGloss": "awkward shame",
+    "contrastWord": "complacency"
+  },
+  {
+    "wordId": "supplicate",
+    "lemma": "supplicate",
+    "roiRank": 1299,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SUP·luh·kay·ting",
+    "primeGloss": "begging humbly",
+    "contrastWord": "demanding"
+  },
+  {
+    "wordId": "flagrant",
+    "lemma": "flagrant",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "FLAY·grunt",
+    "primeGloss": "shockingly clear",
+    "contrastWord": "hidden"
+  },
+  {
+    "wordId": "circumspection",
+    "lemma": "circumspection",
+    "roiRank": 1300,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "sur·kum·SPEK·shun",
+    "primeGloss": "careful watch",
+    "contrastWord": "rashness"
+  },
+  {
+    "wordId": "odious",
+    "lemma": "odious",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "OH·dee·us",
+    "primeGloss": "deeply hated",
+    "contrastWord": "lovable"
+  },
+  {
+    "wordId": "pique",
+    "lemma": "pique",
+    "roiRank": 1300,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "PEEK",
+    "primeGloss": "spark interest",
+    "contrastWord": "bored"
+  },
+  {
+    "wordId": "contrivance",
+    "lemma": "contrivance",
+    "roiRank": 1300,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kun·TRY·vuns",
+    "primeGloss": "clever tool",
+    "contrastWord": "accident"
+  },
+  {
+    "wordId": "sacrilege",
+    "lemma": "sacrilege",
+    "roiRank": 1300,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SAK·ruh·lij",
+    "primeGloss": "unholy act",
+    "contrastWord": "reverence"
+  },
+  {
+    "wordId": "endowed",
+    "lemma": "endowed",
+    "roiRank": 1300,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "en·DOWD",
+    "primeGloss": "gifted with",
+    "contrastWord": "deprived"
+  },
+  {
+    "wordId": "petrify",
+    "lemma": "petrify",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PET·ri·fy",
+    "primeGloss": "freeze still",
+    "contrastWord": "soothed"
+  },
+  {
+    "wordId": "providence",
+    "lemma": "providence",
+    "roiRank": 1300,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PRAV·i·dens",
+    "primeGloss": "higher care",
+    "contrastWord": "misfortune"
+  },
+  {
+    "wordId": "calumniator",
+    "lemma": "calumniator",
+    "roiRank": 1300,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kuh·LUM·nee·ay·tur",
+    "primeGloss": "false speaker",
+    "contrastWord": "defame"
+  },
+  {
+    "wordId": "scruples",
+    "lemma": "scruples",
+    "roiRank": 1300,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SKROO·pulz",
+    "primeGloss": "moral doubts",
+    "contrastWord": "foresight"
+  },
+  {
+    "wordId": "heightened",
+    "lemma": "heightened",
+    "roiRank": 1300,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "HY·tund",
+    "primeGloss": "sharpened",
+    "contrastWord": "intensify"
+  },
+  {
+    "wordId": "modulated",
+    "lemma": "modulated",
+    "roiRank": 1300,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "MOD·yuh·lay·tid",
+    "primeGloss": "carefully tuned",
+    "contrastWord": "rant"
+  },
+  {
+    "wordId": "foreshadowed",
+    "lemma": "foreshadowed",
+    "roiRank": 1300,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "for·SHAD·ohd",
+    "primeGloss": "hinted ahead",
+    "contrastWord": "overlooked"
+  },
+  {
+    "wordId": "coveted",
+    "lemma": "coveted",
+    "roiRank": 1300,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KUV·ih·tid",
+    "primeGloss": "wanted badly",
+    "contrastWord": "shun"
+  },
+  {
+    "wordId": "tendered",
+    "lemma": "tendered",
+    "roiRank": 1300,
+    "clusterId": "polysemy-stewardship",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "TEN·durd",
+    "primeGloss": "formally gave",
+    "contrastWord": "shunned"
+  },
+  {
+    "wordId": "vexatious",
+    "lemma": "vexatious",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "vek·SAY·shus",
+    "primeGloss": "very annoying",
+    "contrastWord": "amiable"
+  },
+  {
+    "wordId": "deciphering",
+    "lemma": "deciphering",
+    "roiRank": 1300,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "logical_operator",
+    "stressGuide": "di·SY·fur·ing",
+    "primeGloss": "figuring out",
+    "contrastWord": "hedge"
+  },
+  {
+    "wordId": "anguish",
+    "lemma": "anguish",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ANG·gwish",
+    "primeGloss": "deep pain",
+    "contrastWord": "discomfort"
+  },
+  {
+    "wordId": "implore",
+    "lemma": "implore",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·PLOR",
+    "primeGloss": "beg desperately",
+    "contrastWord": "commanded"
+  },
+  {
+    "wordId": "egress",
+    "lemma": "egress",
+    "roiRank": 1300,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "EE·gres",
+    "primeGloss": "way out",
+    "contrastWord": "sanctuary"
+  },
+  {
+    "wordId": "efface",
+    "lemma": "efface",
+    "roiRank": 1300,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ih·FAYS",
+    "primeGloss": "wiped out",
+    "contrastWord": "etch"
+  },
+  {
+    "wordId": "orifice",
+    "lemma": "orifice",
+    "roiRank": 1300,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "OR·ih·fis",
+    "primeGloss": "opening",
+    "contrastWord": "barrier"
+  },
+  {
+    "wordId": "vanquish",
+    "lemma": "vanquish",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "VANG·kwish",
+    "primeGloss": "beaten",
+    "contrastWord": "triumphant"
+  },
+  {
+    "wordId": "metamorphosis",
+    "lemma": "metamorphosis",
+    "roiRank": 1300,
+    "clusterId": "change-instability",
+    "wordClass": "logical_operator",
+    "stressGuide": "met·uh·MOR·fuh·sis",
+    "primeGloss": "total change",
+    "contrastWord": "stasis"
+  },
+  {
+    "wordId": "raillery",
+    "lemma": "raillery",
+    "roiRank": 1300,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "RAY·luh·ree",
+    "primeGloss": "teasing",
+    "contrastWord": "homage"
+  },
+  {
+    "wordId": "incarcerate",
+    "lemma": "incarcerate",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·KAR·suh·rayt",
+    "primeGloss": "locked up",
+    "contrastWord": "liberate"
+  },
+  {
+    "wordId": "squandered",
+    "lemma": "squandered",
+    "roiRank": 1300,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SKWON·derd",
+    "primeGloss": "wasted",
+    "contrastWord": "restrained"
+  },
+  {
+    "wordId": "tranquil",
+    "lemma": "tranquil",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "TRANG·kwil",
+    "primeGloss": "very calm",
+    "contrastWord": "tempestuous"
+  },
+  {
+    "wordId": "stupor",
+    "lemma": "stupor",
+    "roiRank": 1300,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "STOO·per",
+    "primeGloss": "numb state",
+    "contrastWord": "resolve"
+  },
+  {
+    "wordId": "sepulchral",
+    "lemma": "sepulchral",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "suh·PUL·krul",
+    "primeGloss": "tomb-like",
+    "contrastWord": "hospitable"
+  },
+  {
+    "wordId": "paternal",
+    "lemma": "paternal",
+    "roiRank": 1300,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "puh·TUR·nul",
+    "primeGloss": "fatherly",
+    "contrastWord": "impersonal"
+  },
+  {
+    "wordId": "docile",
+    "lemma": "docile",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "DOS·ul",
+    "primeGloss": "gentle",
+    "contrastWord": "pertinacious"
+  },
+  {
+    "wordId": "veneration",
+    "lemma": "veneration",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ven·er·AY·shun",
+    "primeGloss": "deep respect",
+    "contrastWord": "cavil"
+  },
+  {
+    "wordId": "somnolence",
+    "lemma": "somnolence",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SOM·nuh·luns",
+    "primeGloss": "sleepiness",
+    "contrastWord": "alertness"
+  },
+  {
+    "wordId": "stupefaction",
+    "lemma": "stupefaction",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "stoo·puh·FAK·shun",
+    "primeGloss": "numb shock",
+    "contrastWord": "composure"
+  },
+  {
+    "wordId": "retribution",
+    "lemma": "retribution",
+    "roiRank": 1300,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ret·ri·BYOO·shun",
+    "primeGloss": "fair punishment",
+    "contrastWord": "kudos"
+  },
+  {
+    "wordId": "intoxicate",
+    "lemma": "intoxicate",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·TOK·si·kayt",
+    "primeGloss": "swept away",
+    "contrastWord": "lukewarm"
+  },
+  {
+    "wordId": "bootlicking",
+    "lemma": "bootlicking",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "BOOT·lik·ing",
+    "primeGloss": "kissing up",
+    "contrastWord": "scathing"
+  },
+  {
+    "wordId": "discomposed",
+    "lemma": "discomposed",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dis·kum·POHZD",
+    "primeGloss": "upset",
+    "contrastWord": "restrained"
+  },
+  {
+    "wordId": "solicitude",
+    "lemma": "solicitude",
+    "roiRank": 1300,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "suh·LIS·i·tood",
+    "primeGloss": "caring worry",
+    "contrastWord": "apathy"
+  },
+  {
+    "wordId": "blighted",
+    "lemma": "blighted",
+    "roiRank": 1300,
+    "clusterId": "worsening-provocation",
+    "wordClass": "scalar_degree",
+    "stressGuide": "BLY·tid",
+    "primeGloss": "ruined, dead",
+    "contrastWord": "foster"
+  },
+  {
+    "wordId": "harassed",
+    "lemma": "harassed",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "huh·RAST",
+    "primeGloss": "worn out",
+    "contrastWord": "rested"
+  },
+  {
+    "wordId": "ferocity",
+    "lemma": "ferocity",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "fuh·RAH·sih·tee",
+    "primeGloss": "wild anger",
+    "contrastWord": "gentleness"
+  },
+  {
+    "wordId": "menace",
+    "lemma": "menace",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MEN·iss",
+    "primeGloss": "clear threat",
+    "contrastWord": "comfort"
+  },
+  {
+    "wordId": "inoffensive",
+    "lemma": "inoffensive",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·uh·FEN·siv",
+    "primeGloss": "totally harmless",
+    "contrastWord": "harmful"
+  },
+  {
+    "wordId": "lackadaisically",
+    "lemma": "lackadaisically",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "lak·uh·DAY·zih·klee",
+    "primeGloss": "without energy",
+    "contrastWord": "eagerly"
+  },
+  {
+    "wordId": "impassibility",
+    "lemma": "impassibility",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·pas·uh·BIL·ih·tee",
+    "primeGloss": "zero emotion",
+    "contrastWord": "emotion"
+  },
+  {
+    "wordId": "extorted",
+    "lemma": "extorted",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ek·STOR·tid",
+    "primeGloss": "forced out",
+    "contrastWord": "voluntary"
+  },
+  {
+    "wordId": "unblemished",
+    "lemma": "unblemished",
+    "roiRank": 1300,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·BLEM·isht",
+    "primeGloss": "spotless clean",
+    "contrastWord": "stained"
+  },
+  {
+    "wordId": "disheveled",
+    "lemma": "disheveled",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "dih·SHEV·uld",
+    "primeGloss": "messy, wild",
+    "contrastWord": "neat"
+  },
+  {
+    "wordId": "laudable",
+    "lemma": "laudable",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "LAW·duh·bul",
+    "primeGloss": "worth praising",
+    "contrastWord": "shameful"
+  },
+  {
+    "wordId": "vociferated",
+    "lemma": "vociferated",
+    "roiRank": 1300,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "voh·SIF·uh·ray·tid",
+    "primeGloss": "shouted loudly",
+    "contrastWord": "whispered"
+  },
+  {
+    "wordId": "remorseless",
+    "lemma": "remorseless",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "rih·MORS·lis",
+    "primeGloss": "zero pity",
+    "contrastWord": "pitiful"
+  },
+  {
+    "wordId": "vanquished",
+    "lemma": "vanquished",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "VAN·kwisht",
+    "primeGloss": "totally beaten",
+    "contrastWord": "victorious"
+  },
+  {
+    "wordId": "haggard",
+    "lemma": "haggard",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "HAG·urd",
+    "primeGloss": "worn-out, thin",
+    "contrastWord": "pallid"
+  },
+  {
+    "wordId": "squalid",
+    "lemma": "squalid",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SKWAH·lid",
+    "primeGloss": "filthy, neglected",
+    "contrastWord": "impoverished"
+  },
+  {
+    "wordId": "importunate",
+    "lemma": "importunate",
+    "roiRank": 1300,
+    "clusterId": "stubborn-unyielding",
+    "wordClass": "attitude_posture",
+    "stressGuide": "im·POR·chuh·nit",
+    "primeGloss": "pushy, nonstop",
+    "contrastWord": "pertinacious"
+  },
+  {
+    "wordId": "devoid",
+    "lemma": "devoid",
+    "roiRank": 1300,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "dih·VOYD",
+    "primeGloss": "totally without",
+    "contrastWord": "deficit"
+  },
+  {
+    "wordId": "haughtily",
+    "lemma": "haughtily",
+    "roiRank": 1300,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "HAW·tih·lee",
+    "primeGloss": "looking down",
+    "contrastWord": "conceited"
+  },
+  {
+    "wordId": "clamoring",
+    "lemma": "clamoring",
+    "roiRank": 1300,
+    "clusterId": "speech-excess",
+    "wordClass": "attitude_posture",
+    "stressGuide": "KLAM·ur·ing",
+    "primeGloss": "shouting loudly",
+    "contrastWord": "chatter"
+  },
+  {
+    "wordId": "docility",
+    "lemma": "docility",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dah·SIL·ih·tee",
+    "primeGloss": "calm, obeying",
+    "contrastWord": "unwavering"
+  },
+  {
+    "wordId": "wily",
+    "lemma": "wily",
+    "roiRank": 1300,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "WY·lee",
+    "primeGloss": "tricky, clever",
+    "contrastWord": "crafty"
+  },
+  {
+    "wordId": "privation",
+    "lemma": "privation",
+    "roiRank": 1300,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "pry·VAY·shun",
+    "primeGloss": "harsh lack",
+    "contrastWord": "deficit"
+  },
+  {
+    "wordId": "dilate",
+    "lemma": "dilate",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "dy·LAYT",
+    "primeGloss": "opened wide",
+    "contrastWord": "magnify"
+  },
+  {
+    "wordId": "illustrious",
+    "lemma": "illustrious",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ih·LUS·tree·us",
+    "primeGloss": "famous, respected",
+    "contrastWord": "hail"
+  },
+  {
+    "wordId": "solemnly",
+    "lemma": "solemnly",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SOL·um·lee",
+    "primeGloss": "very seriously",
+    "contrastWord": "grave"
+  },
+  {
+    "wordId": "irksome",
+    "lemma": "irksome",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "URK·sum",
+    "primeGloss": "annoying",
+    "contrastWord": "grave"
+  },
+  {
+    "wordId": "fallibility",
+    "lemma": "fallibility",
+    "roiRank": 1300,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "fal·uh·BIL·uh·tee",
+    "primeGloss": "making mistakes",
+    "contrastWord": "perfection"
+  },
+  {
+    "wordId": "malevolence",
+    "lemma": "malevolence",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "muh·LEV·uh·lents",
+    "primeGloss": "evil wish",
+    "contrastWord": "goodwill"
+  },
+  {
+    "wordId": "subtlety",
+    "lemma": "subtlety",
+    "roiRank": 1300,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SUT·ul·tee",
+    "primeGloss": "quiet skill",
+    "contrastWord": "clumsiness"
+  },
+  {
+    "wordId": "seclude",
+    "lemma": "seclude",
+    "roiRank": 1300,
+    "clusterId": "speech-reticence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "si·KLOO·ded",
+    "primeGloss": "shut away",
+    "contrastWord": "sociable"
+  },
+  {
+    "wordId": "affliction",
+    "lemma": "affliction",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "uh·FLIK·shunz",
+    "primeGloss": "hardships",
+    "contrastWord": "blessings"
+  },
+  {
+    "wordId": "abhor",
+    "lemma": "abhor",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ab·HOR",
+    "primeGloss": "hate deeply",
+    "contrastWord": "adore"
+  },
+  {
+    "wordId": "disconcert",
+    "lemma": "disconcert",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dis·kun·SERT",
+    "primeGloss": "upset",
+    "contrastWord": "reassure"
+  },
+  {
+    "wordId": "precocious",
+    "lemma": "precocious",
+    "roiRank": 1300,
+    "clusterId": "rashness-boldness",
+    "wordClass": "attitude_posture",
+    "stressGuide": "pri·KOH·shus",
+    "primeGloss": "too advanced",
+    "contrastWord": "immature"
+  },
+  {
+    "wordId": "mortify",
+    "lemma": "mortify",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MOR·ti·fyd",
+    "primeGloss": "shamed",
+    "contrastWord": "proud"
+  },
+  {
+    "wordId": "dupe",
+    "lemma": "dupe",
+    "roiRank": 1300,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "DOOP",
+    "primeGloss": "easy target",
+    "contrastWord": "mastermind"
+  },
+  {
+    "wordId": "pretext",
+    "lemma": "pretext",
+    "roiRank": 1300,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "PREE·tekst",
+    "primeGloss": "fake reason",
+    "contrastWord": "truth"
+  },
+  {
+    "wordId": "hovel",
+    "lemma": "hovel",
+    "roiRank": 1300,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "HUV·ul",
+    "primeGloss": "poor hut",
+    "contrastWord": "cottage"
+  },
+  {
+    "wordId": "superfluity",
+    "lemma": "superfluity",
+    "roiRank": 1300,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "soo·pur·FLOO·i·tee",
+    "primeGloss": "extra stuff",
+    "contrastWord": "necessities"
+  },
+  {
+    "wordId": "sublimity",
+    "lemma": "sublimity",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "suh·BLIM·i·tee",
+    "primeGloss": "noble greatness",
+    "contrastWord": "pettiness"
+  },
+  {
+    "wordId": "self-abasement",
+    "lemma": "self-abasement",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "self·uh·BAYS·munt",
+    "primeGloss": "humbling self",
+    "contrastWord": "pride"
+  },
+  {
+    "wordId": "appall",
+    "lemma": "appall",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "uh·PAWL",
+    "primeGloss": "deeply shock",
+    "contrastWord": "delighted"
+  },
+  {
+    "wordId": "cynicism",
+    "lemma": "cynicism",
+    "roiRank": 1300,
+    "clusterId": "arrogance-scorn",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SIN·uh·siz·um",
+    "primeGloss": "bitter doubt",
+    "contrastWord": "trust"
+  },
+  {
+    "wordId": "ingratiating",
+    "lemma": "ingratiating",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·GRAY·shee·ay·ting",
+    "primeGloss": "fake-nice",
+    "contrastWord": "rude"
+  },
+  {
+    "wordId": "affectation",
+    "lemma": "affectation",
+    "roiRank": 1300,
+    "clusterId": "deceit-betrayal",
+    "wordClass": "attitude_posture",
+    "stressGuide": "af·ek·TAY·shun",
+    "primeGloss": "fake show",
+    "contrastWord": "honesty"
+  },
+  {
+    "wordId": "convulsed",
+    "lemma": "convulsed",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "kun·VULST",
+    "primeGloss": "shaking hard",
+    "contrastWord": "still"
+  },
+  {
+    "wordId": "blaspheme",
+    "lemma": "blaspheme",
+    "roiRank": 1300,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "blas·FEEM",
+    "primeGloss": "curse faith",
+    "contrastWord": "pray"
+  },
+  {
+    "wordId": "lamentable",
+    "lemma": "lamentable",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "luh·MEN·tuh·bul",
+    "primeGloss": "very sad",
+    "contrastWord": "happy"
+  },
+  {
+    "wordId": "hallucination",
+    "lemma": "hallucination",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "huh·loo·suh·NAY·shun",
+    "primeGloss": "false vision",
+    "contrastWord": "reality"
+  },
+  {
+    "wordId": "catastrophe",
+    "lemma": "catastrophe",
+    "roiRank": 1300,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "kuh·TAS·truh·fee",
+    "primeGloss": "huge disaster",
+    "contrastWord": "minor"
+  },
+  {
+    "wordId": "extenuating",
+    "lemma": "extenuating",
+    "roiRank": 1300,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "ek·STEN·yoo·ay·ting",
+    "primeGloss": "excusing",
+    "contrastWord": "worsening"
+  },
+  {
+    "wordId": "apathy",
+    "lemma": "apathy",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "AP·uh·thee",
+    "primeGloss": "not caring",
+    "contrastWord": "ardor"
+  },
+  {
+    "wordId": "mitigation",
+    "lemma": "mitigation",
+    "roiRank": 1300,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "mit·uh·GAY·shun",
+    "primeGloss": "making milder",
+    "contrastWord": "aggravation"
+  },
+  {
+    "wordId": "unmerited",
+    "lemma": "unmerited",
+    "roiRank": 1300,
+    "clusterId": "candor-innocence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "un·MER·uh·tid",
+    "primeGloss": "not earned",
+    "contrastWord": "earned"
+  },
+  {
+    "wordId": "sacrilegious",
+    "lemma": "sacrilegious",
+    "roiRank": 1300,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "sak·ruh·LIJ·us",
+    "primeGloss": "not respectful",
+    "contrastWord": "pious"
+  },
+  {
+    "wordId": "deferentially",
+    "lemma": "deferentially",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "def·uh·REN·shul·ee",
+    "primeGloss": "with respect",
+    "contrastWord": "arrogantly"
+  },
+  {
+    "wordId": "contemplation",
+    "lemma": "contemplation",
+    "roiRank": 1300,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "kon·tum·PLAY·shun",
+    "primeGloss": "quiet thought",
+    "contrastWord": "rashness"
+  },
+  {
+    "wordId": "repose",
+    "lemma": "repose",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ri·POHZ",
+    "primeGloss": "rest",
+    "contrastWord": "struggle"
+  },
+  {
+    "wordId": "dispel",
+    "lemma": "dispel",
+    "roiRank": 1300,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "di·SPEL",
+    "primeGloss": "clear away",
+    "contrastWord": "foster"
+  },
+  {
+    "wordId": "serenity",
+    "lemma": "serenity",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "suh·REN·uh·tee",
+    "primeGloss": "deep calm",
+    "contrastWord": "turmoil"
+  },
+  {
+    "wordId": "insatiate",
+    "lemma": "insatiate",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·SAY·shee·it",
+    "primeGloss": "never full",
+    "contrastWord": "satisfied"
+  },
+  {
+    "wordId": "irreproachable",
+    "lemma": "irreproachable",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ir·ri·PROH·chuh·bul",
+    "primeGloss": "blameless",
+    "contrastWord": "flawed"
+  },
+  {
+    "wordId": "contrive",
+    "lemma": "contrive",
+    "roiRank": 1300,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "kun·TRYV",
+    "primeGloss": "cleverly plan",
+    "contrastWord": "fake"
+  },
+  {
+    "wordId": "spectral",
+    "lemma": "spectral",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SPEK·trul",
+    "primeGloss": "pale ghost",
+    "contrastWord": "lively"
+  },
+  {
+    "wordId": "convulsively",
+    "lemma": "convulsively",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "kun·VUL·siv·lee",
+    "primeGloss": "with jerks",
+    "contrastWord": "calmly"
+  },
+  {
+    "wordId": "sepulchre",
+    "lemma": "sepulchre",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SEP·ul·ker",
+    "primeGloss": "stone tomb",
+    "contrastWord": "nursery"
+  },
+  {
+    "wordId": "spectre",
+    "lemma": "spectre",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SPEK·ter",
+    "primeGloss": "scary ghost",
+    "contrastWord": "body"
+  },
+  {
+    "wordId": "deluge",
+    "lemma": "deluge",
+    "roiRank": 1300,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "DEL·yooj",
+    "primeGloss": "heavy flood",
+    "contrastWord": "trickle"
+  },
+  {
+    "wordId": "transfixed",
+    "lemma": "transfixed",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "tranz·FIKST",
+    "primeGloss": "frozen still",
+    "contrastWord": "mobile"
+  },
+  {
+    "wordId": "reverently",
+    "lemma": "reverently",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "REV·er·unt·lee",
+    "primeGloss": "with respect",
+    "contrastWord": "rudely"
+  },
+  {
+    "wordId": "mandate",
+    "lemma": "mandate",
+    "roiRank": 1300,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "MAN·dayt",
+    "primeGloss": "official order",
+    "contrastWord": "request"
+  },
+  {
+    "wordId": "pious",
+    "lemma": "pious",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PY·us",
+    "primeGloss": "deeply faithful",
+    "contrastWord": "irreverent"
+  },
+  {
+    "wordId": "adversity",
+    "lemma": "adversity",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ad·VUR·sih·tee",
+    "primeGloss": "hardship",
+    "contrastWord": "prosperity"
+  },
+  {
+    "wordId": "sanguinary",
+    "lemma": "sanguinary",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SANG·gwih·nair·ee",
+    "primeGloss": "very violent",
+    "contrastWord": "merciful"
+  },
+  {
+    "wordId": "chasm",
+    "lemma": "chasm",
+    "roiRank": 1300,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "KAZ·um",
+    "primeGloss": "deep divide",
+    "contrastWord": "bond"
+  },
+  {
+    "wordId": "piety",
+    "lemma": "piety",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PY·ih·tee",
+    "primeGloss": "devotion",
+    "contrastWord": "impiety"
+  },
+  {
+    "wordId": "supine",
+    "lemma": "supine",
+    "roiRank": 1300,
+    "clusterId": "fear-timidity",
+    "wordClass": "attitude_posture",
+    "stressGuide": "soo·PYN",
+    "primeGloss": "helplessly passive",
+    "contrastWord": "resolute"
+  },
+  {
+    "wordId": "abjure",
+    "lemma": "abjure",
+    "roiRank": 1300,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "ab·JOOR",
+    "primeGloss": "give up",
+    "contrastWord": "embrace"
+  },
+  {
+    "wordId": "baneful",
+    "lemma": "baneful",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "BAYN·ful",
+    "primeGloss": "deadly",
+    "contrastWord": "salutary"
+  },
+  {
+    "wordId": "indissolubly",
+    "lemma": "indissolubly",
+    "roiRank": 1300,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·dih·SOL·yoo·blee",
+    "primeGloss": "forever",
+    "contrastWord": "temporarily"
+  },
+  {
+    "wordId": "inure",
+    "lemma": "inure",
+    "roiRank": 1300,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "in·YOOR",
+    "primeGloss": "harden to",
+    "contrastWord": "sensitizing"
+  },
+  {
+    "wordId": "succor",
+    "lemma": "succor",
+    "roiRank": 1300,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SUK·er",
+    "primeGloss": "aid",
+    "contrastWord": "hindrance"
+  },
+  {
+    "wordId": "evince",
+    "lemma": "evince",
+    "roiRank": 1300,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "ih·VINS",
+    "primeGloss": "show clearly",
+    "contrastWord": "conceal"
+  },
+  {
+    "wordId": "efficacious",
+    "lemma": "efficacious",
+    "roiRank": 1300,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "ef·ih·KAY·shus",
+    "primeGloss": "effective",
+    "contrastWord": "futile"
+  },
+  {
+    "wordId": "vehemence",
+    "lemma": "vehemence",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "VEE·uh·muns",
+    "primeGloss": "fierce force",
+    "contrastWord": "mildness"
+  },
+  {
+    "wordId": "parry",
+    "lemma": "parry",
+    "roiRank": 1300,
+    "clusterId": "prevention-avoidance",
+    "wordClass": "logical_operator",
+    "stressGuide": "PAIR·ee",
+    "primeGloss": "turn away",
+    "contrastWord": "yield"
+  },
+  {
+    "wordId": "despoil",
+    "lemma": "despoil",
+    "roiRank": 1300,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "dih·SPOIL",
+    "primeGloss": "strip, rob",
+    "contrastWord": "bequeath"
+  },
+  {
+    "wordId": "usury",
+    "lemma": "usury",
+    "roiRank": 1300,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "YOO·zhuh·ree",
+    "primeGloss": "unfair lending",
+    "contrastWord": "generosity"
+  },
+  {
+    "wordId": "delirious",
+    "lemma": "delirious",
+    "roiRank": 1300,
+    "clusterId": "change-instability",
+    "wordClass": "attitude_posture",
+    "stressGuide": "dih·LEER·ee·us",
+    "primeGloss": "wildly confused",
+    "contrastWord": "discerning"
+  },
+  {
+    "wordId": "cadaverous",
+    "lemma": "cadaverous",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "kuh·DAV·er·us",
+    "primeGloss": "corpse-like",
+    "contrastWord": "opulent"
+  },
+  {
+    "wordId": "entreated",
+    "lemma": "entreated",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "en·TREE·tid",
+    "primeGloss": "begged hard",
+    "contrastWord": "admonish"
+  },
+  {
+    "wordId": "resonant",
+    "lemma": "resonant",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "REZ·uh·nunt",
+    "primeGloss": "deep, echoing",
+    "contrastWord": "pallid"
+  },
+  {
+    "wordId": "enveloped",
+    "lemma": "enveloped",
+    "roiRank": 1300,
+    "clusterId": "contradiction-masking",
+    "wordClass": "logical_operator",
+    "stressGuide": "en·VEL·upt",
+    "primeGloss": "fully wrapped",
+    "contrastWord": "diffuse"
+  },
+  {
+    "wordId": "emaciated",
+    "lemma": "emaciated",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ih·MAY·shee·ay·tid",
+    "primeGloss": "starved thin",
+    "contrastWord": "opulent"
+  },
+  {
+    "wordId": "satiated",
+    "lemma": "satiated",
+    "roiRank": 1300,
+    "clusterId": "abundance-scarcity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "SAY·shee·ay·tid",
+    "primeGloss": "fully satisfied",
+    "contrastWord": "deficit"
+  },
+  {
+    "wordId": "sentinel",
+    "lemma": "sentinel",
+    "roiRank": 1300,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "SEN·ti·nul",
+    "primeGloss": "watch guard",
+    "contrastWord": "guest"
+  },
+  {
+    "wordId": "pungent",
+    "lemma": "pungent",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PUN·jent",
+    "primeGloss": "sharp smell",
+    "contrastWord": "soft"
+  },
+  {
+    "wordId": "voraciously",
+    "lemma": "voraciously",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "vo·RAY·shus·lee",
+    "primeGloss": "like starving",
+    "contrastWord": "slowly"
+  },
+  {
+    "wordId": "epicure",
+    "lemma": "epicure",
+    "roiRank": 1300,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "EP·i·kyoor",
+    "primeGloss": "food lover",
+    "contrastWord": "hates"
+  },
+  {
+    "wordId": "lithe",
+    "lemma": "lithe",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "LYTH",
+    "primeGloss": "graceful",
+    "contrastWord": "clumsy"
+  },
+  {
+    "wordId": "muse",
+    "lemma": "muse",
+    "roiRank": 1300,
+    "clusterId": "speech-reticence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MYOOZ",
+    "primeGloss": "think aloud",
+    "contrastWord": "yelled"
+  },
+  {
+    "wordId": "placidly",
+    "lemma": "placidly",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "PLAS·id·lee",
+    "primeGloss": "calmly",
+    "contrastWord": "wildly"
+  },
+  {
+    "wordId": "indifference",
+    "lemma": "indifference",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "in·DIF·er·ens",
+    "primeGloss": "not caring",
+    "contrastWord": "anger"
+  },
+  {
+    "wordId": "extortion",
+    "lemma": "extortion",
+    "roiRank": 1300,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ik·STOR·shun",
+    "primeGloss": "forced robbery",
+    "contrastWord": "bargain"
+  },
+  {
+    "wordId": "incessantly",
+    "lemma": "incessantly",
+    "roiRank": 1300,
+    "clusterId": "duration-fleeting",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·SES·unt·lee",
+    "primeGloss": "nonstop",
+    "contrastWord": "second"
+  },
+  {
+    "wordId": "exorbitant",
+    "lemma": "exorbitant",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ig·ZOR·bi·tunt",
+    "primeGloss": "too costly",
+    "contrastWord": "cheap"
+  },
+  {
+    "wordId": "enumerate",
+    "lemma": "enumerate",
+    "roiRank": 1300,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "i·NOO·muh·rayt",
+    "primeGloss": "list clearly",
+    "contrastWord": "guessed"
+  },
+  {
+    "wordId": "attentively",
+    "lemma": "attentively",
+    "roiRank": 1300,
+    "clusterId": "caution-prudence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "uh·TEN·tiv·lee",
+    "primeGloss": "closely",
+    "contrastWord": "careless"
+  },
+  {
+    "wordId": "tortuous",
+    "lemma": "tortuous",
+    "roiRank": 1300,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "TOR·choo·us",
+    "primeGloss": "very twisted",
+    "contrastWord": "direct"
+  },
+  {
+    "wordId": "force",
+    "lemma": "force",
+    "roiRank": 1300,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "FORST",
+    "primeGloss": "make someone",
+    "contrastWord": "persuaded"
+  },
+  {
+    "wordId": "relic",
+    "lemma": "relic",
+    "roiRank": 1300,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "REL·ik",
+    "primeGloss": "old object",
+    "contrastWord": "novelty"
+  },
+  {
+    "wordId": "filial",
+    "lemma": "filial",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "FIL·ee·ul",
+    "primeGloss": "child-to-parent",
+    "contrastWord": "ungrateful"
+  },
+  {
+    "wordId": "epigraph",
+    "lemma": "epigraph",
+    "roiRank": 1300,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "EP·i·graf",
+    "primeGloss": "opening quote",
+    "contrastWord": "postscript"
+  },
+  {
+    "wordId": "infirmity",
+    "lemma": "infirmity",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "in·FUR·mi·tee",
+    "primeGloss": "weakness",
+    "contrastWord": "strength"
+  },
+  {
+    "wordId": "allegory",
+    "lemma": "allegory",
+    "roiRank": 1300,
+    "clusterId": "support-corroboration",
+    "wordClass": "logical_operator",
+    "stressGuide": "AL·uh·gor·ee",
+    "primeGloss": "lesson story",
+    "contrastWord": "fact"
+  },
+  {
+    "wordId": "reverential",
+    "lemma": "reverential",
+    "roiRank": 1300,
+    "clusterId": "praise-reverence",
+    "wordClass": "attitude_posture",
+    "stressGuide": "rev·uh·REN·shul",
+    "primeGloss": "deeply respectful",
+    "contrastWord": "polite"
+  },
+  {
+    "wordId": "renowned",
+    "lemma": "renowned",
+    "roiRank": 1300,
+    "clusterId": "trivial-momentous",
+    "wordClass": "scalar_degree",
+    "stressGuide": "rih·NOWND",
+    "primeGloss": "widely famous",
+    "contrastWord": "obscure"
+  },
+  {
+    "wordId": "idler",
+    "lemma": "idler",
+    "roiRank": 1300,
+    "clusterId": "apathy-detachment",
+    "wordClass": "attitude_posture",
+    "stressGuide": "EYE·dler",
+    "primeGloss": "lazy person",
+    "contrastWord": "worker"
+  },
+  {
+    "wordId": "radiant",
+    "lemma": "radiant",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "RAY·dee·unt",
+    "primeGloss": "brightly beaming",
+    "contrastWord": "gloomy"
+  },
+  {
+    "wordId": "avaricious",
+    "lemma": "avaricious",
+    "roiRank": 1300,
+    "clusterId": "greed-frugality",
+    "wordClass": "attitude_posture",
+    "stressGuide": "av·uh·RISH·us",
+    "primeGloss": "very greedy",
+    "contrastWord": "generous"
+  },
+  {
+    "wordId": "petrified",
+    "lemma": "petrified",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "PET·rih·fyde",
+    "primeGloss": "frozen stiff",
+    "contrastWord": "fluid"
+  },
+  {
+    "wordId": "menacing",
+    "lemma": "menacing",
+    "roiRank": 1300,
+    "clusterId": "hostility-malice",
+    "wordClass": "attitude_posture",
+    "stressGuide": "MEN·uh·sing",
+    "primeGloss": "threatening harm",
+    "contrastWord": "welcoming"
+  },
+  {
+    "wordId": "fissure",
+    "lemma": "fissure",
+    "roiRank": 1300,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "FISH·er",
+    "primeGloss": "deep crack",
+    "contrastWord": "solid"
+  },
+  {
+    "wordId": "tranquillity",
+    "lemma": "tranquillity",
+    "roiRank": 1300,
+    "clusterId": "severity-mildness",
+    "wordClass": "scalar_degree",
+    "stressGuide": "trang·KWIL·ih·tee",
+    "primeGloss": "deep calm",
+    "contrastWord": "panic"
+  },
+  {
+    "wordId": "dispatch",
+    "lemma": "dispatch",
+    "roiRank": 1300,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "dih·SPATCH",
+    "primeGloss": "kill quickly",
+    "contrastWord": "dispatch (send mail)"
+  },
+  {
+    "wordId": "chaste",
+    "lemma": "chaste",
+    "roiRank": 1300,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "CHAYST",
+    "primeGloss": "clean-lined",
+    "contrastWord": "ornate"
+  },
+  {
+    "wordId": "actuate",
+    "lemma": "actuate",
+    "roiRank": 1300,
+    "clusterId": "cause-consequence",
+    "wordClass": "logical_operator",
+    "stressGuide": "AK·choo·ayt",
+    "primeGloss": "cause action",
+    "contrastWord": "deterred"
+  },
+  {
+    "wordId": "prostration",
+    "lemma": "prostration",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "pros·TRAY·shun",
+    "primeGloss": "total tiredness",
+    "contrastWord": "vitality"
+  },
+  {
+    "wordId": "enervate",
+    "lemma": "enervate",
+    "roiRank": 1300,
+    "clusterId": "worsening-provocation",
+    "wordClass": "logical_operator",
+    "stressGuide": "EN·ur·vayt",
+    "primeGloss": "drain strength",
+    "contrastWord": "invigorating"
+  },
+  {
+    "wordId": "epitome",
+    "lemma": "epitome",
+    "roiRank": 1300,
+    "clusterId": "intensity-extremes",
+    "wordClass": "scalar_degree",
+    "stressGuide": "ih·PIT·uh·mee",
+    "primeGloss": "perfect example",
+    "contrastWord": "antithesis"
+  },
+  {
+    "wordId": "luster",
+    "lemma": "luster",
+    "roiRank": 1300,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "LUS·tur",
+    "primeGloss": "soft shine",
+    "contrastWord": "dullness"
+  },
+  {
+    "wordId": "entreat",
+    "lemma": "entreat",
+    "roiRank": 1300,
+    "clusterId": "flattery-servility",
+    "wordClass": "attitude_posture",
+    "stressGuide": "en·TREET",
+    "primeGloss": "beg strongly",
+    "contrastWord": "demand"
+  },
+  {
+    "wordId": "atone",
+    "lemma": "atone",
+    "roiRank": 1300,
+    "clusterId": "mitigation-soothing",
+    "wordClass": "logical_operator",
+    "stressGuide": "uh·TOHN",
+    "primeGloss": "make up",
+    "contrastWord": "offend"
+  },
+  {
+    "wordId": "delirium",
+    "lemma": "delirium",
+    "roiRank": 1300,
+    "clusterId": "clarity-obscurity",
+    "wordClass": "scalar_degree",
+    "stressGuide": "duh·LEER·ee·um",
+    "primeGloss": "wild confusion",
+    "contrastWord": "clarity"
+  },
+  {
+    "wordId": "recompense",
+    "lemma": "recompense",
+    "roiRank": 1300,
+    "clusterId": "generosity-mercy",
+    "wordClass": "attitude_posture",
+    "stressGuide": "REK·um·pens",
+    "primeGloss": "fair reward",
+    "contrastWord": "punishment"
+  },
+  {
+    "wordId": "perusal",
+    "lemma": "perusal",
+    "roiRank": 1300,
+    "clusterId": "polysemy-judgment",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "puh·ROO·zul",
+    "primeGloss": "careful reading",
+    "contrastWord": "skimming"
+  },
+  {
+    "wordId": "admonished",
+    "lemma": "admonished",
+    "roiRank": 1300,
+    "clusterId": "blame-rebuke",
+    "wordClass": "attitude_posture",
+    "stressGuide": "ad·MAH·nisht",
+    "primeGloss": "gently warned",
+    "contrastWord": "praised"
+  },
+  {
+    "wordId": "bind",
+    "lemma": "bind",
+    "roiRank": 1300,
+    "clusterId": "polysemy-restraint",
+    "wordClass": "polysemy_trap",
+    "stressGuide": "BOUND",
+    "primeGloss": "duty bound",
+    "contrastWord": "rope"
   }
 ]

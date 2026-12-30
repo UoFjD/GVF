@@ -1,9 +1,9 @@
 {
   "version": "2.0.0",
   "title": "The Count of Monte Cristo — Showrunner Cut",
-  "totalActs": 20,
-  "totalScenes": 80,
-  "totalWords": 76490,
+  "totalActs": 40,
+  "totalScenes": 158,
+  "totalWords": 147755,
   "clusters": [
     {
       "clusterId": "flattery-servility",
@@ -702,6 +702,284 @@
         "act-20-s04"
       ],
       "wordCount": 3852
+    },
+    {
+      "actId": "act-21",
+      "actNumber": 21,
+      "title": "Act 21: The Count in Paris",
+      "subtitle": "Chapters 53–56 — Robert le Diable (Part II)",
+      "file": "acts/act-21.json",
+      "sceneIds": [
+        "act-21-s01",
+        "act-21-s02",
+        "act-21-s03",
+        "act-21-s04"
+      ],
+      "wordCount": 3954
+    },
+    {
+      "actId": "act-22",
+      "actNumber": 22,
+      "title": "Act 22: The Count in Paris",
+      "subtitle": "Chapters 57–60 — In the Lucern Patch",
+      "file": "acts/act-22.json",
+      "sceneIds": [
+        "act-22-s01",
+        "act-22-s02",
+        "act-22-s03",
+        "act-22-s04"
+      ],
+      "wordCount": 3500
+    },
+    {
+      "actId": "act-23",
+      "actNumber": 23,
+      "title": "Act 23: Gilded Paris",
+      "subtitle": "Chapters 61–64 — How a Gardener May Get Rid of the Dormice That Eat His Peaches",
+      "file": "acts/act-23.json",
+      "sceneIds": [
+        "act-23-s01",
+        "act-23-s02",
+        "act-23-s03",
+        "act-23-s04"
+      ],
+      "wordCount": 3745
+    },
+    {
+      "actId": "act-24",
+      "actNumber": 24,
+      "title": "Act 24: Gilded Paris",
+      "subtitle": "Chapters 65–68 — A Conjugal Scene",
+      "file": "acts/act-24.json",
+      "sceneIds": [
+        "act-24-s01",
+        "act-24-s02",
+        "act-24-s03",
+        "act-24-s04"
+      ],
+      "wordCount": 4090
+    },
+    {
+      "actId": "act-25",
+      "actNumber": 25,
+      "title": "Act 25: Gilded Paris",
+      "subtitle": "Chapters 69–72 — The Inquiry",
+      "file": "acts/act-25.json",
+      "sceneIds": [
+        "act-25-s01",
+        "act-25-s02",
+        "act-25-s03",
+        "act-25-s04"
+      ],
+      "wordCount": 3557
+    },
+    {
+      "actId": "act-26",
+      "actNumber": 26,
+      "title": "Act 26: Gilded Paris",
+      "subtitle": "Chapters 73–74 — The Promise (Part I)",
+      "file": "acts/act-26.json",
+      "sceneIds": [
+        "act-26-s01",
+        "act-26-s02",
+        "act-26-s03",
+        "act-26-s04"
+      ],
+      "wordCount": 3392
+    },
+    {
+      "actId": "act-27",
+      "actNumber": 27,
+      "title": "Act 27: Gilded Paris",
+      "subtitle": "Chapters 75–77 — A Signed Statement",
+      "file": "acts/act-27.json",
+      "sceneIds": [
+        "act-27-s01",
+        "act-27-s02",
+        "act-27-s03",
+        "act-27-s04"
+      ],
+      "wordCount": 3567
+    },
+    {
+      "actId": "act-28",
+      "actNumber": 28,
+      "title": "Act 28: Gilded Paris",
+      "subtitle": "Chapters 77–79 — Haydée (Part III)",
+      "file": "acts/act-28.json",
+      "sceneIds": [
+        "act-28-s01",
+        "act-28-s02",
+        "act-28-s03",
+        "act-28-s04"
+      ],
+      "wordCount": 3454
+    },
+    {
+      "actId": "act-29",
+      "actNumber": 29,
+      "title": "Act 29: Gilded Paris",
+      "subtitle": "Chapters 80–82 — The Accusation",
+      "file": "acts/act-29.json",
+      "sceneIds": [
+        "act-29-s01",
+        "act-29-s02",
+        "act-29-s03",
+        "act-29-s04"
+      ],
+      "wordCount": 3971
+    },
+    {
+      "actId": "act-30",
+      "actNumber": 30,
+      "title": "Act 30: The Trap Closes",
+      "subtitle": "Chapters 82–85 — The Burglary (Part II)",
+      "file": "acts/act-30.json",
+      "sceneIds": [
+        "act-30-s01",
+        "act-30-s02",
+        "act-30-s03",
+        "act-30-s04"
+      ],
+      "wordCount": 3599
+    },
+    {
+      "actId": "act-31",
+      "actNumber": 31,
+      "title": "Act 31: The Trap Closes",
+      "subtitle": "Chapters 86–88 — The Trial (Part I)",
+      "file": "acts/act-31.json",
+      "sceneIds": [
+        "act-31-s01",
+        "act-31-s02",
+        "act-31-s03",
+        "act-31-s04"
+      ],
+      "wordCount": 3612
+    },
+    {
+      "actId": "act-32",
+      "actNumber": 32,
+      "title": "Act 32: The Trap Closes",
+      "subtitle": "Chapters 89–92 — The Night",
+      "file": "acts/act-32.json",
+      "sceneIds": [
+        "act-32-s01",
+        "act-32-s02",
+        "act-32-s03",
+        "act-32-s04"
+      ],
+      "wordCount": 3530
+    },
+    {
+      "actId": "act-33",
+      "actNumber": 33,
+      "title": "Act 33: The Trap Closes",
+      "subtitle": "Chapters 93–96 — Valentine",
+      "file": "acts/act-33.json",
+      "sceneIds": [
+        "act-33-s01",
+        "act-33-s02",
+        "act-33-s03",
+        "act-33-s04"
+      ],
+      "wordCount": 3653
+    },
+    {
+      "actId": "act-34",
+      "actNumber": 34,
+      "title": "Act 34: The Trap Closes",
+      "subtitle": "Chapters 97–99 — The Departure for Belgium",
+      "file": "acts/act-34.json",
+      "sceneIds": [
+        "act-34-s01",
+        "act-34-s02",
+        "act-34-s03",
+        "act-34-s04"
+      ],
+      "wordCount": 3671
+    },
+    {
+      "actId": "act-35",
+      "actNumber": 35,
+      "title": "Act 35: The Trap Closes",
+      "subtitle": "Chapters 100–103 — The Apparition",
+      "file": "acts/act-35.json",
+      "sceneIds": [
+        "act-35-s01",
+        "act-35-s02",
+        "act-35-s03",
+        "act-35-s04"
+      ],
+      "wordCount": 3765
+    },
+    {
+      "actId": "act-36",
+      "actNumber": 36,
+      "title": "Act 36: The Reckoning",
+      "subtitle": "Chapters 104–106 — Danglars’ Signature",
+      "file": "acts/act-36.json",
+      "sceneIds": [
+        "act-36-s01",
+        "act-36-s02",
+        "act-36-s03",
+        "act-36-s04"
+      ],
+      "wordCount": 3533
+    },
+    {
+      "actId": "act-37",
+      "actNumber": 37,
+      "title": "Act 37: The Reckoning",
+      "subtitle": "Chapters 106–109 — Dividing the Proceeds (Part II)",
+      "file": "acts/act-37.json",
+      "sceneIds": [
+        "act-37-s01",
+        "act-37-s02",
+        "act-37-s03",
+        "act-37-s04"
+      ],
+      "wordCount": 3585
+    },
+    {
+      "actId": "act-38",
+      "actNumber": 38,
+      "title": "Act 38: The Reckoning",
+      "subtitle": "Chapters 110–112 — The Indictment",
+      "file": "acts/act-38.json",
+      "sceneIds": [
+        "act-38-s01",
+        "act-38-s02",
+        "act-38-s03",
+        "act-38-s04"
+      ],
+      "wordCount": 3592
+    },
+    {
+      "actId": "act-39",
+      "actNumber": 39,
+      "title": "Act 39: The Reckoning",
+      "subtitle": "Chapters 113–116 — The Past",
+      "file": "acts/act-39.json",
+      "sceneIds": [
+        "act-39-s01",
+        "act-39-s02",
+        "act-39-s03",
+        "act-39-s04"
+      ],
+      "wordCount": 3594
+    },
+    {
+      "actId": "act-40",
+      "actNumber": 40,
+      "title": "Act 40: The Reckoning",
+      "subtitle": "Chapter 117 — The Fifth of October (Part I)",
+      "file": "acts/act-40.json",
+      "sceneIds": [
+        "act-40-s01",
+        "act-40-s02"
+      ],
+      "wordCount": 1901
     }
   ]
 }
