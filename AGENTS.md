@@ -15,10 +15,15 @@ Before making architectural or product decisions, read the authoritative specs:
    - Use relative asset paths (`base: './'`) and build-time **Brotli (`br -q 11`)** compression for zero-cost static hosting on Cloudflare Pages (`*.pages.dev`) or GitHub Pages (and future Capacitor `.apk` wrapping).
    - Persist state dual-layer (IndexedDB + compact `<4 KB` LZ-compressed `localStorage` mirror + 1-tap copy/paste recovery code) to defend against iOS Safari 7-day tab eviction.
 
-2. **100% All-English, 100% Silent, Zero Emojis:**
+2. **100% All-English, 100% Silent, Zero Emojis, Editorial Book Typography:**
    - **All-English:** Zero Chinese glosses, zero spelling input boxes.
-   - **Zero Audio:** Never include `<audio>`, Web Speech / TTS, `AudioContext`, or sound effects anywhere—the app must never steal or duck the user's background music. Assist subvocalization visually via plain-letter stress respelling (e.g., `ob·SEE·kwee·us`), not IPA.
+   - **Zero Audio:** Never include `<audio>`, Web Speech / TTS, `AudioContext`, or sound effects anywhere—the app must never steal or duck the user's background music. Assist subvocalization visually via spaced, weighted-syllable typography (`<PronunciationGuide />`, e.g., `ob` **see** `kwee` `us`), **never** IPA, **never** middle-dot chains (`ob·SEE·kwee·us`), and **never** hyphenated ALL-CAPS strings (`ob-SEE-kwee-us`).
    - **Zero Emojis:** Never use Unicode emojis or dingbats as UI icons or decorative chrome. Use **`lucide-react`** (`1.5px` consistent stroke SVG icons) exclusively.
+   - **Editorial Book Craft (Readest / Apple Books / Kindle Word Wise standards):**
+     - **Never join non-parallel UI concepts with middle dots (`·`)** (e.g., never `156 · Ledger`, `Act 1 · Scene 1`, `Scene 2 · Title`, `3 encountered · 0 cold-proofed`). Use real typographic hierarchy: eyebrows, stacked labels, aligned metric columns, and whitespace.
+     - Bundle **`@fontsource-variable/literata`** (book prose) and **`@fontsource-variable/inter`** (UI chrome) locally so the PWA stays 100% offline with authentic book typography.
+     - Render `Prime` inline glosses as **Kindle Word Wise `<ruby>` interlinear glosses** tucked cleanly above the word—never inject parenthetical stress/definition clutter into the middle of narrative sentences.
+     - Keep reading chrome whisper-quiet (borderless top actions, flat tonal surface stepping inspired by Readest, hairline scene progress bar).
 
 3. **Astigmatism-Safe Theme:**
    - Follow OS `prefers-color-scheme` by default (`System`), with manual `System / Light / Dark` selection.
@@ -47,5 +52,5 @@ Before making architectural or product decisions, read the authoritative specs:
 
 ## Working Conventions
 
-- Keep commits clean, atomic, and focused.
+- **Traceable Git History:** Keep commits clean, atomic, and focused, with descriptive multi-line commit bodies recording *what* broke or was corrected, *why* the previous approach failed, and *which guardrail/test* prevents regression. Before changing existing architecture or UI patterns, check `git log` so past corrections are never silently reverted.
 - Run build/typecheck/tests and inspect actual output before claiming anything passes.
