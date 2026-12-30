@@ -132,7 +132,7 @@ export function parseArgs(argv: string[]): CliOptions {
     literaryThinking: 'medium',
     judgeThinking: 'low',
     serviceTier: 'flex',
-    concurrency: 6,
+    concurrency: 2,
     dryRun: false,
     validateOnly: false,
     planOnly: false,
@@ -1820,291 +1820,268 @@ async function compileActs(opts: CliOptions): Promise<void> {
   );
 
   console.log(
-    `GVF Compiler starting: ${targetActs.length} act(s) (of ${fullBookActs.length}), literary=${opts.literaryModel}[${opts.literaryThinking}], judge=${opts.judgeModel}[${opts.judgeThinking}], tier=${opts.serviceTier}, concurrency=${opts.concurrency}, dryRun=${opts.dryRun}`
+    `GVF Compiler starting: ${targetActs.length} act(s) (of ${fullBookActs.length}), literary=${opts.literaryModel}[${opts.literaryThinking}], judge=${opts.judgeModel}[${opts.judgeThinking}], tier=${opts.serviceTier}, dryRun=${opts.dryRun}`
   );
 
-  // Build flat cross-Act scene job queue so slow Flex tails in one Act never stall other Acts
-  interface ActTrackState {
-    actSpec: ActSourceSpec;
-    actFilePath: string;
-    existingScenesById: Map<string, ScenePack>;
-    compiledBySceneId: Map<string, ScenePack>;
-    hadFailure: boolean;
-    saved: boolean;
-  }
-
-  const actStates = new Map<string, ActTrackState>();
-  const sceneJobs: Array<{ actState: ActTrackState; sceneSpec: SceneSourceSpec }> = [];
+  let carryOverWords: string[] = [];
 
   for (const actSpec of targetActs) {
+    console.log(`\nCompiling ${actSpec.title} (${actSpec.scenes.length} scenes)...`);
     const actFilePath = join(actsDir, `${actSpec.actId}.json`);
     const existingAct =
       !opts.force && existsSync(actFilePath)
         ? ActPackSchema.parse(JSON.parse(readFileSync(actFilePath, 'utf-8')))
         : null;
-    const actState: ActTrackState = {
-      actSpec,
-      actFilePath,
-      existingScenesById: new Map((existingAct?.scenes ?? []).map((s) => [s.sceneId, s])),
-      compiledBySceneId: new Map(),
-      hadFailure: false,
-      saved: false,
-    };
-    actStates.set(actSpec.actId, actState);
-    for (const sceneSpec of actSpec.scenes) {
-      sceneJobs.push({ actState, sceneSpec });
-    }
-  }
+    const existingScenesById = new Map(
+      (existingAct?.scenes ?? []).map((s) => [s.sceneId, s])
+    );
 
-  let completedJobs = 0;
-  const totalJobs = sceneJobs.length;
+    const compiledScenes: ScenePack[] = [];
+    let actHadFailure = false;
 
-  await mapConcurrent(sceneJobs, opts.concurrency, async ({ actState, sceneSpec }) => {
-    const { actSpec } = actState;
-    const budget = budgetBySceneId.get(sceneSpec.sceneId)!;
-
-    if (retrySceneFilter && !retrySceneFilter.has(sceneSpec.sceneId)) {
-      const prev = actState.existingScenesById.get(sceneSpec.sceneId);
-      if (prev) {
-        actState.compiledBySceneId.set(sceneSpec.sceneId, prev);
-        completedJobs += 1;
-        return;
-      }
-    }
-
-    try {
-      const rawChapterParagraphs = await fetchChapterPart(
-        sceneSpec.chapterNumber,
-        sceneSpec.partIndex,
-        sceneSpec.partCount
-      );
-
-      let recapBlurb: string;
-      let taggedParagraphs: string[];
-
-      if (opts.dryRun || !ai) {
-        const sampleWords = [
-          ...budget.newWords,
-          ...budget.shortReviewWords,
-          ...budget.crossActReviewWords,
-        ].slice(0, 12);
-        recapBlurb = `${sceneSpec.title} continues the story cleanly.`;
-        taggedParagraphs = rawChapterParagraphs.slice(0, 10).map((p, idx) => {
-          const w = sampleWords[idx % Math.max(1, sampleWords.length)] ?? 'belie';
-          return `${p} He paused with [[a quiet sign -> ${w}]] in his tone.`;
-        });
-      } else {
-        const res = await runLiteraryPass(
-          ai,
-          opts,
-          sceneSpec,
-          rawChapterParagraphs,
-          budget,
-          []
-        );
-        recapBlurb = res.recapBlurb;
-        taggedParagraphs = res.taggedParagraphs;
-      }
-
-      // Pass 2: Deterministic Offset Bridge
-      const extractedParagraphs = taggedParagraphs.map((tp) => extractCandidateSpans(tp));
-      const flatSpans: IndexedRawSpan[] = [];
-      extractedParagraphs.forEach((ep, pIdx) => {
-        for (const span of ep.spans) {
-          flatSpans.push({
-            idx: flatSpans.length,
-            paragraphIdx: pIdx,
-            span,
-            sentenceContext: extractSentenceAround(
-              ep.baseText,
-              span.startOffset,
-              span.endOffset
-            ),
-          });
+    const sceneResults = await mapConcurrent(
+      actSpec.scenes,
+      opts.concurrency,
+      async (sceneSpec) => {
+        const budget = budgetBySceneId.get(sceneSpec.sceneId)!;
+        if (retrySceneFilter && !retrySceneFilter.has(sceneSpec.sceneId)) {
+          const prev = existingScenesById.get(sceneSpec.sceneId);
+          if (prev) {
+            return { ok: true as const, scene: prev, missedNew: [] as string[] };
+          }
         }
-      });
 
-      // Pass 3: Psychometric & Judge Pass (with same-pool decoy bank + defining-vocab repair)
-      const judgeMap =
-        opts.dryRun || !ai
-          ? buildDryRunJudge(flatSpans, budget.samePoolDecoyBank)
-          : await runPsychometricJudgePass(
+        try {
+          const rawChapterParagraphs = await fetchChapterPart(
+            sceneSpec.chapterNumber,
+            sceneSpec.partIndex,
+            sceneSpec.partCount
+          );
+
+          let recapBlurb: string;
+          let taggedParagraphs: string[];
+
+          if (opts.dryRun || !ai) {
+            const sampleWords = [
+              ...budget.newWords,
+              ...budget.shortReviewWords,
+              ...budget.crossActReviewWords,
+            ].slice(0, 12);
+            recapBlurb = `${sceneSpec.title} continues the story cleanly.`;
+            taggedParagraphs = rawChapterParagraphs.slice(0, 10).map((p, idx) => {
+              const w = sampleWords[idx % Math.max(1, sampleWords.length)] ?? 'belie';
+              return `${p} He paused with [[a quiet sign -> ${w}]] in his tone.`;
+            });
+          } else {
+            const res = await runLiteraryPass(
               ai,
               opts,
               sceneSpec,
-              flatSpans,
-              budget.samePoolDecoyBank
+              rawChapterParagraphs,
+              budget,
+              carryOverWords
             );
+            recapBlurb = res.recapBlurb;
+            taggedParagraphs = res.taggedParagraphs;
+          }
 
-      const paragraphs: Paragraph[] = [];
-      const landedInScene = new Set<string>();
-      let acceptedCount = 0;
-
-      for (let pIdx = 0; pIdx < extractedParagraphs.length; pIdx += 1) {
-        const ep = extractedParagraphs[pIdx];
-        const paraSpans = flatSpans.filter((s) => s.paragraphIdx === pIdx);
-        const verifiedSlots: CandidateSlot[] = [];
-
-        for (const item of paraSpans) {
-          const judged = judgeMap.get(item.idx);
-          if (!judged || !judged.accept) continue;
-
-          const lemma = normalizeWordId(judged.lemma || item.span.escalatedPhrase);
-          if (!lemma || lemma.length < 3) continue;
-
-          // Final defining-vocab safety fallback on primeGloss
-          let finalGloss = judged.primeGloss.trim();
-          if (
-            findNonDefiningWords(finalGloss).length > 0 ||
-            finalGloss.length > 18 ||
-            finalGloss.split(/\s+/).length > 2
-          ) {
-            const seedFallback = LEXICON_BY_LEMMA.get(lemma)?.primeGloss;
-            if (seedFallback && findNonDefiningWords(seedFallback).length === 0) {
-              finalGloss = seedFallback;
-            } else {
-              continue;
+          // Pass 2: Deterministic Offset Bridge
+          const extractedParagraphs = taggedParagraphs.map((tp) => extractCandidateSpans(tp));
+          const flatSpans: IndexedRawSpan[] = [];
+          extractedParagraphs.forEach((ep, pIdx) => {
+            for (const span of ep.spans) {
+              flatSpans.push({
+                idx: flatSpans.length,
+                paragraphIdx: pIdx,
+                span,
+                sentenceContext: extractSentenceAround(
+                  ep.baseText,
+                  span.startOffset,
+                  span.endOffset
+                ),
+              });
             }
-          }
-
-          const existingLex = lexiconMap.get(lemma);
-          const poolMeta = TARGET_POOL_BY_LEMMA.get(lemma);
-          const clusterId = VALID_CLUSTER_IDS.has(judged.clusterId)
-            ? judged.clusterId
-            : existingLex?.clusterId ?? poolMeta?.clusterId ?? 'deceit-betrayal';
-
-          const roiRank = existingLex?.roiRank ?? rankAllocator.allocate(lemma);
-
-          if (!existingLex) {
-            lexiconMap.set(lemma, {
-              wordId: lemma,
-              lemma,
-              roiRank,
-              clusterId,
-              wordClass: judged.wordClass,
-              stressGuide: judged.stressGuide.trim(),
-              primeGloss: finalGloss,
-              contrastWord: judged.contrastWord.trim(),
-            });
-          }
-
-          const slotId = `${sceneSpec.sceneId}-p${pIdx}-${verifiedSlots.length}`;
-          const shuffledChips = deterministicShuffle(
-            [
-              { id: 'c1', text: judged.correctChip.trim(), isCorrect: true },
-              { id: 'c2', text: judged.distractor1.trim(), isCorrect: false },
-              { id: 'c3', text: judged.distractor2.trim(), isCorrect: false },
-            ],
-            slotId
-          );
-          const correctChipId = shuffledChips.find((c) => c.isCorrect)?.id ?? 'c1';
-
-          const shuffledWarm2 = sanitizeWarm2Pills(
-            item.span.escalatedPhrase,
-            lemma,
-            judged,
-            budget.samePoolDecoyBank,
-            slotId
-          );
-
-          verifiedSlots.push({
-            slotId,
-            wordId: lemma,
-            lemma,
-            roiRank,
-            clusterId,
-            wordClass: judged.wordClass,
-            startOffset: item.span.startOffset,
-            endOffset: item.span.endOffset,
-            rawPhrase: item.span.rawPhrase,
-            escalatedPhrase: item.span.escalatedPhrase,
-            stressGuide: judged.stressGuide.trim(),
-            primeGloss: finalGloss,
-            whisperNudge: judged.whisperNudge.trim(),
-            promptText: judged.promptText.trim(),
-            chips: shuffledChips,
-            correctChipId,
-            contrastWord: judged.contrastWord.trim(),
-            blurbHit: judged.blurbHit.trim(),
-            blurbMiss: judged.blurbMiss.trim(),
-            warm2Pills: shuffledWarm2,
           });
 
-          landedInScene.add(lemma);
-          acceptedCount += 1;
+          // Pass 3: Psychometric & Judge Pass (with same-pool decoy bank + defining-vocab repair)
+          const judgeMap =
+            opts.dryRun || !ai
+              ? buildDryRunJudge(flatSpans, budget.samePoolDecoyBank)
+              : await runPsychometricJudgePass(
+                  ai,
+                  opts,
+                  sceneSpec,
+                  flatSpans,
+                  budget.samePoolDecoyBank
+                );
+
+          const paragraphs: Paragraph[] = [];
+          const landedInScene = new Set<string>();
+          let acceptedCount = 0;
+
+          for (let pIdx = 0; pIdx < extractedParagraphs.length; pIdx += 1) {
+            const ep = extractedParagraphs[pIdx];
+            const paraSpans = flatSpans.filter((s) => s.paragraphIdx === pIdx);
+            const verifiedSlots: CandidateSlot[] = [];
+
+            for (const item of paraSpans) {
+              const judged = judgeMap.get(item.idx);
+              if (!judged || !judged.accept) continue;
+
+              const lemma = normalizeWordId(judged.lemma || item.span.escalatedPhrase);
+              if (!lemma || lemma.length < 3) continue;
+
+              // Final defining-vocab safety fallback on primeGloss
+              let finalGloss = judged.primeGloss.trim();
+              if (
+                findNonDefiningWords(finalGloss).length > 0 ||
+                finalGloss.length > 18 ||
+                finalGloss.split(/\s+/).length > 2
+              ) {
+                const seedFallback = LEXICON_BY_LEMMA.get(lemma)?.primeGloss;
+                if (seedFallback && findNonDefiningWords(seedFallback).length === 0) {
+                  finalGloss = seedFallback;
+                } else {
+                  continue;
+                }
+              }
+
+              const existingLex = lexiconMap.get(lemma);
+              const poolMeta = TARGET_POOL_BY_LEMMA.get(lemma);
+              const clusterId = VALID_CLUSTER_IDS.has(judged.clusterId)
+                ? judged.clusterId
+                : existingLex?.clusterId ?? poolMeta?.clusterId ?? 'deceit-betrayal';
+
+              const roiRank = existingLex?.roiRank ?? rankAllocator.allocate(lemma);
+
+              if (!existingLex) {
+                lexiconMap.set(lemma, {
+                  wordId: lemma,
+                  lemma,
+                  roiRank,
+                  clusterId,
+                  wordClass: judged.wordClass,
+                  stressGuide: judged.stressGuide.trim(),
+                  primeGloss: finalGloss,
+                  contrastWord: judged.contrastWord.trim(),
+                });
+              }
+
+              const slotId = `${sceneSpec.sceneId}-p${pIdx}-${verifiedSlots.length}`;
+              const shuffledChips = deterministicShuffle(
+                [
+                  { id: 'c1', text: judged.correctChip.trim(), isCorrect: true },
+                  { id: 'c2', text: judged.distractor1.trim(), isCorrect: false },
+                  { id: 'c3', text: judged.distractor2.trim(), isCorrect: false },
+                ],
+                slotId
+              );
+              const correctChipId = shuffledChips.find((c) => c.isCorrect)?.id ?? 'c1';
+
+              const shuffledWarm2 = sanitizeWarm2Pills(
+                item.span.escalatedPhrase,
+                lemma,
+                judged,
+                budget.samePoolDecoyBank,
+                slotId
+              );
+
+              verifiedSlots.push({
+                slotId,
+                wordId: lemma,
+                lemma,
+                roiRank,
+                clusterId,
+                wordClass: judged.wordClass,
+                startOffset: item.span.startOffset,
+                endOffset: item.span.endOffset,
+                rawPhrase: item.span.rawPhrase,
+                escalatedPhrase: item.span.escalatedPhrase,
+                stressGuide: judged.stressGuide.trim(),
+                primeGloss: finalGloss,
+                whisperNudge: judged.whisperNudge.trim(),
+                promptText: judged.promptText.trim(),
+                chips: shuffledChips,
+                correctChipId,
+                contrastWord: judged.contrastWord.trim(),
+                blurbHit: judged.blurbHit.trim(),
+                blurbMiss: judged.blurbMiss.trim(),
+                warm2Pills: shuffledWarm2,
+              });
+
+              landedInScene.add(lemma);
+              acceptedCount += 1;
+            }
+
+            paragraphs.push(
+              ParagraphSchema.parse({
+                paragraphIdx: pIdx,
+                baseText: ep.baseText,
+                slots: verifiedSlots,
+              })
+            );
+          }
+
+          const missedNew = budget.newWords.filter((w) => !landedInScene.has(w));
+          const sceneWordCount = paragraphs.reduce((acc, p) => acc + countWords(p.baseText), 0);
+          const scenePack: ScenePack = {
+            sceneId: sceneSpec.sceneId,
+            actId: sceneSpec.actId,
+            actNumber: sceneSpec.actNumber,
+            sceneNumber: sceneSpec.sceneNumber,
+            globalIndex: sceneSpec.globalIndex,
+            title: sceneSpec.title,
+            chapterSource: sceneSpec.chapterSource,
+            wordCount: sceneWordCount,
+            recapBlurb,
+            wellnessCue: sceneSpec.wellnessCue,
+            nextSceneTitle: sceneSpec.nextSceneTitle,
+            paragraphs,
+            charactersInScene: sceneSpec.focusCharacters,
+          };
+
+          clearSceneFailed(sceneSpec.sceneId);
+          console.log(
+            `  [Compiled] ${sceneSpec.sceneId}: ${sceneWordCount} words, ${acceptedCount}/${flatSpans.length} slots accepted (new landed ${budget.newWords.length - missedNew.length}/${budget.newWords.length})`
+          );
+          return { ok: true as const, scene: scenePack, missedNew };
+        } catch (err) {
+          markSceneFailed(sceneSpec.sceneId, actSpec.actNumber, 'compile', err);
+          console.error(
+            `  [FAILED] ${sceneSpec.sceneId}:`,
+            err instanceof Error ? err.message : err
+          );
+          return { ok: false as const, scene: null, missedNew: [] as string[] };
         }
-
-        paragraphs.push(
-          ParagraphSchema.parse({
-            paragraphIdx: pIdx,
-            baseText: ep.baseText,
-            slots: verifiedSlots,
-          })
-        );
       }
+    );
 
-      const missedNew = budget.newWords.filter((w) => !landedInScene.has(w));
-      const sceneWordCount = paragraphs.reduce((acc, p) => acc + countWords(p.baseText), 0);
-      const scenePack: ScenePack = {
-        sceneId: sceneSpec.sceneId,
-        actId: sceneSpec.actId,
-        actNumber: sceneSpec.actNumber,
-        sceneNumber: sceneSpec.sceneNumber,
-        globalIndex: sceneSpec.globalIndex,
-        title: sceneSpec.title,
-        chapterSource: sceneSpec.chapterSource,
-        wordCount: sceneWordCount,
-        recapBlurb,
-        wellnessCue: sceneSpec.wellnessCue,
-        nextSceneTitle: sceneSpec.nextSceneTitle,
-        paragraphs,
-        charactersInScene: sceneSpec.focusCharacters,
-      };
-
-      clearSceneFailed(sceneSpec.sceneId);
-      actState.compiledBySceneId.set(sceneSpec.sceneId, scenePack);
-      completedJobs += 1;
-      console.log(
-        `  [Compiled ${completedJobs}/${totalJobs}] ${sceneSpec.sceneId}: ${sceneWordCount} words, ${acceptedCount}/${flatSpans.length} slots (new ${budget.newWords.length - missedNew.length}/${budget.newWords.length})`
-      );
-
-      // Persist Act immediately once all of its scenes are complete
-      if (
-        !actState.saved &&
-        !actState.hadFailure &&
-        actState.compiledBySceneId.size === actSpec.scenes.length
-      ) {
-        const orderedScenes = actSpec.scenes.map(
-          (s) => actState.compiledBySceneId.get(s.sceneId)!
-        );
-        const validatedAct = ActPackSchema.parse({
-          actId: actSpec.actId,
-          actNumber: actSpec.actNumber,
-          title: actSpec.title,
-          subtitle: actSpec.subtitle,
-          scenes: orderedScenes,
-        });
-        writeFileSync(actState.actFilePath, JSON.stringify(validatedAct, null, 2), 'utf-8');
-        actState.saved = true;
-        console.log(
-          `  [Saved Act] ${actSpec.actId}.json | Progress ${completedJobs}/${totalJobs} scenes | API calls=${sessionCalls}, cost=$${sessionCostUsd.toFixed(4)}`
-        );
+    const actMissedNew: string[] = [];
+    for (const r of sceneResults) {
+      if (r.ok && r.scene) {
+        compiledScenes.push(r.scene);
+        actMissedNew.push(...r.missedNew);
+      } else {
+        actHadFailure = true;
       }
-    } catch (err) {
-      actState.hadFailure = true;
-      completedJobs += 1;
-      markSceneFailed(sceneSpec.sceneId, actSpec.actNumber, 'compile', err);
-      console.error(
-        `  [FAILED ${completedJobs}/${totalJobs}] ${sceneSpec.sceneId}:`,
-        err instanceof Error ? err.message : err
-      );
     }
-  });
+    carryOverWords = [...new Set(actMissedNew)].slice(0, 6);
 
-  for (const actState of actStates.values()) {
-    if (!actState.saved) {
+    if (!actHadFailure && compiledScenes.length === actSpec.scenes.length) {
+      const validatedAct = ActPackSchema.parse({
+        actId: actSpec.actId,
+        actNumber: actSpec.actNumber,
+        title: actSpec.title,
+        subtitle: actSpec.subtitle,
+        scenes: compiledScenes,
+      });
+      writeFileSync(actFilePath, JSON.stringify(validatedAct, null, 2), 'utf-8');
+      console.log(
+        `  [Saved] ${actSpec.actId}.json | Session API calls=${sessionCalls}, cost=$${sessionCostUsd.toFixed(4)}`
+      );
+    } else {
       console.warn(
-        `  [Incomplete Act] ${actState.actSpec.actId} had failed scene(s); run --retry-failed to resume cleanly.`
+        `  [Incomplete Act] ${actSpec.actId} had failed scene(s); run --retry-failed to resume cleanly.`
       );
     }
   }
