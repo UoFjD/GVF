@@ -54,7 +54,7 @@ export function TopBar({
         top: 0,
         zIndex: 20,
         background: 'var(--bg-page)',
-        padding: '10px 18px 11px',
+        padding: 'calc(10px + var(--safe-top)) clamp(14px, 4vw, 18px) 11px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -210,7 +210,7 @@ export function TopBar({
             style={{
               position: 'fixed',
               inset: 0,
-              top: '52px',
+              top: 'calc(52px + var(--safe-top))',
               zIndex: 24,
               background: 'rgba(15, 14, 12, 0.35)',
             }}

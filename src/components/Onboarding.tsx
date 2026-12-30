@@ -19,9 +19,10 @@ export function Onboarding({
     <main
       className="app-shell scene-enter"
       style={{
-        padding: '72px 28px 48px',
+        padding:
+          'calc(44px + var(--safe-top)) clamp(20px, 6vw, 28px) calc(36px + var(--safe-bottom))',
         justifyContent: 'space-between',
-        gap: '48px',
+        gap: 'clamp(28px, 6vh, 48px)',
       }}
     >
       <header style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

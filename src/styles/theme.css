@@ -27,6 +27,7 @@
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 
   --reader-max-w: 440px;
+  --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
   /* Restrained editorial motion tokens (Apple Books / Readest / Emil Kowalski: zero bounce) */
@@ -103,6 +104,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 body {
@@ -121,6 +123,7 @@ button {
   background: none;
   border: none;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .app-shell {
@@ -131,12 +134,13 @@ button {
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow-x: clip;
 }
 
-/* Editorial book typography — generous leading gives Kindle Word Wise ruby glosses air */
+/* Editorial book typography — generous leading gives Kindle Word Wise glosses air */
 .novel-prose {
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: clamp(17.5px, 4.6vw, 19px);
   line-height: 1.94;
   letter-spacing: 0.004em;
   color: var(--text-primary);

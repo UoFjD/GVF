@@ -285,7 +285,7 @@ export function LedgerDrawer({
       >
         <header
           style={{
-            padding: '16px 20px 12px',
+            padding: 'calc(16px + var(--safe-top)) 20px 12px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -489,7 +489,9 @@ export function LedgerDrawer({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '10px 14px',
+                  flexWrap: 'wrap',
+                  gap: '8px',
+                  padding: '10px 12px',
                   borderRadius: '12px',
                   background: 'var(--bg-surface)',
                 }}
@@ -546,9 +548,9 @@ export function LedgerDrawer({
                             alignItems: 'center',
                             justifyContent: 'center',
                             gap: '4px',
-                            padding: '6px 9px',
+                            padding: '6px 7px',
                             borderRadius: '7px',
-                            fontSize: '12px',
+                            fontSize: '11.5px',
                             background: 'transparent',
                             color: theme === val ? 'var(--text-primary)' : 'var(--text-muted)',
                             fontWeight: theme === val ? 600 : 400,
@@ -1022,7 +1024,7 @@ export function LedgerDrawer({
                     borderRadius: '10px',
                     background: 'var(--bg-page)',
                     border: '1px solid var(--border-subtle)',
-                    fontSize: '12.5px',
+                    fontSize: '16px',
                     fontFamily: 'var(--font-mono)',
                     resize: 'vertical',
                   }}

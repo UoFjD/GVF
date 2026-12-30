@@ -339,7 +339,7 @@ export function ReaderView({
       key={resolvedScene.scene.sceneId}
       className="scene-enter"
       style={{
-        padding: '28px 24px 0',
+        padding: '28px clamp(16px, 5.5vw, 24px) 0',
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
@@ -453,7 +453,7 @@ export function ReaderView({
           aria-label={`Character reminder: ${activeCharacter.info.name}`}
           style={{
             position: 'sticky',
-            top: '56px',
+            top: 'calc(56px + var(--safe-top))',
             zIndex: 15,
             marginBottom: '18px',
             padding: '13px 15px',
