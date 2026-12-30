@@ -211,6 +211,7 @@ export function LedgerDrawer({
           <button
             key={`${passage.id}-${hl.wordId}-${hl.startOffset}`}
             type="button"
+            className="tactile-press"
             onClick={() =>
               setActiveXRayWord({
                 wordId: hl.wordId,
@@ -318,6 +319,7 @@ export function LedgerDrawer({
           </h2>
           <button
             type="button"
+            className="tactile-press"
             onClick={onClose}
             aria-label="Close Ledger"
             style={{
@@ -413,7 +415,10 @@ export function LedgerDrawer({
           }}
         >
           {tab === 'territory' && (
-            <>
+            <div
+              className="card-reveal"
+              style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}
+            >
               <div
                 style={{
                   display: 'grid',
@@ -508,41 +513,77 @@ export function LedgerDrawer({
                 <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-secondary)' }}>
                   Appearance
                 </span>
-                <div style={{ display: 'flex', gap: '4px' }}>
-                  {(
-                    [
-                      ['system', 'System', Monitor],
-                      ['light', 'Light', Sun],
-                      ['dark', 'Dark', Moon],
-                    ] as const
-                  ).map(([val, label, Icon]) => (
-                    <button
-                      key={val}
-                      type="button"
-                      aria-pressed={theme === val}
-                      onClick={() => onChangeTheme(val)}
+                {(() => {
+                  const opts = [
+                    ['system', 'System', Monitor],
+                    ['light', 'Light', Sun],
+                    ['dark', 'Dark', Moon],
+                  ] as const;
+                  const activeThemeIdx = Math.max(
+                    0,
+                    opts.findIndex(([val]) => val === theme)
+                  );
+                  return (
+                    <div
                       style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        padding: '6px 10px',
-                        borderRadius: '8px',
-                        fontSize: '12px',
-                        background: theme === val ? 'var(--bg-page)' : 'transparent',
-                        color: theme === val ? 'var(--text-primary)' : 'var(--text-muted)',
-                        fontWeight: theme === val ? 600 : 400,
+                        position: 'relative',
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(3, 1fr)',
+                        padding: '2px',
+                        borderRadius: '9px',
+                        background: 'var(--bg-elevated)',
                       }}
                     >
-                      <Icon size={13} strokeWidth={1.6} />
-                      <span>{label}</span>
-                    </button>
-                  ))}
-                </div>
+                      <div
+                        aria-hidden="true"
+                        className="segmented-thumb"
+                        style={{
+                          position: 'absolute',
+                          top: '2px',
+                          bottom: '2px',
+                          left: '2px',
+                          width: 'calc((100% - 4px) / 3)',
+                          borderRadius: '7px',
+                          background: 'var(--bg-page)',
+                          transform: `translateX(${activeThemeIdx * 100}%)`,
+                          pointerEvents: 'none',
+                        }}
+                      />
+                      {opts.map(([val, label, Icon]) => (
+                        <button
+                          key={val}
+                          type="button"
+                          aria-pressed={theme === val}
+                          onClick={() => onChangeTheme(val)}
+                          style={{
+                            position: 'relative',
+                            zIndex: 1,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '4px',
+                            padding: '6px 9px',
+                            borderRadius: '7px',
+                            fontSize: '12px',
+                            background: 'transparent',
+                            color: theme === val ? 'var(--text-primary)' : 'var(--text-muted)',
+                            fontWeight: theme === val ? 600 : 400,
+                            transition: 'color 160ms ease',
+                          }}
+                        >
+                          <Icon size={13} strokeWidth={1.6} />
+                          <span>{label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  );
+                })()}
               </section>
 
               {canLaunchCashOut && (
                 <button
                   type="button"
+                  className="tactile-press"
                   onClick={() => {
                     onClose();
                     onLaunchCashOut();
@@ -572,7 +613,7 @@ export function LedgerDrawer({
                 onSelectCluster={setSelectedClusterId}
                 totalWarm={totalWarm}
               />
-            </>
+            </div>
           )}
 
           {tab === 'cold' && (
@@ -811,13 +852,22 @@ export function LedgerDrawer({
           )}
 
           {tab === 'xray' && (
-            <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <section
+              className="card-reveal"
+              style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
+            >
               {activeXRayWord && (
                 <div
+                  key={activeXRayWord.wordId}
+                  className="card-reveal"
                   style={{
+                    position: 'sticky',
+                    top: 0,
+                    zIndex: 4,
                     padding: '14px 16px',
                     borderRadius: '12px',
                     background: 'var(--bg-elevated)',
+                    border: '1px solid var(--border-subtle)',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '8px',
@@ -829,6 +879,7 @@ export function LedgerDrawer({
                     </strong>
                     <button
                       type="button"
+                      className="tactile-press"
                       onClick={() => setActiveXRayWord(null)}
                       aria-label="Close X-Ray word"
                     >
@@ -853,6 +904,7 @@ export function LedgerDrawer({
                   {activeXRayWord.firstSceneId && (
                     <button
                       type="button"
+                      className="tactile-press"
                       onClick={() => {
                         onJumpToScene(activeXRayWord.firstSceneId!);
                         onClose();
@@ -926,7 +978,10 @@ export function LedgerDrawer({
           )}
 
           {tab === 'backup' && (
-            <section style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <section
+              className="card-reveal"
+              style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}
+            >
               <div
                 style={{
                   padding: '16px',
@@ -940,6 +995,7 @@ export function LedgerDrawer({
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <button
                     type="button"
+                    className="tactile-press"
                     onClick={() => {
                       void handleCopyCode();
                     }}
@@ -973,6 +1029,7 @@ export function LedgerDrawer({
                   </button>
                   <button
                     type="button"
+                    className="tactile-press"
                     onClick={handleDownloadJson}
                     style={{
                       padding: '10px 14px',
@@ -1008,6 +1065,7 @@ export function LedgerDrawer({
 
                 <button
                   type="button"
+                  className="tactile-press"
                   disabled={!pasteInput.trim()}
                   onClick={() => {
                     void handleRestoreCode();
@@ -1031,7 +1089,11 @@ export function LedgerDrawer({
                 </button>
 
                 {importStatus && (
-                  <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--accent-ink)' }}>
+                  <p
+                    key={importStatus}
+                    className="card-reveal"
+                    style={{ margin: 0, fontSize: '12.5px', color: 'var(--accent-ink)' }}
+                  >
                     {importStatus}
                   </p>
                 )}
