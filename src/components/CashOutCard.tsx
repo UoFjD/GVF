@@ -137,6 +137,7 @@ export function CashOutCard({
           >
             <button
               type="button"
+              className="tactile-press"
               onClick={onContinue}
               style={{
                 width: '100%',
@@ -160,6 +161,7 @@ export function CashOutCard({
             {sessionItems.length > 0 && (
               <button
                 type="button"
+                className="tactile-press"
                 onClick={() => setStarted(true)}
                 style={{
                   width: '100%',
@@ -311,6 +313,7 @@ export function CashOutCard({
               <button
                 key={opt.id}
                 type="button"
+                className="tactile-press"
                 onClick={() => toggleOption(opt.id)}
                 style={{
                   minHeight: '44px',
@@ -322,6 +325,7 @@ export function CashOutCard({
                   fontSize: '14.5px',
                   fontWeight: isSelected || (checked && isCorrectOpt) ? 600 : 400,
                   color: 'var(--text-primary)',
+                  transition: 'background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-editorial)',
                 }}
               >
                 {opt.word}
@@ -334,6 +338,7 @@ export function CashOutCard({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <button
               type="button"
+              className="tactile-press"
               onClick={onContinue}
               style={{ fontSize: '13px', color: 'var(--text-muted)' }}
             >
@@ -341,6 +346,7 @@ export function CashOutCard({
             </button>
             <button
               type="button"
+              className="tactile-press"
               disabled={selectedIds.length !== requiredCount}
               onClick={() => setChecked(true)}
               style={{
@@ -357,7 +363,7 @@ export function CashOutCard({
             </button>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div className="card-reveal" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div
               style={{
                 padding: '12px 14px',
@@ -414,6 +420,7 @@ export function CashOutCard({
 
             <button
               type="button"
+              className="tactile-press"
               onClick={handleNext}
               style={{
                 width: '100%',

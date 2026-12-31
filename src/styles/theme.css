@@ -206,7 +206,17 @@ button {
   text-decoration: underline dotted var(--accent);
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
-  transition: color var(--dur-press) ease, opacity var(--dur-press) ease;
+  border-radius: 4px;
+  transition:
+    color var(--dur-press) ease,
+    background-color var(--dur-press) ease,
+    opacity var(--dur-press) ease;
+}
+
+.slot-inline-recall-word:hover,
+.slot-inline-recall-word:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
 }
 
 .slot-inline-recall-word:active {
@@ -216,6 +226,7 @@ button {
 .slot-inline-recall-resolved {
   color: var(--text-primary);
   font-weight: 500;
+  transition: color var(--dur-enter) ease;
 }
 
 /* Restrained editorial micro-interactions */
@@ -275,12 +286,32 @@ button {
   }
 }
 
+@keyframes popover-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
 @keyframes backdrop-enter {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes backdrop-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -304,6 +335,52 @@ button {
   }
 }
 
+@keyframes gloss-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes paragraph-unlock {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-swap {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes inline-collapse-out {
+  from {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
 .scene-enter {
   animation: scene-enter 210ms var(--ease-editorial) both;
 }
@@ -322,8 +399,19 @@ button {
   animation: popover-enter 160ms var(--ease-editorial) both;
 }
 
+.popover-exit {
+  transform-origin: top center;
+  animation: popover-exit 140ms var(--ease-editorial) both;
+  pointer-events: none;
+}
+
 .sheet-backdrop {
   animation: backdrop-enter 170ms ease-out both;
+}
+
+.sheet-backdrop-exit {
+  animation: backdrop-exit 140ms ease-out both;
+  pointer-events: none;
 }
 
 .sheet-panel {
@@ -332,6 +420,36 @@ button {
 
 .ink-settle {
   animation: ink-settle 200ms ease-out both;
+}
+
+.gloss-rise {
+  animation: gloss-rise 180ms var(--ease-editorial) both;
+}
+
+.paragraph-unlock {
+  animation: paragraph-unlock 220ms var(--ease-editorial) both;
+}
+
+.icon-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: icon-swap 160ms var(--ease-editorial) both;
+}
+
+.inline-collapse {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+.inline-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.inline-collapse--exiting {
+  animation: inline-collapse-out 170ms var(--ease-editorial) both;
+  pointer-events: none;
 }
 
 .segmented-thumb {
@@ -361,8 +479,13 @@ button {
   .card-reveal,
   .card-exit,
   .popover-enter,
+  .popover-exit,
   .sheet-panel,
-  .ink-settle {
+  .ink-settle,
+  .gloss-rise,
+  .paragraph-unlock,
+  .icon-swap,
+  .inline-collapse--exiting {
     animation: backdrop-enter 100ms linear both;
   }
 }
@@ -392,6 +515,18 @@ button {
   letter-spacing: inherit;
   border-bottom: 1px dashed var(--border-strong);
   cursor: pointer;
+  border-radius: 3px;
+  transition: background-color var(--dur-press) ease, opacity var(--dur-press) ease;
+}
+
+.character-pill:hover,
+.character-pill:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.character-pill:active {
+  opacity: 0.72;
 }
 
 /* Breathing Landing wrapper: vertical dead-stop + sibling touch-inert bottom cushion */

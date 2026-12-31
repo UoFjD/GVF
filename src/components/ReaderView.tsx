@@ -127,7 +127,10 @@ export function ReaderView({
 }: ReaderViewProps) {
   const [resolvedSlotIds, setResolvedSlotIds] = useState<Set<string>>(() => new Set());
   const [activeEcho, setActiveEcho] = useState<ActiveEchoWhisper | null>(null);
+  const [echoExiting, setEchoExiting] = useState(false);
   const [activeInlineRecall, setActiveInlineRecall] = useState<ActiveInlineRecall | null>(null);
+  const [inlineRecallExiting, setInlineRecallExiting] = useState(false);
+  const [recapExiting, setRecapExiting] = useState(false);
   const [inlineRecallResults, setInlineRecallResults] = useState<
     Map<string, 'got_it' | 'missed_it' | 'already_known'>
   >(() => new Map());
@@ -140,6 +143,44 @@ export function ReaderView({
   const paraRefs = useRef<Map<number, HTMLElement>>(new Map());
   const restoredSceneIdRef = useRef<string | null>(null);
   const backSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const initialVisibleCountRef = useRef<number | null>(null);
+
+  const dismissInlineRecall = () => {
+    if (!activeInlineRecall || inlineRecallExiting) return;
+    setInlineRecallExiting(true);
+  };
+
+  const dismissEcho = () => {
+    if (!activeEcho || echoExiting) return;
+    setEchoExiting(true);
+  };
+
+  useEffect(() => {
+    if (!inlineRecallExiting) return;
+    const t = window.setTimeout(() => {
+      setActiveInlineRecall(null);
+      setInlineRecallExiting(false);
+    }, 175);
+    return () => window.clearTimeout(t);
+  }, [inlineRecallExiting]);
+
+  useEffect(() => {
+    if (!echoExiting) return;
+    const t = window.setTimeout(() => {
+      setActiveEcho(null);
+      setEchoExiting(false);
+    }, 175);
+    return () => window.clearTimeout(t);
+  }, [echoExiting]);
+
+  useEffect(() => {
+    if (!recapExiting) return;
+    const t = window.setTimeout(() => {
+      setRecapExiting(false);
+      onDismissRecap();
+    }, 175);
+    return () => window.clearTimeout(t);
+  }, [recapExiting, onDismissRecap]);
 
   const handleSelectCharacter = (char: CharacterInfo) => {
     setCharacterExiting(false);
@@ -187,11 +228,15 @@ export function ReaderView({
   useEffect(() => {
     setResolvedSlotIds(new Set());
     setActiveEcho(null);
+    setEchoExiting(false);
     setActiveInlineRecall(null);
+    setInlineRecallExiting(false);
+    setRecapExiting(false);
     setInlineRecallResults(new Map());
     setRetiredEchoIds(new Set());
     setActiveCharacter(null);
     setCharacterExiting(false);
+    initialVisibleCountRef.current = null;
   }, [resolvedScene.scene.sceneId]);
 
   // Restore scroll bookmark ONCE per sceneId (prevents scroll-fighting loop on mobile)
@@ -258,6 +303,10 @@ export function ReaderView({
     };
   }, [resolvedScene.paragraphs, resolvedSlotIds]);
 
+  if (initialVisibleCountRef.current === null) {
+    initialVisibleCountRef.current = visibleParagraphs.length;
+  }
+
   const handleIgnitionDone = (payload: IgnitionResolutionPayload) => {
     setResolvedSlotIds((prev) => {
       const next = new Set(prev);
@@ -323,13 +372,14 @@ export function ReaderView({
         );
       } else if (mode === 'inline_recall') {
         const result = inlineRecallResults.get(slot.slotId);
-        const isRevealedHere = activeInlineRecall?.slot.slotId === slot.slotId;
+        const isRevealedHere =
+          activeInlineRecall?.slot.slotId === slot.slotId && !inlineRecallExiting;
         if (isRevealedHere || result === 'missed_it') {
           nodes.push(
             <span key={slot.slotId} className="slot-prime-wrap">
               <span className="slot-prime-word ink-settle">{slot.escalatedPhrase}</span>
               <span
-                className="slot-prime-gloss ink-settle"
+                className="slot-prime-gloss gloss-rise"
                 aria-label={`Revealed gloss: ${slot.primeGloss}`}
               >
                 {slot.primeGloss}
@@ -351,6 +401,8 @@ export function ReaderView({
               aria-label={`Reveal meaning of ${slot.escalatedPhrase}`}
               onClick={() => {
                 setActiveEcho(null);
+                setEchoExiting(false);
+                setInlineRecallExiting(false);
                 setActiveInlineRecall({
                   slot,
                   paragraphIdx: rp.paragraph.paragraphIdx,
@@ -370,6 +422,8 @@ export function ReaderView({
             className="slot-echo-word"
             onClick={() => {
               setActiveInlineRecall(null);
+              setInlineRecallExiting(false);
+              setEchoExiting(false);
               setActiveEcho({ slot, paragraphIdx: rp.paragraph.paragraphIdx });
               onEchoPeek(slot.wordId);
             }}
@@ -410,52 +464,60 @@ export function ReaderView({
       }}
     >
       {showRecapBanner && (
-        <aside
-          className="card-reveal"
-          aria-label="Story recap"
-          style={{
-            marginBottom: '24px',
-            padding: '14px 16px',
-            borderRadius: '12px',
-            background: 'var(--bg-surface)',
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: '12px',
-          }}
+        <div
+          className={recapExiting ? 'inline-collapse inline-collapse--exiting' : 'inline-collapse'}
+          aria-hidden={recapExiting || undefined}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <span
+          <div className="inline-collapse-inner">
+            <aside
+              className="card-reveal"
+              aria-label="Story recap"
               style={{
-                fontSize: '11px',
-                fontWeight: 600,
-                letterSpacing: '0.09em',
-                textTransform: 'uppercase',
-                color: 'var(--accent)',
+                marginBottom: '24px',
+                padding: '14px 16px',
+                borderRadius: '12px',
+                background: 'var(--bg-surface)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'space-between',
+                gap: '12px',
               }}
             >
-              Previously
-            </span>
-            <p
-              style={{
-                margin: 0,
-                fontSize: '13.5px',
-                lineHeight: 1.55,
-                color: 'var(--text-secondary)',
-              }}
-            >
-              {resolvedScene.scene.recapBlurb}
-            </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    letterSpacing: '0.09em',
+                    textTransform: 'uppercase',
+                    color: 'var(--accent)',
+                  }}
+                >
+                  Previously
+                </span>
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: '13.5px',
+                    lineHeight: 1.55,
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  {resolvedScene.scene.recapBlurb}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="tactile-press"
+                onClick={() => setRecapExiting(true)}
+                aria-label="Dismiss recap"
+                style={{ color: 'var(--text-muted)', padding: '2px' }}
+              >
+                <X size={15} strokeWidth={1.6} />
+              </button>
+            </aside>
           </div>
-          <button
-            type="button"
-            onClick={onDismissRecap}
-            aria-label="Dismiss recap"
-            style={{ color: 'var(--text-muted)', padding: '2px' }}
-          >
-            <X size={15} strokeWidth={1.6} />
-          </button>
-        </aside>
+        </div>
       )}
 
       <header
@@ -581,9 +643,14 @@ export function ReaderView({
               ? activeInlineRecall
               : null;
 
+          const isNewlyUnlocked =
+            initialVisibleCountRef.current !== null &&
+            rp.paragraph.paragraphIdx >= initialVisibleCountRef.current;
+
           return (
             <section
               key={rp.paragraph.paragraphIdx}
+              className={isNewlyUnlocked ? 'paragraph-unlock' : undefined}
               data-para-idx={rp.paragraph.paragraphIdx}
               ref={(el) => {
                 if (el) {
@@ -596,187 +663,213 @@ export function ReaderView({
               <p>{renderParagraphSegments(rp)}</p>
 
               {inlineRecallHere && (
-                <aside
-                  className="card-reveal"
-                  aria-label={`Inline recall for ${inlineRecallHere.slot.lemma}`}
-                  style={{
-                    margin: '-4px 0 20px',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: 'var(--bg-surface)',
-                    fontFamily: 'var(--font-sans)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '10px',
-                  }}
+                <div
+                  key={inlineRecallHere.slot.slotId}
+                  className={
+                    inlineRecallExiting
+                      ? 'inline-collapse inline-collapse--exiting'
+                      : 'inline-collapse'
+                  }
+                  aria-hidden={inlineRecallExiting || undefined}
                 >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'flex-start',
-                      justifyContent: 'space-between',
-                      gap: '10px',
-                    }}
-                  >
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  <div className="inline-collapse-inner">
+                    <aside
+                      className="card-reveal"
+                      aria-label={`Inline recall for ${inlineRecallHere.slot.lemma}`}
+                      style={{
+                        margin: '-4px 0 20px',
+                        padding: '12px 14px',
+                        borderRadius: '12px',
+                        background: 'var(--bg-surface)',
+                        fontFamily: 'var(--font-sans)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '10px',
+                      }}
+                    >
                       <div
                         style={{
                           display: 'flex',
-                          alignItems: 'baseline',
+                          alignItems: 'flex-start',
+                          justifyContent: 'space-between',
                           gap: '10px',
+                        }}
+                      >
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                          <div
+                            style={{
+                              display: 'flex',
+                              alignItems: 'baseline',
+                              gap: '10px',
+                              flexWrap: 'wrap',
+                            }}
+                          >
+                            <strong
+                              style={{
+                                fontFamily: 'var(--font-serif)',
+                                fontSize: '16px',
+                                color: 'var(--text-primary)',
+                              }}
+                            >
+                              {inlineRecallHere.slot.escalatedPhrase}
+                            </strong>
+                            <PronunciationGuide guide={inlineRecallHere.slot.stressGuide} />
+                          </div>
+                          <span style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
+                            {inlineRecallHere.slot.primeGloss} — &ldquo;{inlineRecallHere.slot.rawPhrase}&rdquo;
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="tactile-press"
+                          onClick={dismissInlineRecall}
+                          aria-label="Close inline reveal"
+                          style={{ color: 'var(--text-muted)', padding: '2px' }}
+                        >
+                          <X size={14} strokeWidth={1.6} />
+                        </button>
+                      </div>
+
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
                           flexWrap: 'wrap',
                         }}
                       >
-                        <strong
-                          style={{
-                            fontFamily: 'var(--font-serif)',
-                            fontSize: '16px',
-                            color: 'var(--text-primary)',
-                          }}
-                        >
-                          {inlineRecallHere.slot.escalatedPhrase}
-                        </strong>
-                        <PronunciationGuide guide={inlineRecallHere.slot.stressGuide} />
+                        {(
+                          [
+                            { outcome: 'got_it', label: 'Got it', Icon: Check, accent: true },
+                            { outcome: 'missed_it', label: 'Missed it', Icon: RotateCcw, accent: false },
+                            { outcome: 'already_known', label: 'Already known', Icon: CheckCheck, accent: false },
+                          ] as const
+                        ).map(({ outcome, label, Icon, accent }) => (
+                          <button
+                            key={outcome}
+                            type="button"
+                            className="tactile-press"
+                            onClick={() => {
+                              setInlineRecallResults((prev) => {
+                                const next = new Map(prev);
+                                next.set(inlineRecallHere.slot.slotId, outcome);
+                                return next;
+                              });
+                              onInlineRecallResolved?.({
+                                slotId: inlineRecallHere.slot.slotId,
+                                wordId: inlineRecallHere.slot.wordId,
+                                clusterId: inlineRecallHere.slot.clusterId,
+                                outcome,
+                                sentence: inlineRecallHere.sentence,
+                              });
+                              dismissInlineRecall();
+                            }}
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '5px',
+                              padding: '7px 11px',
+                              borderRadius: '9px',
+                              background: accent ? 'var(--accent-soft)' : 'var(--bg-chip)',
+                              color: accent ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                              fontSize: '12.5px',
+                              fontWeight: 500,
+                            }}
+                          >
+                            <Icon size={13} strokeWidth={1.65} />
+                            <span>{label}</span>
+                          </button>
+                        ))}
                       </div>
-                      <span style={{ fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-                        {inlineRecallHere.slot.primeGloss} — &ldquo;{inlineRecallHere.slot.rawPhrase}&rdquo;
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="tactile-press"
-                      onClick={() => setActiveInlineRecall(null)}
-                      aria-label="Close inline reveal"
-                      style={{ color: 'var(--text-muted)', padding: '2px' }}
-                    >
-                      <X size={14} strokeWidth={1.6} />
-                    </button>
+                    </aside>
                   </div>
-
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      flexWrap: 'wrap',
-                    }}
-                  >
-                    {(
-                      [
-                        { outcome: 'got_it', label: 'Got it', Icon: Check, accent: true },
-                        { outcome: 'missed_it', label: 'Missed it', Icon: RotateCcw, accent: false },
-                        { outcome: 'already_known', label: 'Already known', Icon: CheckCheck, accent: false },
-                      ] as const
-                    ).map(({ outcome, label, Icon, accent }) => (
-                      <button
-                        key={outcome}
-                        type="button"
-                        className="tactile-press"
-                        onClick={() => {
-                          setInlineRecallResults((prev) => {
-                            const next = new Map(prev);
-                            next.set(inlineRecallHere.slot.slotId, outcome);
-                            return next;
-                          });
-                          onInlineRecallResolved?.({
-                            slotId: inlineRecallHere.slot.slotId,
-                            wordId: inlineRecallHere.slot.wordId,
-                            clusterId: inlineRecallHere.slot.clusterId,
-                            outcome,
-                            sentence: inlineRecallHere.sentence,
-                          });
-                          setActiveInlineRecall(null);
-                        }}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          padding: '7px 11px',
-                          borderRadius: '9px',
-                          background: accent ? 'var(--accent-soft)' : 'var(--bg-chip)',
-                          color: accent ? 'var(--accent-ink)' : 'var(--text-secondary)',
-                          fontSize: '12.5px',
-                          fontWeight: 500,
-                        }}
-                      >
-                        <Icon size={13} strokeWidth={1.65} />
-                        <span>{label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </aside>
+                </div>
               )}
 
               {echoWhisperHere && (
-                <aside
-                  className="card-reveal"
-                  aria-label={`Echo whisper for ${echoWhisperHere.lemma}`}
-                  style={{
-                    margin: '-4px 0 20px',
-                    padding: '12px 14px',
-                    borderRadius: '12px',
-                    background: 'var(--bg-surface)',
-                    fontFamily: 'var(--font-sans)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '12px',
-                    flexWrap: 'wrap',
-                  }}
+                <div
+                  key={echoWhisperHere.slotId}
+                  className={
+                    echoExiting
+                      ? 'inline-collapse inline-collapse--exiting'
+                      : 'inline-collapse'
+                  }
+                  aria-hidden={echoExiting || undefined}
                 >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
-                      <strong
-                        style={{
-                          fontFamily: 'var(--font-serif)',
-                          fontSize: '16px',
-                          color: 'var(--text-primary)',
-                        }}
-                      >
-                        {echoWhisperHere.escalatedPhrase}
-                      </strong>
-                      <PronunciationGuide guide={echoWhisperHere.stressGuide} />
-                    </div>
-                    <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                      &ldquo;{echoWhisperHere.rawPhrase}&rdquo;
-                    </span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <button
-                      type="button"
-                      disabled={retiredEchoIds.has(echoWhisperHere.wordId)}
-                      onClick={() => {
-                        setRetiredEchoIds((prev) => new Set(prev).add(echoWhisperHere.wordId));
-                        onKnowIt(echoWhisperHere.wordId);
-                      }}
+                  <div className="inline-collapse-inner">
+                    <aside
+                      className="card-reveal"
+                      aria-label={`Echo whisper for ${echoWhisperHere.lemma}`}
                       style={{
-                        display: 'inline-flex',
+                        margin: '-4px 0 20px',
+                        padding: '12px 14px',
+                        borderRadius: '12px',
+                        background: 'var(--bg-surface)',
+                        fontFamily: 'var(--font-sans)',
+                        display: 'flex',
                         alignItems: 'center',
-                        gap: '4px',
-                        padding: '5px 8px',
-                        borderRadius: '8px',
-                        background: 'var(--bg-chip)',
-                        fontSize: '12px',
-                        color: 'var(--text-secondary)',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                        flexWrap: 'wrap',
                       }}
                     >
-                      <Check size={12} strokeWidth={1.7} />
-                      <span>
-                        {retiredEchoIds.has(echoWhisperHere.wordId)
-                          ? 'Retired'
-                          : 'Know it'}
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveEcho(null)}
-                      aria-label="Close echo whisper"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
-                      <X size={14} strokeWidth={1.6} />
-                    </button>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+                          <strong
+                            style={{
+                              fontFamily: 'var(--font-serif)',
+                              fontSize: '16px',
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            {echoWhisperHere.escalatedPhrase}
+                          </strong>
+                          <PronunciationGuide guide={echoWhisperHere.stressGuide} />
+                        </div>
+                        <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+                          &ldquo;{echoWhisperHere.rawPhrase}&rdquo;
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <button
+                          type="button"
+                          className="tactile-press"
+                          disabled={retiredEchoIds.has(echoWhisperHere.wordId)}
+                          onClick={() => {
+                            setRetiredEchoIds((prev) => new Set(prev).add(echoWhisperHere.wordId));
+                            onKnowIt(echoWhisperHere.wordId);
+                          }}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            padding: '5px 8px',
+                            borderRadius: '8px',
+                            background: 'var(--bg-chip)',
+                            fontSize: '12px',
+                            color: 'var(--text-secondary)',
+                          }}
+                        >
+                          <Check size={12} strokeWidth={1.7} />
+                          <span>
+                            {retiredEchoIds.has(echoWhisperHere.wordId)
+                              ? 'Retired'
+                              : 'Know it'}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="tactile-press"
+                          onClick={dismissEcho}
+                          aria-label="Close echo whisper"
+                          style={{ color: 'var(--text-muted)' }}
+                        >
+                          <X size={14} strokeWidth={1.6} />
+                        </button>
+                      </div>
+                    </aside>
                   </div>
-                </aside>
+                </div>
               )}
 
               {ignitionInPara && (

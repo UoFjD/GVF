@@ -284,6 +284,7 @@ export function IgnitionCard({
                 borderRadius: '999px',
                 fontSize: '11.5px',
                 fontWeight: 600,
+                transition: 'background-color 180ms ease, color 180ms ease',
                 background:
                   resolution.outcome === 'hit' && !undoneLucky
                     ? 'var(--success-soft)'
@@ -336,6 +337,7 @@ export function IgnitionCard({
             >
               <button
                 type="button"
+                className="tactile-press"
                 disabled={undoneLucky || knownRetired}
                 onClick={() => {
                   setUndoneLucky(true);
@@ -357,6 +359,7 @@ export function IgnitionCard({
 
               <button
                 type="button"
+                className="tactile-press"
                 disabled={knownRetired || undoneLucky}
                 onClick={() => {
                   setKnownRetired(true);

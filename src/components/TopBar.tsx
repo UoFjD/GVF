@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BatteryLow,
   ChevronDown,
@@ -53,12 +53,36 @@ export function TopBar({
   onCycleTheme,
 }: TopBarProps) {
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerExiting, setPickerExiting] = useState(false);
   const [pickerTab, setPickerTab] = useState<'scenes' | 'acts'>('scenes');
   const ThemeIcon = theme === 'light' ? Sun : theme === 'dark' ? Moon : Monitor;
   const clampedPct = Math.max(0, Math.min(100, progressPct));
   const hasMultipleActs = acts.length > 1;
   const canPickScene =
     (scenesInAct.length > 1 || hasMultipleActs) && Boolean(onSelectScene);
+
+  const closePicker = () => {
+    if (!pickerOpen || pickerExiting) return;
+    setPickerExiting(true);
+  };
+
+  useEffect(() => {
+    if (!pickerExiting) return;
+    const t = window.setTimeout(() => {
+      setPickerOpen(false);
+      setPickerExiting(false);
+    }, 145);
+    return () => window.clearTimeout(t);
+  }, [pickerExiting]);
+
+  const togglePicker = () => {
+    if (pickerOpen && !pickerExiting) {
+      closePicker();
+    } else {
+      setPickerExiting(false);
+      setPickerOpen(true);
+    }
+  };
 
   return (
     <header
@@ -97,8 +121,8 @@ export function TopBar({
         <button
           type="button"
           className="tactile-press"
-          onClick={() => setPickerOpen((open) => !open)}
-          aria-expanded={pickerOpen}
+          onClick={togglePicker}
+          aria-expanded={pickerOpen && !pickerExiting}
           aria-label={sceneLabel}
           style={{
             display: 'inline-flex',
@@ -109,8 +133,8 @@ export function TopBar({
             fontSize: '12px',
             letterSpacing: '0.06em',
             textTransform: 'uppercase',
-            color: pickerOpen ? 'var(--text-primary)' : 'var(--text-muted)',
-            background: pickerOpen ? 'var(--bg-surface)' : 'transparent',
+            color: pickerOpen && !pickerExiting ? 'var(--text-primary)' : 'var(--text-muted)',
+            background: pickerOpen && !pickerExiting ? 'var(--bg-surface)' : 'transparent',
             maxWidth: '160px',
           }}
         >
@@ -127,7 +151,7 @@ export function TopBar({
             size={13}
             strokeWidth={1.7}
             style={{
-              transform: pickerOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+              transform: pickerOpen && !pickerExiting ? 'rotate(180deg)' : 'rotate(0deg)',
               transition: 'transform 180ms var(--ease-editorial)',
             }}
           />
@@ -152,6 +176,7 @@ export function TopBar({
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
         <button
           type="button"
+          className="tactile-press"
           onClick={onToggleBattery1Pct}
           aria-label={battery1Pct ? 'Disable 1% Mode' : 'Enable 1% Mode'}
           aria-pressed={battery1Pct}
@@ -174,6 +199,7 @@ export function TopBar({
 
         <button
           type="button"
+          className="tactile-press"
           onClick={onCycleTheme}
           aria-label={`Theme: ${theme}`}
           title={`Theme: ${theme} (tap to switch)`}
@@ -187,7 +213,9 @@ export function TopBar({
             color: 'var(--text-muted)',
           }}
         >
-          <ThemeIcon size={16} strokeWidth={1.6} />
+          <span key={theme} className="icon-swap">
+            <ThemeIcon size={16} strokeWidth={1.6} />
+          </span>
         </button>
       </div>
 
@@ -218,8 +246,8 @@ export function TopBar({
       {pickerOpen && canPickScene && (
         <>
           <div
-            className="sheet-backdrop"
-            onClick={() => setPickerOpen(false)}
+            className={pickerExiting ? 'sheet-backdrop-exit' : 'sheet-backdrop'}
+            onClick={closePicker}
             style={{
               position: 'fixed',
               inset: 0,
@@ -229,8 +257,9 @@ export function TopBar({
             }}
           />
           <nav
-            className="popover-enter"
+            className={pickerExiting ? 'popover-exit' : 'popover-enter'}
             aria-label="Chapter navigation"
+            aria-hidden={pickerExiting || undefined}
             style={{
               position: 'absolute',
               top: '100%',
@@ -251,28 +280,46 @@ export function TopBar({
             {hasMultipleActs && (
               <div
                 style={{
+                  position: 'relative',
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   padding: '3px',
                   borderRadius: '10px',
                   background: 'var(--bg-elevated)',
-                  gap: '3px',
+                  flexShrink: 0,
                 }}
               >
+                <div
+                  aria-hidden="true"
+                  className="segmented-thumb"
+                  style={{
+                    position: 'absolute',
+                    top: '3px',
+                    bottom: '3px',
+                    left: '3px',
+                    width: 'calc((100% - 6px) / 2)',
+                    borderRadius: '8px',
+                    background: 'var(--bg-page)',
+                    transform: `translateX(${pickerTab === 'acts' ? '100%' : '0%'})`,
+                    pointerEvents: 'none',
+                  }}
+                />
                 <button
                   type="button"
                   onClick={() => setPickerTab('scenes')}
                   style={{
+                    position: 'relative',
+                    zIndex: 1,
                     padding: '6px 8px',
                     borderRadius: '8px',
                     fontSize: '12px',
                     fontWeight: pickerTab === 'scenes' ? 600 : 500,
-                    background:
-                      pickerTab === 'scenes' ? 'var(--bg-page)' : 'transparent',
+                    background: 'transparent',
                     color:
                       pickerTab === 'scenes'
                         ? 'var(--text-primary)'
                         : 'var(--text-muted)',
+                    transition: 'color 160ms ease',
                   }}
                 >
                   {currentActNumber ? `Act ${currentActNumber} Scenes` : 'Scenes'}
@@ -281,16 +328,18 @@ export function TopBar({
                   type="button"
                   onClick={() => setPickerTab('acts')}
                   style={{
+                    position: 'relative',
+                    zIndex: 1,
                     padding: '6px 8px',
                     borderRadius: '8px',
                     fontSize: '12px',
                     fontWeight: pickerTab === 'acts' ? 600 : 500,
-                    background:
-                      pickerTab === 'acts' ? 'var(--bg-page)' : 'transparent',
+                    background: 'transparent',
                     color:
                       pickerTab === 'acts'
                         ? 'var(--text-primary)'
                         : 'var(--text-muted)',
+                    transition: 'color 160ms ease',
                   }}
                 >
                   All Acts ({acts.length})
@@ -298,102 +347,112 @@ export function TopBar({
               </div>
             )}
 
-            {pickerTab === 'scenes' || !hasMultipleActs
-              ? scenesInAct.map((sc) => {
-                  const active = sc.sceneId === currentSceneId;
-                  return (
-                    <button
-                      key={sc.sceneId}
-                      type="button"
-                      onClick={() => {
-                        setPickerOpen(false);
-                        onSelectScene?.(sc.sceneId);
-                      }}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'baseline',
-                        gap: '12px',
-                        padding: '11px 12px',
-                        borderRadius: '10px',
-                        background: active ? 'var(--bg-page)' : 'transparent',
-                        textAlign: 'left',
-                      }}
-                    >
-                      <span
+            <div
+              key={pickerTab}
+              className="card-reveal"
+              style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}
+            >
+              {pickerTab === 'scenes' || !hasMultipleActs
+                ? scenesInAct.map((sc) => {
+                    const active = sc.sceneId === currentSceneId;
+                    return (
+                      <button
+                        key={sc.sceneId}
+                        type="button"
+                        className="tactile-press"
+                        onClick={() => {
+                          setPickerOpen(false);
+                          setPickerExiting(false);
+                          onSelectScene?.(sc.sceneId);
+                        }}
                         style={{
-                          fontSize: '12px',
-                          fontVariantNumeric: 'tabular-nums',
-                          color: active ? 'var(--accent)' : 'var(--text-muted)',
-                          fontWeight: 600,
-                          width: '18px',
-                          flexShrink: 0,
+                          display: 'flex',
+                          alignItems: 'baseline',
+                          gap: '12px',
+                          padding: '11px 12px',
+                          borderRadius: '10px',
+                          background: active ? 'var(--bg-page)' : 'transparent',
+                          textAlign: 'left',
                         }}
                       >
-                        {sc.sceneNumber}
-                      </span>
-                      <span
+                        <span
+                          style={{
+                            fontSize: '12px',
+                            fontVariantNumeric: 'tabular-nums',
+                            color: active ? 'var(--accent)' : 'var(--text-muted)',
+                            fontWeight: 600,
+                            width: '18px',
+                            flexShrink: 0,
+                          }}
+                        >
+                          {sc.sceneNumber}
+                        </span>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-serif)',
+                            fontSize: '15.5px',
+                            fontWeight: active ? 600 : 400,
+                            color: active
+                              ? 'var(--text-primary)'
+                              : 'var(--text-secondary)',
+                          }}
+                        >
+                          {sc.title}
+                        </span>
+                      </button>
+                    );
+                  })
+                : acts.map((act) => {
+                    const active = act.actNumber === currentActNumber;
+                    return (
+                      <button
+                        key={act.actNumber}
+                        type="button"
+                        className="tactile-press"
+                        onClick={() => {
+                          setPickerOpen(false);
+                          setPickerExiting(false);
+                          setPickerTab('scenes');
+                          onSelectScene?.(act.firstSceneId);
+                        }}
                         style={{
-                          fontFamily: 'var(--font-serif)',
-                          fontSize: '15.5px',
-                          fontWeight: active ? 600 : 400,
-                          color: active
-                            ? 'var(--text-primary)'
-                            : 'var(--text-secondary)',
+                          display: 'flex',
+                          alignItems: 'baseline',
+                          gap: '12px',
+                          padding: '10px 12px',
+                          borderRadius: '10px',
+                          background: active ? 'var(--bg-page)' : 'transparent',
+                          textAlign: 'left',
                         }}
                       >
-                        {sc.title}
-                      </span>
-                    </button>
-                  );
-                })
-              : acts.map((act) => {
-                  const active = act.actNumber === currentActNumber;
-                  return (
-                    <button
-                      key={act.actNumber}
-                      type="button"
-                      onClick={() => {
-                        setPickerOpen(false);
-                        setPickerTab('scenes');
-                        onSelectScene?.(act.firstSceneId);
-                      }}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'baseline',
-                        gap: '12px',
-                        padding: '10px 12px',
-                        borderRadius: '10px',
-                        background: active ? 'var(--bg-page)' : 'transparent',
-                        textAlign: 'left',
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontSize: '12px',
-                          fontVariantNumeric: 'tabular-nums',
-                          color: active ? 'var(--accent)' : 'var(--text-muted)',
-                          fontWeight: 600,
-                          width: '22px',
-                          flexShrink: 0,
-                        }}
-                      >
-                        {act.actNumber}
-                      </span>
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-serif)',
-                          fontSize: '15px',
-                          fontWeight: active ? 600 : 400,
-                          color: active
-                            ? 'var(--text-primary)'
-                            : 'var(--text-secondary)',
-                        }}
-                      >
-                        {act.title}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span
+                          style={{
+                            fontSize: '12px',
+                            fontVariantNumeric: 'tabular-nums',
+                            color: active ? 'var(--accent)' : 'var(--text-muted)',
+                            fontWeight: 600,
+                            width: '22px',
+                            flexShrink: 0,
+                          }}
+                        >
+                          {act.actNumber}
+                        </span>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-serif)',
+                            fontSize: '15px',
+                            fontWeight: active ? 600 : 400,
+                            color: active
+                              ? 'var(--text-primary)'
+                              : 'var(--text-secondary)',
+                          }}
+                        >
+                          {act.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+            </div>
           </nav>
         </>
       )}
