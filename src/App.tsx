@@ -85,6 +85,7 @@ export function App() {
   const advancingRef = useRef(false);
   const [resolvedScene, setResolvedScene] = useState<ResolvedScene | null>(null);
   const [sceneSessionKey, setSceneSessionKey] = useState(0);
+  const [transitionDirection, setTransitionDirection] = useState<'next' | 'prev' | 'jump'>('jump');
 
   // Boot: load local state + static packs
   useEffect(() => {
@@ -143,7 +144,21 @@ export function App() {
     );
   }, [currentAct, prefs?.currentSceneId]);
 
-  // Compute previous scene (for 1-tap / swipe-right accidental-advance recovery)
+  // Flat ordered map of sceneId -> globalIndex across all compiled Acts
+  const sceneGlobalIndexById = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!corePacks) return map;
+    let idx = 0;
+    for (const act of corePacks.manifest.acts) {
+      for (const sid of act.sceneIds) {
+        map.set(sid, idx);
+        idx += 1;
+      }
+    }
+    return map;
+  }, [corePacks]);
+
+  // Compute previous & next scene across Act boundaries for horizontal page-turning
   const previousSceneInfo = useMemo(() => {
     if (!corePacks || !currentAct || !currentScenePack) return null;
     const idx = currentAct.scenes.findIndex(
@@ -160,6 +175,27 @@ export function App() {
       return {
         sceneId: prevActMeta.sceneIds[prevActMeta.sceneIds.length - 1],
         title: prevActMeta.title,
+      };
+    }
+    return null;
+  }, [corePacks, currentAct, currentScenePack]);
+
+  const nextSceneInfo = useMemo(() => {
+    if (!corePacks || !currentAct || !currentScenePack) return null;
+    const idx = currentAct.scenes.findIndex(
+      (s) => s.sceneId === currentScenePack.sceneId
+    );
+    const nextInAct = currentAct.scenes[idx + 1];
+    if (nextInAct) {
+      return { sceneId: nextInAct.sceneId, title: nextInAct.title };
+    }
+    const nextActMeta = corePacks.manifest.acts.find(
+      (a) => a.actNumber === currentAct.actNumber + 1
+    );
+    if (nextActMeta && nextActMeta.sceneIds.length > 0) {
+      return {
+        sceneId: nextActMeta.sceneIds[0],
+        title: nextActMeta.title,
       };
     }
     return null;
@@ -436,24 +472,54 @@ export function App() {
   }, []);
 
   const jumpToScene = useCallback(
-    async (sceneId: string) => {
+    async (sceneId: string, dir: 'next' | 'prev' | 'jump' = 'jump') => {
       if (!corePacks) return;
       const targetActMeta = corePacks.manifest.acts.find((a) =>
         a.sceneIds.includes(sceneId)
       );
       if (!targetActMeta) return;
       const act = await loadActPack(corePacks.manifest, targetActMeta.actNumber);
+      const targetGlobalIndex = sceneGlobalIndexById.get(sceneId) ?? 0;
+      setTransitionDirection(dir);
       setCurrentAct(act);
-      updatePrefs({
-        currentActNumber: act.actNumber,
-        currentSceneId: sceneId,
-        bookmarkParagraphIdx: 0,
+      setPrefs((prev) => {
+        if (!prev) return prev;
+        const next: UserPrefs = {
+          ...prev,
+          currentActNumber: act.actNumber,
+          currentSceneId: sceneId,
+          bookmarkParagraphIdx: 0,
+          maxReachedGlobalIndex: Math.max(
+            prev.maxReachedGlobalIndex ?? 0,
+            targetGlobalIndex
+          ),
+          lastActiveAt: Date.now(),
+        };
+        void savePrefs(defaultDb, next);
+        return next;
       });
       setSceneSessionKey((k) => k + 1);
       window.scrollTo?.(0, 0);
     },
-    [corePacks, updatePrefs]
+    [corePacks, sceneGlobalIndexById]
   );
+
+  // Automatically advance the frontier pointer (+1) when the reader reaches the bottom of a completed chapter
+  const handleReachedSceneBottom = useCallback(() => {
+    if (!currentScenePack) return;
+    const unlockedIdx = currentScenePack.globalIndex + 1;
+    setPrefs((prev) => {
+      if (!prev) return prev;
+      if ((prev.maxReachedGlobalIndex ?? 0) >= unlockedIdx) return prev;
+      const next: UserPrefs = {
+        ...prev,
+        maxReachedGlobalIndex: unlockedIdx,
+        lastActiveAt: Date.now(),
+      };
+      void savePrefs(defaultDb, next);
+      return next;
+    });
+  }, [currentScenePack]);
 
   const handleAdvanceScene = useCallback(async () => {
     if (
@@ -516,11 +582,24 @@ export function App() {
         (s) => s.sceneId === currentScenePack.sceneId
       );
       const nextInAct = currentAct.scenes[currentIdx + 1];
+      const nextUnlockedGlobal = currentScenePack.globalIndex + 1;
 
       if (nextInAct) {
-        updatePrefs({
-          currentSceneId: nextInAct.sceneId,
-          bookmarkParagraphIdx: 0,
+        setTransitionDirection('next');
+        setPrefs((prev) => {
+          if (!prev) return prev;
+          const next: UserPrefs = {
+            ...prev,
+            currentSceneId: nextInAct.sceneId,
+            bookmarkParagraphIdx: 0,
+            maxReachedGlobalIndex: Math.max(
+              prev.maxReachedGlobalIndex ?? 0,
+              nextUnlockedGlobal
+            ),
+            lastActiveAt: Date.now(),
+          };
+          void savePrefs(defaultDb, next);
+          return next;
         });
         setShowRecapBanner(false);
         window.scrollTo?.(0, 0);
@@ -538,11 +617,23 @@ export function App() {
         setCashOutPending(null);
         if (nextActMeta) {
           const nextAct = await loadActPack(corePacks.manifest, nextActMeta.actNumber);
+          setTransitionDirection('next');
           setCurrentAct(nextAct);
-          updatePrefs({
-            currentActNumber: nextAct.actNumber,
-            currentSceneId: nextAct.scenes[0].sceneId,
-            bookmarkParagraphIdx: 0,
+          setPrefs((prev) => {
+            if (!prev) return prev;
+            const next: UserPrefs = {
+              ...prev,
+              currentActNumber: nextAct.actNumber,
+              currentSceneId: nextAct.scenes[0].sceneId,
+              bookmarkParagraphIdx: 0,
+              maxReachedGlobalIndex: Math.max(
+                prev.maxReachedGlobalIndex ?? 0,
+                nextUnlockedGlobal
+              ),
+              lastActiveAt: Date.now(),
+            };
+            void savePrefs(defaultDb, next);
+            return next;
           });
           window.scrollTo?.(0, 0);
         } else {
@@ -620,6 +711,23 @@ export function App() {
     return Math.round((prefs.bookmarkParagraphIdx / total) * 100);
   }, [currentScenePack, prefs]);
 
+  const canSwipeNextScene = useMemo(() => {
+    if (!currentScenePack || !nextSceneInfo || !prefs) return false;
+    return currentScenePack.globalIndex + 1 <= (prefs.maxReachedGlobalIndex ?? 0);
+  }, [currentScenePack, nextSceneInfo, prefs]);
+
+  const handleSwipeNextScene = useCallback(() => {
+    if (!currentScenePack || !nextSceneInfo) return;
+    const alreadyCompleted = sceneHistory.some(
+      (h) => h.sceneId === currentScenePack.sceneId
+    );
+    if (alreadyCompleted) {
+      void jumpToScene(nextSceneInfo.sceneId, 'next');
+    } else {
+      void handleAdvanceScene();
+    }
+  }, [currentScenePack, nextSceneInfo, sceneHistory, jumpToScene, handleAdvanceScene]);
+
   if (loading || !prefs || !corePacks) {
     return (
       <main
@@ -671,7 +779,7 @@ export function App() {
         scenesInAct={scenesInCurrentAct}
         acts={actsInBook}
         onSelectScene={(sceneId) => {
-          void jumpToScene(sceneId);
+          void jumpToScene(sceneId, 'jump');
         }}
         progressPct={sceneProgressPct}
         battery1Pct={prefs.battery1Pct}
@@ -687,14 +795,16 @@ export function App() {
           characters={corePacks.manifest.characters}
           showRecapBanner={showRecapBanner}
           initialBookmarkIdx={prefs.bookmarkParagraphIdx}
-          previousSceneTitle={previousSceneInfo?.title ?? null}
-          onGoPreviousScene={
+          transitionDirection={transitionDirection}
+          canSwipeNextScene={canSwipeNextScene}
+          onSwipePreviousScene={
             previousSceneInfo
               ? () => {
-                  void jumpToScene(previousSceneInfo.sceneId);
+                  void jumpToScene(previousSceneInfo.sceneId, 'prev');
                 }
               : undefined
           }
+          onSwipeNextScene={nextSceneInfo ? handleSwipeNextScene : undefined}
           onDismissRecap={() => setShowRecapBanner(false)}
           onIgnitionResolved={handleIgnitionResolved}
           onInlineRecallResolved={handleInlineRecallResolved}
@@ -704,8 +814,9 @@ export function App() {
           onBookmarkParagraph={handleBookmarkParagraph}
           breathingSlot={
             <BreathingLanding
-              wellnessCue={resolvedScene.scene.wellnessCue}
+              key={resolvedScene.scene.sceneId}
               nextSceneTitle={effectiveNextSceneTitle}
+              onReachedBottom={handleReachedSceneBottom}
               onAdvance={() => {
                 void handleAdvanceScene();
               }}

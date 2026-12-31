@@ -269,6 +269,7 @@ export const UserPrefsSchema = z.object({
   currentActNumber: z.number().int().min(1),
   currentSceneId: z.string().min(1),
   bookmarkParagraphIdx: z.number().int().min(0),
+  maxReachedGlobalIndex: z.number().int().min(0).default(0),
   lastActiveAt: z.number(),
 });
 export type UserPrefs = z.infer<typeof UserPrefsSchema>;

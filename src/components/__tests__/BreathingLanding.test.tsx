@@ -72,5 +72,6 @@ describe('Sacred Breathing Landing & Orthogonal Touch Isolation', () => {
     fireEvent.pointerUp(landing, { clientX: 210, clientY: 268, pointerId: 1 });
 
     expect(onAdvance).toHaveBeenCalledTimes(1);
+    expect(landing.textContent).not.toMatch(/clean exit|sip some water|swipe left|up next/i);
   });
 });

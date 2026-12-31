@@ -39,6 +39,7 @@ export function createDefaultPrefs(now = Date.now()): UserPrefs {
     currentActNumber: 1,
     currentSceneId: 'act-01-s01',
     bookmarkParagraphIdx: 0,
+    maxReachedGlobalIndex: 0,
     lastActiveAt: now,
   };
 }
@@ -77,6 +78,7 @@ interface CompactMirrorPayload {
     string, // currentSceneId
     number, // bookmarkParagraphIdx
     number, // lastActiveAt
+    number?, // maxReachedGlobalIndex
   ];
   w: Array<
     [
@@ -118,6 +120,7 @@ function packCompact(snapshot: RecoverySnapshot): CompactMirrorPayload {
       prefs.currentSceneId,
       prefs.bookmarkParagraphIdx,
       prefs.lastActiveAt,
+      prefs.maxReachedGlobalIndex ?? 0,
     ],
     w: words.map((w) => [
       w.wordId,
@@ -153,7 +156,7 @@ function packCompact(snapshot: RecoverySnapshot): CompactMirrorPayload {
 }
 
 function unpackCompact(raw: CompactMirrorPayload): RecoverySnapshot {
-  const [onb, score, bat, theme, actNum, sceneId, paraIdx, lastAt] = raw.p;
+  const [onb, score, bat, theme, actNum, sceneId, paraIdx, lastAt, maxIdx] = raw.p;
   const candidate: RecoverySnapshot = {
     v: 2,
     prefs: {
@@ -165,6 +168,7 @@ function unpackCompact(raw: CompactMirrorPayload): RecoverySnapshot {
       currentActNumber: actNum,
       currentSceneId: sceneId,
       bookmarkParagraphIdx: paraIdx,
+      maxReachedGlobalIndex: typeof maxIdx === 'number' && maxIdx >= 0 ? maxIdx : 0,
       lastActiveAt: lastAt,
     },
     words: raw.w.map((t) => ({
@@ -303,7 +307,10 @@ export async function loadAppState(db: GvfDB = defaultDb): Promise<LoadedAppStat
       map.set(w.wordId, w);
     }
     return {
-      prefs: existingPrefs,
+      prefs: {
+        ...existingPrefs,
+        maxReachedGlobalIndex: existingPrefs.maxReachedGlobalIndex ?? 0,
+      },
       wordStates: map,
       sceneHistory: scenes,
       recoveredFromMirror: false,

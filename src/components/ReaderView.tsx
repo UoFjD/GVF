@@ -7,7 +7,7 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { ArrowLeft, Check, CheckCheck, RotateCcw, User, X } from 'lucide-react';
+import { Check, CheckCheck, RotateCcw, User, X } from 'lucide-react';
 import type { CharacterInfo, CandidateSlot } from '../domain/schema';
 import type { ResolvedParagraph, ResolvedScene, ResolvedSlot } from '../engine/streamDirector';
 import { IgnitionCard, type IgnitionResolutionPayload } from './IgnitionCard';
@@ -26,8 +26,10 @@ export interface ReaderViewProps {
   characters: CharacterInfo[];
   showRecapBanner: boolean;
   initialBookmarkIdx?: number;
-  previousSceneTitle?: string | null;
-  onGoPreviousScene?: () => void;
+  transitionDirection?: 'next' | 'prev' | 'jump';
+  canSwipeNextScene?: boolean;
+  onSwipePreviousScene?: () => void;
+  onSwipeNextScene?: () => void;
   onDismissRecap: () => void;
   onIgnitionResolved: (payload: IgnitionResolutionPayload) => void;
   onInlineRecallResolved?: (payload: InlineRecallResolutionPayload) => void;
@@ -114,8 +116,10 @@ export function ReaderView({
   characters,
   showRecapBanner,
   initialBookmarkIdx = 0,
-  previousSceneTitle = null,
-  onGoPreviousScene,
+  transitionDirection = 'jump',
+  canSwipeNextScene = false,
+  onSwipePreviousScene,
+  onSwipeNextScene,
   onDismissRecap,
   onIgnitionResolved,
   onInlineRecallResolved,
@@ -131,6 +135,7 @@ export function ReaderView({
   const [activeInlineRecall, setActiveInlineRecall] = useState<ActiveInlineRecall | null>(null);
   const [inlineRecallExiting, setInlineRecallExiting] = useState(false);
   const [recapExiting, setRecapExiting] = useState(false);
+  const [nudgedIgnitionSlotId, setNudgedIgnitionSlotId] = useState<string | null>(null);
   const [inlineRecallResults, setInlineRecallResults] = useState<
     Map<string, 'got_it' | 'missed_it' | 'already_known'>
   >(() => new Map());
@@ -141,9 +146,24 @@ export function ReaderView({
   } | null>(null);
   const [characterExiting, setCharacterExiting] = useState(false);
   const paraRefs = useRef<Map<number, HTMLElement>>(new Map());
+  const ignitionCardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const restoredSceneIdRef = useRef<string | null>(null);
-  const backSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const pageSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const initialVisibleCountRef = useRef<number | null>(null);
+
+  const scrollToIgnitionCard = (slotId: string) => {
+    const el = ignitionCardRefs.current.get(slotId);
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    setNudgedIgnitionSlotId(slotId);
+  };
+
+  useEffect(() => {
+    if (!nudgedIgnitionSlotId) return;
+    const t = window.setTimeout(() => setNudgedIgnitionSlotId(null), 540);
+    return () => window.clearTimeout(t);
+  }, [nudgedIgnitionSlotId]);
 
   const dismissInlineRecall = () => {
     if (!activeInlineRecall || inlineRecallExiting) return;
@@ -207,20 +227,37 @@ export function ReaderView({
     return () => window.clearTimeout(autoFadeTimer);
   }, [activeCharacter, characterExiting]);
 
-  const handleHeaderPointerDown = (e: PointerEvent<HTMLElement>) => {
-    // Ignore left-edge (<28px) so we never fight iOS Safari's system edge-back swipe
-    if (!onGoPreviousScene || !previousSceneTitle || e.clientX < 28) return;
-    backSwipeRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+  // Orthogonal full-scene horizontal page-turn: vertical scrolls inside chapter, horizontal turns chapters
+  const handleArticlePointerDown = (e: PointerEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (
+      target?.closest?.(
+        'input, textarea, [data-testid="breathing-landing"], [data-testid="breathing-inert-cushion"]'
+      )
+    ) {
+      return;
+    }
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 0;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 0;
+    // Ignore OS system edge-back zones (<28px on left/right) and bottom Home-bar zone
+    if (e.clientX < 28 || (vw > 120 && e.clientX > vw - 28)) return;
+    if (vh > 200 && e.clientY > vh - 96) return;
+    pageSwipeRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
   };
 
-  const handleHeaderPointerUp = (e: PointerEvent<HTMLElement>) => {
-    const start = backSwipeRef.current;
-    backSwipeRef.current = null;
-    if (!start || start.pointerId !== e.pointerId || !onGoPreviousScene) return;
+  const handleArticlePointerUp = (e: PointerEvent<HTMLElement>) => {
+    const start = pageSwipeRef.current;
+    pageSwipeRef.current = null;
+    if (!start || start.pointerId !== e.pointerId) return;
+
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
-    if (dx > 56 && Math.abs(dx) > 2.5 * Math.abs(dy)) {
-      onGoPreviousScene();
+    if (Math.abs(dx) <= 56 || Math.abs(dx) <= 2.5 * Math.abs(dy)) return;
+
+    if (dx > 56) {
+      onSwipePreviousScene?.();
+    } else if (dx < -56 && canSwipeNextScene) {
+      onSwipeNextScene?.();
     }
   };
 
@@ -348,10 +385,23 @@ export function ReaderView({
           </span>
         );
       } else if (mode === 'ignition_warm1') {
+        const isSolved = resolvedSlotIds.has(slot.slotId);
         nodes.push(
-          <span key={slot.slotId} className="slot-ignition-word">
-            {slot.escalatedPhrase}
-          </span>
+          isSolved ? (
+            <span key={slot.slotId} className="slot-ignition-word ink-settle">
+              {slot.escalatedPhrase}
+            </span>
+          ) : (
+            <button
+              key={slot.slotId}
+              type="button"
+              className="slot-ignition-word tactile-press"
+              onClick={() => scrollToIgnitionCard(slot.slotId)}
+              aria-label={`Jump to check for ${slot.escalatedPhrase}`}
+            >
+              {slot.escalatedPhrase}
+            </button>
+          )
         );
       } else if (mode === 'ignition_warm2') {
         const isSolved = resolvedSlotIds.has(slot.slotId);
@@ -361,13 +411,15 @@ export function ReaderView({
               {slot.escalatedPhrase}
             </span>
           ) : (
-            <span
+            <button
               key={slot.slotId}
-              className="slot-cloze-blank"
+              type="button"
+              className="slot-cloze-blank tactile-press"
+              onClick={() => scrollToIgnitionCard(slot.slotId)}
               aria-label="Blank to complete"
             >
               {'\u00A0'}
-            </span>
+            </button>
           )
         );
       } else if (mode === 'inline_recall') {
@@ -452,10 +504,22 @@ export function ReaderView({
     return nodes;
   };
 
+  const enterClass =
+    transitionDirection === 'next'
+      ? 'scene-enter-next'
+      : transitionDirection === 'prev'
+        ? 'scene-enter-prev'
+        : 'scene-enter';
+
   return (
     <article
       key={resolvedScene.scene.sceneId}
-      className="scene-enter"
+      className={enterClass}
+      onPointerDown={handleArticlePointerDown}
+      onPointerUp={handleArticlePointerUp}
+      onPointerCancel={() => {
+        pageSwipeRef.current = null;
+      }}
       style={{
         padding: '28px clamp(16px, 5.5vw, 24px) 0',
         flex: 1,
@@ -520,34 +584,7 @@ export function ReaderView({
         </div>
       )}
 
-      <header
-        style={{ marginBottom: '26px' }}
-        onPointerDown={handleHeaderPointerDown}
-        onPointerUp={handleHeaderPointerUp}
-        onPointerCancel={() => {
-          backSwipeRef.current = null;
-        }}
-      >
-        {previousSceneTitle && onGoPreviousScene && (
-          <button
-            type="button"
-            className="tactile-press"
-            onClick={onGoPreviousScene}
-            aria-label={`Back to ${previousSceneTitle}`}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              marginBottom: '14px',
-              padding: '4px 0',
-              fontSize: '12.5px',
-              color: 'var(--text-muted)',
-            }}
-          >
-            <ArrowLeft size={14} strokeWidth={1.6} />
-            <span>{previousSceneTitle}</span>
-          </button>
-        )}
+      <header style={{ marginBottom: '26px' }}>
         <h1
           style={{
             margin: 0,
@@ -873,19 +910,34 @@ export function ReaderView({
               )}
 
               {ignitionInPara && (
-                <IgnitionCard
-                  key={ignitionInPara.slot.slotId}
-                  slot={ignitionInPara.slot}
-                  mode={
-                    ignitionInPara.mode === 'ignition_warm2'
-                      ? 'ignition_warm2'
-                      : 'ignition_warm1'
+                <div
+                  ref={(el) => {
+                    if (el) {
+                      ignitionCardRefs.current.set(ignitionInPara.slot.slotId, el);
+                    } else {
+                      ignitionCardRefs.current.delete(ignitionInPara.slot.slotId);
+                    }
+                  }}
+                  className={
+                    nudgedIgnitionSlotId === ignitionInPara.slot.slotId
+                      ? 'card-nudge'
+                      : undefined
                   }
-                  sentence={rp.paragraph.baseText}
-                  onResolved={handleIgnitionDone}
-                  onLuckyGuessUndo={onLuckyGuessUndo}
-                  onKnowIt={onKnowIt}
-                />
+                >
+                  <IgnitionCard
+                    key={ignitionInPara.slot.slotId}
+                    slot={ignitionInPara.slot}
+                    mode={
+                      ignitionInPara.mode === 'ignition_warm2'
+                        ? 'ignition_warm2'
+                        : 'ignition_warm1'
+                    }
+                    sentence={rp.paragraph.baseText}
+                    onResolved={handleIgnitionDone}
+                    onLuckyGuessUndo={onLuckyGuessUndo}
+                    onKnowIt={onKnowIt}
+                  />
+                </div>
               )}
             </section>
           );

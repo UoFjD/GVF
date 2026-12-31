@@ -33,6 +33,7 @@ describe('Dual-Layer Persistence & Recovery Codec', () => {
       targetScore: 160,
       currentSceneId: 'act-01-s02',
       bookmarkParagraphIdx: 4,
+      maxReachedGlobalIndex: 3,
       lastActiveAt: NOW,
     };
     await savePrefs(db1, updatedPrefs);
@@ -92,6 +93,7 @@ describe('Dual-Layer Persistence & Recovery Codec', () => {
         currentActNumber: 2,
         currentSceneId: 'act-02-s01',
         bookmarkParagraphIdx: 3,
+        maxReachedGlobalIndex: 2,
         lastActiveAt: NOW,
       },
       words,

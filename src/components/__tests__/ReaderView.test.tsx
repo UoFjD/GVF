@@ -489,4 +489,44 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     );
     expect(screen.queryByRole('button', { name: 'Got it' })).not.toBeInTheDocument();
   });
+
+  it('scrolls to IgnitionCard when tapping highlighted word in a long paragraph and gates horizontal left swipe by frontier', () => {
+    const scrollSpy = vi.fn();
+    Element.prototype.scrollIntoView = scrollSpy;
+
+    const onPrev = vi.fn();
+    const onNext = vi.fn();
+    render(
+      <ReaderView
+        resolvedScene={makeResolvedScene()}
+        characters={CHARACTERS}
+        showRecapBanner={false}
+        canSwipeNextScene={false}
+        onSwipePreviousScene={onPrev}
+        onSwipeNextScene={onNext}
+        onDismissRecap={vi.fn()}
+        onIgnitionResolved={vi.fn()}
+        onLuckyGuessUndo={vi.fn()}
+        onKnowIt={vi.fn()}
+        onEchoPeek={vi.fn()}
+        onBookmarkParagraph={vi.fn()}
+        breathingSlot={null}
+      />
+    );
+
+    // Tapping highlighted unresolved Ignition word smoothly scrolls down to its IgnitionCard
+    fireEvent.click(screen.getByRole('button', { name: /Jump to check for obsequious/i }));
+    expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth', block: 'center' });
+
+    const article = screen.getByRole('article');
+    // Left swipe blocked while next chapter is beyond frontier
+    fireEvent.pointerDown(article, { clientX: 260, clientY: 200, pointerId: 1 });
+    fireEvent.pointerUp(article, { clientX: 100, clientY: 205, pointerId: 1 });
+    expect(onNext).not.toHaveBeenCalled();
+
+    // Right swipe anywhere in chapter navigates to previous chapter
+    fireEvent.pointerDown(article, { clientX: 100, clientY: 200, pointerId: 2 });
+    fireEvent.pointerUp(article, { clientX: 260, clientY: 205, pointerId: 2 });
+    expect(onPrev).toHaveBeenCalledTimes(1);
+  });
 });

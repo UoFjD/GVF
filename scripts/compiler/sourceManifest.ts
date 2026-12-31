@@ -45,10 +45,7 @@ export const CHAPTER_SPLIT_3_CHARS = 44_000;
 export const TOTAL_CHAPTERS = 117;
 
 const WELLNESS_CUES = [
-  'Unclench your jaw and drop your shoulders. Take a sip of water. Stopping here counts as a full scene.',
-  'Look past your phone at the farthest wall for ten seconds. Your eyes did real work—stopping here is a clean exit.',
-  'Exhale slowly and loosen your grip on the phone. You do not owe the book another paragraph tonight.',
-  'Rest your thumbs. Let the chapter fade out for a moment—closing the app here keeps everything right where you left it.',
+  'End of scene.',
 ];
 
 export function getNarrativeArc(chapterNumber: number): NarrativeArcId {

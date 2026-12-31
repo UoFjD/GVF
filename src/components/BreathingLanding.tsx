@@ -1,10 +1,11 @@
-import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
-import { ArrowRight, MoveLeft } from 'lucide-react';
+import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 export interface BreathingLandingProps {
-  wellnessCue: string;
+  wellnessCue?: string;
   nextSceneTitle: string | null;
   onAdvance: () => void;
+  onReachedBottom?: () => void;
   onEndReachedAction?: () => void;
 }
 
@@ -13,14 +14,38 @@ const MIN_HORIZONTAL_SWIPE_PX = 56;
 const HORIZONTAL_DOMINANCE_RATIO = 2.5;
 
 export function BreathingLanding({
-  wellnessCue,
   nextSceneTitle,
   onAdvance,
+  onReachedBottom,
   onEndReachedAction,
 }: BreathingLandingProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const reachedOnceRef = useRef(false);
   const containerStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const buttonStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const buttonHandledPointerRef = useRef(false);
+
+  // When the reader scrolls to the quiet end of a chapter, automatically advance the frontier pointer (+1)
+  useEffect(() => {
+    if (!onReachedBottom || reachedOnceRef.current) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      reachedOnceRef.current = true;
+      onReachedBottom();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && !reachedOnceRef.current) {
+          reachedOnceRef.current = true;
+          onReachedBottom();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [onReachedBottom]);
 
   const handleContainerPointerDown = (e: PointerEvent<HTMLElement>) => {
     containerStartRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
@@ -40,6 +65,7 @@ export function BreathingLanding({
       dx < -MIN_HORIZONTAL_SWIPE_PX &&
       Math.abs(dx) > HORIZONTAL_DOMINANCE_RATIO * Math.abs(dy)
     ) {
+      e.stopPropagation();
       onAdvance();
     }
   };
@@ -81,6 +107,7 @@ export function BreathingLanding({
   return (
     <div className="breathing-landing-wrap card-reveal">
       <section
+        ref={sectionRef}
         data-testid="breathing-landing"
         aria-label="Breathing Landing"
         className="breathing-landing"
@@ -96,10 +123,10 @@ export function BreathingLanding({
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '26px',
+            gap: '24px',
           }}
         >
-          {/* Editorial hairline ornament */}
+          {/* Quiet editorial hairline ornament — zero explanatory or wellness-coach copy */}
           <div
             aria-hidden="true"
             style={{
@@ -110,128 +137,86 @@ export function BreathingLanding({
             }}
           />
 
-          <p
-            style={{
-              margin: 0,
-              fontFamily: 'var(--font-serif)',
-              fontSize: '18.5px',
-              lineHeight: 1.72,
-              color: 'var(--text-secondary)',
-            }}
-          >
-            {wellnessCue}
-          </p>
-
           {nextSceneTitle ? (
-            <div
+            <button
+              type="button"
+              className="tactile-press"
+              onPointerDown={handleButtonPointerDown}
+              onPointerUp={handleButtonPointerUp}
+              onPointerCancel={() => {
+                buttonStartRef.current = null;
+              }}
+              onClick={handleButtonClick}
+              onKeyDown={handleButtonKeyDown}
               style={{
-                marginTop: '10px',
-                display: 'flex',
-                flexDirection: 'column',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: '16px',
+                justifyContent: 'center',
+                gap: '12px',
+                padding: '14px 20px',
+                borderRadius: '14px',
+                background: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                textAlign: 'left',
               }}
             >
-              <button
-                type="button"
-                className="tactile-press"
-                onPointerDown={handleButtonPointerDown}
-                onPointerUp={handleButtonPointerUp}
-                onPointerCancel={() => {
-                  buttonStartRef.current = null;
-                }}
-                onClick={handleButtonClick}
-                onKeyDown={handleButtonKeyDown}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '20px',
-                  minWidth: '240px',
-                  padding: '15px 20px',
-                  borderRadius: '14px',
-                  background: 'var(--bg-surface)',
-                  color: 'var(--text-primary)',
-                  textAlign: 'left',
-                }}
-              >
-                <span style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                  <span
-                    style={{
-                      fontSize: '11px',
-                      letterSpacing: '0.1em',
-                      textTransform: 'uppercase',
-                      color: 'var(--text-muted)',
-                      fontWeight: 600,
-                    }}
-                  >
-                    Up Next
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-serif)',
-                      fontSize: '17px',
-                      fontWeight: 500,
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    {nextSceneTitle}
-                  </span>
-                </span>
-                <ArrowRight
-                  size={17}
-                  strokeWidth={1.6}
-                  style={{ color: 'var(--accent)', flexShrink: 0 }}
-                />
-              </button>
-
               <span
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '12px',
-                  color: 'var(--text-muted)',
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: '17px',
+                  fontWeight: 500,
+                  color: 'var(--text-primary)',
                 }}
               >
-                <MoveLeft size={13} strokeWidth={1.5} />
-                <span>Tap above or swipe left to turn the page</span>
+                {nextSceneTitle}
               </span>
-            </div>
+              <ArrowRight
+                size={16}
+                strokeWidth={1.6}
+                style={{ color: 'var(--accent)', flexShrink: 0 }}
+              />
+            </button>
           ) : (
             <div
               style={{
-                marginTop: '10px',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 gap: '14px',
               }}
             >
-              <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-muted)' }}>
-                End of The Count of Monte Cristo.
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: '16px',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                The Count of Monte Cristo
               </p>
               {onEndReachedAction && (
                 <button
                   type="button"
+                  className="tactile-press"
                   onClick={onEndReachedAction}
                   style={{
-                    padding: '13px 22px',
+                    padding: '12px 22px',
                     borderRadius: '12px',
                     background: 'var(--bg-surface)',
-                    fontSize: '14.5px',
+                    fontSize: '14px',
                     fontWeight: 500,
                     color: 'var(--text-primary)',
                   }}
                 >
-                  Open Ledger
+                  Ledger
                 </button>
               )}
             </div>
           )}
         </div>
 
-        {/* Spacer keeps threshold button well clear of the bottom bezel */}
+        {/* Spacer keeps end marker well clear of the bottom bezel */}
         <div style={{ flex: 1, minHeight: '160px' }} aria-hidden="true" />
       </section>
 

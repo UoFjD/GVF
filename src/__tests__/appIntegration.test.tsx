@@ -65,22 +65,23 @@ describe('GVF End-to-End Flow on Real Compiled Act 1', () => {
       await screen.findByRole('heading', { name: /Father and Son/i })
     ).toBeInTheDocument();
 
-    // 5b. Accidental advance recovery: return to previous scene in one tap
-    fireEvent.click(
-      screen.getByRole('button', { name: /Back to Marseilles—The Arrival/i })
-    );
+    // 5b. Horizontal right swipe anywhere in chapter flips cleanly back to Scene 1
+    const scene2Article = screen.getByRole('article');
+    fireEvent.pointerDown(scene2Article, { clientX: 80, clientY: 260, pointerId: 2 });
+    fireEvent.pointerUp(scene2Article, { clientX: 220, clientY: 266, pointerId: 2 });
     expect(
       await screen.findByRole('heading', { name: /Marseilles—The Arrival/i })
     ).toBeInTheDocument();
 
-    // 5c. TopBar scene switcher jumps cleanly back to Scene 2
-    fireEvent.click(screen.getByRole('button', { name: /Scene 1/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Father and Son/i }));
+    // 5c. Horizontal left swipe returns cleanly to unlocked Scene 2 (within frontier pointer)
+    const scene1Article = screen.getByRole('article');
+    fireEvent.pointerDown(scene1Article, { clientX: 240, clientY: 260, pointerId: 3 });
+    fireEvent.pointerUp(scene1Article, { clientX: 90, clientY: 265, pointerId: 3 });
     expect(
       await screen.findByRole('heading', { name: /Father and Son/i })
     ).toBeInTheDocument();
 
-    // 5d. Multi-Act switcher jumps cleanly to Act 2
+    // 5d. Multi-Act switcher jumps cleanly to Act 2 (updates frontier pointer)
     fireEvent.click(screen.getByRole('button', { name: /Act 1, Scene 2/i }));
     fireEvent.click(screen.getByRole('button', { name: /All Acts/i }));
     fireEvent.click(screen.getByRole('button', { name: /Act 2:/i }));

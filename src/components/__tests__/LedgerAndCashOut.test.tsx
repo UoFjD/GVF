@@ -298,6 +298,7 @@ describe('Zero-Badge LedgerDrawer', () => {
         currentActNumber: 1,
         currentSceneId: 'act-01-s02',
         bookmarkParagraphIdx: 2,
+        maxReachedGlobalIndex: 1,
         lastActiveAt: NOW,
       },
       words: [st],
