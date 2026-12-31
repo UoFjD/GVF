@@ -13,7 +13,32 @@ const MAX_TAP_TRAVEL_PX = 8;
 const MIN_HORIZONTAL_SWIPE_PX = 56;
 const HORIZONTAL_DOMINANCE_RATIO = 2.5;
 
+// Pure bodily rest cues — zero commentary on reading, progress, or exiting
+const BODY_REST_CUES = [
+  'Take a slow sip of water.',
+  'Look past the screen at the farthest wall for ten seconds.',
+  'Unclench your jaw and let your shoulders drop.',
+  'Rest your eyes on something across the room.',
+  'Exhale slowly and loosen your grip on the phone.',
+  'Blink slowly a few times and soften your gaze.',
+  'Roll your shoulders back once and let them settle.',
+  'Relax your tongue from the roof of your mouth.',
+  'Look out a window or toward the ceiling for a few seconds.',
+  'Uncross your ankles and let your neck lengthen.',
+  'Take one quiet breath in through your nose and let it out slowly.',
+  'Set your hands down for a moment and stretch your fingers.',
+];
+
+function pickBodyCue(seed: string): string {
+  let h = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return BODY_REST_CUES[h % BODY_REST_CUES.length];
+}
+
 export function BreathingLanding({
+  wellnessCue,
   nextSceneTitle,
   onAdvance,
   onReachedBottom,
@@ -24,6 +49,7 @@ export function BreathingLanding({
   const containerStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const buttonStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const buttonHandledPointerRef = useRef(false);
+  const restCue = pickBodyCue(nextSceneTitle ?? wellnessCue ?? 'end');
 
   // When the reader scrolls to the quiet end of a chapter, automatically advance the frontier pointer (+1)
   useEffect(() => {
@@ -126,7 +152,7 @@ export function BreathingLanding({
             gap: '24px',
           }}
         >
-          {/* Quiet editorial hairline ornament — zero explanatory or wellness-coach copy */}
+          {/* Quiet editorial hairline ornament */}
           <div
             aria-hidden="true"
             style={{
@@ -136,6 +162,18 @@ export function BreathingLanding({
               opacity: 0.45,
             }}
           />
+
+          <p
+            style={{
+              margin: 0,
+              fontFamily: 'var(--font-serif)',
+              fontSize: '18px',
+              lineHeight: 1.72,
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {restCue}
+          </p>
 
           {nextSceneTitle ? (
             <button

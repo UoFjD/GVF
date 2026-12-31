@@ -43,11 +43,11 @@ describe('GVF Architectural & Emotional-Safety Guardrails', () => {
           withoutSplitRegex,
           `Middle-dot separator found in UI file ${filePath}`
         ).not.toContain('·');
-        // Pink-elephant & preachy wellness-coach rule: never mention word lists, flashcards, Anki, defensive decay, or clean-exit lectures
+        // Pink-elephant & preachy exit-judging rule: never mention word lists, flashcards, Anki, defensive decay, or exit-justifying lectures
         expect(
           content,
           `Pink-elephant or preachy copy found in ${filePath}`
-        ).not.toMatch(/\b(word\s*lists?|flashcards?|anki|never decays|clean exit|owe the book|counts as a full scene)\b/i);
+        ).not.toMatch(/\b(word\s*lists?|flashcards?|anki|never decays|clean exit|owe the book|counts as a full scene|closing the app)\b/i);
         // No one-sided colored stripes on rounded cards/pills (borderLeft / borderBottom on rounded spans)
         expect(
           content,

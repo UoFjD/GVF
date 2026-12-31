@@ -45,7 +45,10 @@ export const CHAPTER_SPLIT_3_CHARS = 44_000;
 export const TOTAL_CHAPTERS = 117;
 
 const WELLNESS_CUES = [
-  'End of scene.',
+  'Take a slow sip of water.',
+  'Look past the screen at the farthest wall for ten seconds.',
+  'Unclench your jaw and let your shoulders drop.',
+  'Exhale slowly and loosen your grip on the phone.',
 ];
 
 export function getNarrativeArc(chapterNumber: number): NarrativeArcId {
