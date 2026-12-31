@@ -272,13 +272,13 @@ export function ReaderView({
     const scrollDelta =
       typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
 
-    // Vertical-first priority: any real scroll or vertical drift locks permanently to vertical (hysteresis)
-    if (scrollDelta >= 4 || absDy >= 10) {
+    // Lock axis once movement clears 20px touch slop, using angle ratio rather than a tiny pixel ceiling
+    if (scrollDelta >= 40) {
       start.axis = 'vertical';
       return;
     }
-    if (Math.hypot(absDx, absDy) >= 12) {
-      if (absDx >= 18 && absDx > 2.5 * absDy) {
+    if (Math.hypot(absDx, absDy) >= 20) {
+      if (absDx >= absDy * 1.5) {
         start.axis = 'horizontal';
       } else {
         start.axis = 'vertical';
@@ -292,10 +292,6 @@ export function ReaderView({
     if (!start || start.pointerId !== e.pointerId) return;
     if (start.axis === 'vertical') return;
 
-    const scrollDelta =
-      typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
-    if (scrollDelta >= 6) return;
-
     const selectedText = typeof window !== 'undefined' ? window.getSelection?.()?.toString() : '';
     if (selectedText && selectedText.trim().length > 0) return;
 
@@ -303,13 +299,18 @@ export function ReaderView({
     const dy = e.clientY - start.y;
     const absDx = Math.abs(dx);
     const absDy = Math.abs(dy);
+    const scrollDelta =
+      typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
     const dt = Math.max(1, Date.now() - start.time);
     const velocity = absDx / dt; // px/ms
+
+    // Reject only if the page genuinely scrolled a real reading step during the swipe
+    if (scrollDelta >= Math.max(48, absDx * 0.5)) return;
 
     const passesDistance =
       absDx >= 72 || (absDx >= 52 && velocity >= 0.45 && dt <= 240);
     const passesDuration = dt <= 650 || absDx >= 140;
-    const passesAngle = absDy <= 45 && absDx > 2.8 * absDy;
+    const passesAngle = absDx > 2.0 * absDy;
 
     if (!passesDistance || !passesDuration || !passesAngle) return;
 

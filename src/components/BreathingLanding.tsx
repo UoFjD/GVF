@@ -11,8 +11,7 @@ export interface BreathingLandingProps {
 
 const MAX_TAP_TRAVEL_PX = 8;
 const MIN_HORIZONTAL_SWIPE_PX = 72;
-const HORIZONTAL_DOMINANCE_RATIO = 2.8;
-const MAX_VERTICAL_DRIFT_PX = 45;
+const HORIZONTAL_DOMINANCE_RATIO = 2.0;
 
 // Pure bodily rest cues — zero commentary on reading, progress, or exiting
 const BODY_REST_CUES = [
@@ -95,10 +94,8 @@ export function BreathingLanding({
     if (!start || start.pointerId !== e.pointerId || start.axis !== 'undecided') return;
     const absDx = Math.abs(e.clientX - start.x);
     const absDy = Math.abs(e.clientY - start.y);
-    if (absDy >= 10) {
-      start.axis = 'vertical';
-    } else if (absDx >= 18 && absDx > 2.5 * absDy) {
-      start.axis = 'horizontal';
+    if (Math.hypot(absDx, absDy) >= 20) {
+      start.axis = absDx >= absDy * 1.5 ? 'horizontal' : 'vertical';
     }
   };
 
@@ -107,19 +104,19 @@ export function BreathingLanding({
     containerStartRef.current = null;
     if (!start || start.pointerId !== e.pointerId || !nextSceneTitle) return;
     if (start.axis === 'vertical') return;
-    const scrollDelta =
-      typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
-    if (scrollDelta >= 6) return;
 
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
+    const absDx = Math.abs(dx);
+    const scrollDelta =
+      typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
+    if (scrollDelta >= Math.max(48, absDx * 0.5)) return;
 
-    // Orthogonal page-turn swipe ONLY: strictly leftward >= 72px, |dy| <= 45px, and |dx| > 2.8 * |dy|.
+    // Orthogonal page-turn swipe ONLY: strictly leftward >= 72px and |dx| > 2.0 * |dy|.
     // Vertical upward Home-bar swipes and diagonals are strictly ignored.
     if (
       dx <= -MIN_HORIZONTAL_SWIPE_PX &&
-      Math.abs(dy) <= MAX_VERTICAL_DRIFT_PX &&
-      Math.abs(dx) > HORIZONTAL_DOMINANCE_RATIO * Math.abs(dy)
+      absDx > HORIZONTAL_DOMINANCE_RATIO * Math.abs(dy)
     ) {
       e.stopPropagation();
       onAdvance();
