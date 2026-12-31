@@ -148,7 +148,14 @@ export function ReaderView({
   const paraRefs = useRef<Map<number, HTMLElement>>(new Map());
   const ignitionCardRefs = useRef<Map<string, HTMLElement>>(new Map());
   const restoredSceneIdRef = useRef<string | null>(null);
-  const pageSwipeRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const pageSwipeRef = useRef<{
+    x: number;
+    y: number;
+    scrollY: number;
+    time: number;
+    pointerId: number;
+    axis: 'undecided' | 'vertical' | 'horizontal';
+  } | null>(null);
   const initialVisibleCountRef = useRef<number | null>(null);
 
   const scrollToIgnitionCard = (slotId: string) => {
@@ -227,8 +234,13 @@ export function ReaderView({
     return () => window.clearTimeout(autoFadeTimer);
   }, [activeCharacter, characterExiting]);
 
-  // Orthogonal full-scene horizontal page-turn: vertical scrolls inside chapter, horizontal turns chapters
+  // Industry-standard vertical-first gesture disambiguation (ViewPager2 / NestedScrollableHost pattern):
+  // 1) Early axis-lock + hysteresis on pointermove (vertical wins immediately and never switches back)
+  // 2) Zero vertical scrollY displacement during touch
+  // 3) Distance (>=72px, or >=52px on deliberate flick >=0.45px/ms) + strict angle (|dx| > 2.8*|dy|, |dy| <= 45px)
+  // 4) OS left/right edge-back (28px), bottom Home-bar (96px), multi-touch, and text-selection guards
   const handleArticlePointerDown = (e: PointerEvent<HTMLElement>) => {
+    if (e.isPrimary === false) return;
     const target = e.target as HTMLElement | null;
     if (
       target?.closest?.(
@@ -239,24 +251,71 @@ export function ReaderView({
     }
     const vw = typeof window !== 'undefined' ? window.innerWidth : 0;
     const vh = typeof window !== 'undefined' ? window.innerHeight : 0;
-    // Ignore OS system edge-back zones (<28px on left/right) and bottom Home-bar zone
     if (e.clientX < 28 || (vw > 120 && e.clientX > vw - 28)) return;
     if (vh > 200 && e.clientY > vh - 96) return;
-    pageSwipeRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    pageSwipeRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      scrollY: typeof window !== 'undefined' ? window.scrollY : 0,
+      time: Date.now(),
+      pointerId: e.pointerId,
+      axis: 'undecided',
+    };
+  };
+
+  const handleArticlePointerMove = (e: PointerEvent<HTMLElement>) => {
+    const start = pageSwipeRef.current;
+    if (!start || start.pointerId !== e.pointerId || start.axis !== 'undecided') return;
+
+    const absDx = Math.abs(e.clientX - start.x);
+    const absDy = Math.abs(e.clientY - start.y);
+    const scrollDelta =
+      typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
+
+    // Vertical-first priority: any real scroll or vertical drift locks permanently to vertical (hysteresis)
+    if (scrollDelta >= 4 || absDy >= 10) {
+      start.axis = 'vertical';
+      return;
+    }
+    if (Math.hypot(absDx, absDy) >= 12) {
+      if (absDx >= 18 && absDx > 2.5 * absDy) {
+        start.axis = 'horizontal';
+      } else {
+        start.axis = 'vertical';
+      }
+    }
   };
 
   const handleArticlePointerUp = (e: PointerEvent<HTMLElement>) => {
     const start = pageSwipeRef.current;
     pageSwipeRef.current = null;
     if (!start || start.pointerId !== e.pointerId) return;
+    if (start.axis === 'vertical') return;
+
+    const scrollDelta =
+      typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
+    if (scrollDelta >= 6) return;
+
+    const selectedText = typeof window !== 'undefined' ? window.getSelection?.()?.toString() : '';
+    if (selectedText && selectedText.trim().length > 0) return;
 
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
-    if (Math.abs(dx) <= 56 || Math.abs(dx) <= 2.5 * Math.abs(dy)) return;
+    const absDx = Math.abs(dx);
+    const absDy = Math.abs(dy);
+    const dt = Math.max(1, Date.now() - start.time);
+    const velocity = absDx / dt; // px/ms
 
-    if (dx > 56) {
+    const passesDistance =
+      absDx >= 72 || (absDx >= 52 && velocity >= 0.45 && dt <= 240);
+    const passesDuration = dt <= 650 || absDx >= 140;
+    const passesAngle = absDy <= 45 && absDx > 2.8 * absDy;
+
+    if (!passesDistance || !passesDuration || !passesAngle) return;
+
+    if (dx > 0) {
       onSwipePreviousScene?.();
-    } else if (dx < -56 && canSwipeNextScene) {
+    } else if (dx < 0 && canSwipeNextScene) {
       onSwipeNextScene?.();
     }
   };
@@ -516,6 +575,7 @@ export function ReaderView({
       key={resolvedScene.scene.sceneId}
       className={enterClass}
       onPointerDown={handleArticlePointerDown}
+      onPointerMove={handleArticlePointerMove}
       onPointerUp={handleArticlePointerUp}
       onPointerCancel={() => {
         pageSwipeRef.current = null;
@@ -525,6 +585,7 @@ export function ReaderView({
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
+        touchAction: 'pan-y',
       }}
     >
       {showRecapBanner && (

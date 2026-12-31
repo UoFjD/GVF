@@ -10,8 +10,9 @@ export interface BreathingLandingProps {
 }
 
 const MAX_TAP_TRAVEL_PX = 8;
-const MIN_HORIZONTAL_SWIPE_PX = 56;
-const HORIZONTAL_DOMINANCE_RATIO = 2.5;
+const MIN_HORIZONTAL_SWIPE_PX = 72;
+const HORIZONTAL_DOMINANCE_RATIO = 2.8;
+const MAX_VERTICAL_DRIFT_PX = 45;
 
 // Pure bodily rest cues — zero commentary on reading, progress, or exiting
 const BODY_REST_CUES = [
@@ -46,7 +47,13 @@ export function BreathingLanding({
 }: BreathingLandingProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const reachedOnceRef = useRef(false);
-  const containerStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const containerStartRef = useRef<{
+    x: number;
+    y: number;
+    scrollY: number;
+    pointerId: number;
+    axis: 'undecided' | 'vertical' | 'horizontal';
+  } | null>(null);
   const buttonStartRef = useRef<{ x: number; y: number; pointerId: number } | null>(null);
   const buttonHandledPointerRef = useRef(false);
   const restCue = pickBodyCue(nextSceneTitle ?? wellnessCue ?? 'end');
@@ -74,21 +81,44 @@ export function BreathingLanding({
   }, [onReachedBottom]);
 
   const handleContainerPointerDown = (e: PointerEvent<HTMLElement>) => {
-    containerStartRef.current = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+    containerStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      scrollY: typeof window !== 'undefined' ? window.scrollY : 0,
+      pointerId: e.pointerId,
+      axis: 'undecided',
+    };
+  };
+
+  const handleContainerPointerMove = (e: PointerEvent<HTMLElement>) => {
+    const start = containerStartRef.current;
+    if (!start || start.pointerId !== e.pointerId || start.axis !== 'undecided') return;
+    const absDx = Math.abs(e.clientX - start.x);
+    const absDy = Math.abs(e.clientY - start.y);
+    if (absDy >= 10) {
+      start.axis = 'vertical';
+    } else if (absDx >= 18 && absDx > 2.5 * absDy) {
+      start.axis = 'horizontal';
+    }
   };
 
   const handleContainerPointerUp = (e: PointerEvent<HTMLElement>) => {
     const start = containerStartRef.current;
     containerStartRef.current = null;
     if (!start || start.pointerId !== e.pointerId || !nextSceneTitle) return;
+    if (start.axis === 'vertical') return;
+    const scrollDelta =
+      typeof window !== 'undefined' ? Math.abs(window.scrollY - start.scrollY) : 0;
+    if (scrollDelta >= 6) return;
 
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
 
-    // Orthogonal page-turn swipe ONLY: strictly leftward > 56px and |dx| > 2.5 * |dy|.
+    // Orthogonal page-turn swipe ONLY: strictly leftward >= 72px, |dy| <= 45px, and |dx| > 2.8 * |dy|.
     // Vertical upward Home-bar swipes and diagonals are strictly ignored.
     if (
-      dx < -MIN_HORIZONTAL_SWIPE_PX &&
+      dx <= -MIN_HORIZONTAL_SWIPE_PX &&
+      Math.abs(dy) <= MAX_VERTICAL_DRIFT_PX &&
       Math.abs(dx) > HORIZONTAL_DOMINANCE_RATIO * Math.abs(dy)
     ) {
       e.stopPropagation();
@@ -138,6 +168,7 @@ export function BreathingLanding({
         aria-label="Breathing Landing"
         className="breathing-landing"
         onPointerDown={handleContainerPointerDown}
+        onPointerMove={handleContainerPointerMove}
         onPointerUp={handleContainerPointerUp}
         onPointerCancel={() => {
           containerStartRef.current = null;

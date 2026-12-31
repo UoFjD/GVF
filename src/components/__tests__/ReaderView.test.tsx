@@ -524,8 +524,15 @@ describe('ReaderView Three-Tier Exposure & Emotional Safety', () => {
     fireEvent.pointerUp(article, { clientX: 100, clientY: 205, pointerId: 1 });
     expect(onNext).not.toHaveBeenCalled();
 
-    // Right swipe anywhere in chapter navigates to previous chapter
+    // Curved thumb scroll: initial vertical drift locks permanently to vertical (hysteresis)
+    fireEvent.pointerDown(article, { clientX: 100, clientY: 200, pointerId: 3 });
+    fireEvent.pointerMove(article, { clientX: 104, clientY: 214, pointerId: 3 });
+    fireEvent.pointerUp(article, { clientX: 260, clientY: 216, pointerId: 3 });
+    expect(onPrev).not.toHaveBeenCalled();
+
+    // Clean horizontal right swipe anywhere in chapter navigates to previous chapter
     fireEvent.pointerDown(article, { clientX: 100, clientY: 200, pointerId: 2 });
+    fireEvent.pointerMove(article, { clientX: 140, clientY: 202, pointerId: 2 });
     fireEvent.pointerUp(article, { clientX: 260, clientY: 205, pointerId: 2 });
     expect(onPrev).toHaveBeenCalledTimes(1);
   });
