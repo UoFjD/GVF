@@ -16,8 +16,8 @@ export default defineConfig({
         short_name: 'GVF',
         description:
           'Read The Count of Monte Cristo while building GRE Verbal precision.',
-        theme_color: '#1b1d21',
-        background_color: '#1b1d21',
+        theme_color: '#1e1d1b',
+        background_color: '#1e1d1b',
         display: 'standalone',
         orientation: 'portrait',
         start_url: './',
